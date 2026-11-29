@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../domain/domain.dart';
+import '../sample/sample_employer.dart';
 import 'fake_stream.dart';
 
 /// In-memory sign-in for development, tests and demos without accounts.
@@ -12,14 +13,24 @@ class FakeAuthRepository implements AuthRepository {
   }) {
     if (seedSampleAccount) {
       _accounts[sampleEmail] = _Account(
-        const AuthUser(uid: 'sample-user', email: sampleEmail, displayName: 'Sara Ahmed'),
+        const AuthUser(uid: sampleSeekerId, email: sampleEmail, displayName: 'Sara Ahmed'),
+        samplePassword,
+      );
+      _accounts[sampleEmployerEmail] = _Account(
+        const AuthUser(
+          uid: sampleEmployerId,
+          email: sampleEmployerEmail,
+          displayName: sampleEmployerName,
+        ),
         samplePassword,
       );
     }
   }
 
-  /// Labeled sample account shown on the login screen.
+  /// Labeled sample accounts shown on the login screen: a job seeker and an
+  /// employer. Both use [samplePassword].
   static const sampleEmail = 'sample@resumecraft.app';
+  static const sampleEmployerEmail = 'employer@resumecraft.app';
   static const samplePassword = 'Sample1234';
 
   final Duration latency;
@@ -32,8 +43,7 @@ class FakeAuthRepository implements AuthRepository {
   AuthUser? get currentUser => _current;
 
   @override
-  Stream<AuthUser?> authStateChanges() =>
-      watchWithInitial(() => _current, _changes.stream);
+  Stream<AuthUser?> authStateChanges() => watchWithInitial(() => _current, _changes.stream);
 
   void _set(AuthUser? user) {
     _current = user;
@@ -43,10 +53,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> _wait() => fakeDelay(latency);
 
   @override
-  Future<Result<AuthUser>> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<Result<AuthUser>> signIn({required String email, required String password}) async {
     await _wait();
     final account = _accounts[email.trim().toLowerCase()];
     if (account == null || account.password != password) {
@@ -65,15 +72,9 @@ class FakeAuthRepository implements AuthRepository {
     await _wait();
     final key = email.trim().toLowerCase();
     if (_accounts.containsKey(key)) {
-      return const Result.err(
-        Failure.auth('An account already exists for that email.'),
-      );
+      return const Result.err(Failure.auth('An account already exists for that email.'));
     }
-    final user = AuthUser(
-      uid: 'fake-user-${_nextId++}',
-      email: key,
-      displayName: fullName.trim(),
-    );
+    final user = AuthUser(uid: 'fake-user-${_nextId++}', email: key, displayName: fullName.trim());
     _accounts[key] = _Account(user, password);
     _set(user);
     return Result.ok(user);

@@ -7,8 +7,8 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/phase_label.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../auth/presentation/auth_providers.dart';
-import '../profile_providers.dart';
+import '../../../auth/data/account_providers.dart';
+
 import '../widgets/profile_avatar.dart';
 
 class ProfileScreen extends ConsumerWidget {

@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- HTTPS to Firebase (accounts and profiles from Sprint 1). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="ResumeCraft AI"
         android:name="${applicationName}"

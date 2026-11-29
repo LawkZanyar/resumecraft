@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/data/fakes/fake_job_repository.dart';
 import '../../../shared/domain/domain.dart';
-import '../../auth/presentation/auth_providers.dart';
+import '../../auth/data/account_providers.dart';
 
 final jobRepositoryProvider = Provider<JobRepository>((ref) => FakeJobRepository());
 

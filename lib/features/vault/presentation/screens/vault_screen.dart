@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 
-/// Locked entry to the secure resume vault. Unlocking arrives in Phase 3.
+/// Locked entry to the secure resume vault. Unlocking arrives in Sprint 3.
 class VaultScreen extends StatelessWidget {
   const VaultScreen({super.key});
 
@@ -30,13 +30,13 @@ class VaultScreen extends StatelessWidget {
                 'Saved resume versions are encrypted on this device and open only '
                 'after fingerprint or face authentication.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
               AppSpacing.gapXl,
-              const PhaseLockedButton(
-                phase: 3,
+              const SprintLockedButton(
+                sprint: 3,
                 label: 'Unlock with biometrics',
                 icon: Icons.fingerprint_rounded,
               ),

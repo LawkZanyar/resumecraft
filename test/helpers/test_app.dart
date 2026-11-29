@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resumecraft/app/theme/app_theme.dart';
 import 'package:resumecraft/core/providers/core_providers.dart';
-import 'package:resumecraft/features/auth/presentation/auth_providers.dart';
+import 'package:resumecraft/features/auth/data/account_providers.dart';
 import 'package:resumecraft/shared/data/fakes/fake_auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,9 +17,7 @@ Future<List<Override>> baseOverrides({
   final instance = await SharedPreferences.getInstance();
   return [
     sharedPreferencesProvider.overrideWithValue(instance),
-    authRepositoryProvider.overrideWithValue(
-      auth ?? FakeAuthRepository(latency: Duration.zero),
-    ),
+    authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository(latency: Duration.zero)),
   ];
 }
 
@@ -30,10 +28,7 @@ Future<ProviderContainer> pumpScreen(
   List<Override> overrides = const [],
 }) async {
   final base = await baseOverrides();
-  final container = ProviderContainer(
-    overrides: [...base, ...overrides],
-    retry: (_, _) => null,
-  );
+  final container = ProviderContainer(overrides: [...base, ...overrides], retry: (_, _) => null);
   addTearDown(container.dispose);
   await tester.pumpWidget(
     UncontrolledProviderScope(
@@ -46,8 +41,7 @@ Future<ProviderContainer> pumpScreen(
 
 /// Signs in the fake sample account directly through the repository.
 Future<void> signInSample(ProviderContainer container) async {
-  await container.read(authRepositoryProvider).signIn(
-        email: FakeAuthRepository.sampleEmail,
-        password: FakeAuthRepository.samplePassword,
-      );
+  await container
+      .read(authRepositoryProvider)
+      .signIn(email: FakeAuthRepository.sampleEmail, password: FakeAuthRepository.samplePassword);
 }

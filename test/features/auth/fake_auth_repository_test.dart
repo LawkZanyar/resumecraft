@@ -47,4 +47,17 @@ void main() {
     final again = await repo.signIn(email: 'x@y.co', password: 'Password1');
     expect(again.isOk, isFalse);
   });
+
+  test('the sample job seeker and the sample employer can sign in', () async {
+    final seeker = await repo.signIn(
+      email: FakeAuthRepository.sampleEmail,
+      password: FakeAuthRepository.samplePassword,
+    );
+    expect(seeker.unwrap().displayName, 'Sara Ahmed');
+    final employer = await repo.signIn(
+      email: FakeAuthRepository.sampleEmployerEmail,
+      password: FakeAuthRepository.samplePassword,
+    );
+    expect(employer.unwrap().displayName, 'Omar Haddad');
+  });
 }

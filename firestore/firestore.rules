@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// ResumeCraft AI security rules.
+// - Two roles, `seeker` and `employer`, stored in users/{uid}.role and fixed after creation.
+// - Every private document carries the owner's `userId`; only that user can read or write it.
+// Sprint 1 opens only the `users` collection; later sprints add jobs, applications and chat.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // The two user groups. A role is chosen at registration and the app can
+    // never change it afterwards (only accounts created before roles existed
+    // may set one, once).
+    function validRole(data) {
+      return data.role in ['seeker', 'employer'];
+    }
+
+    function keepsRole() {
+      return !('role' in resource.data) || request.resource.data.role == resource.data.role;
+    }
+
+    match /users/{userId} {
+      allow read, delete: if isUser(userId);
+      allow create: if isUser(userId)
+        && request.resource.data.userId == userId
+        && validRole(request.resource.data);
+      allow update: if isUser(userId)
+        && request.resource.data.userId == userId
+        && validRole(request.resource.data)
+        && keepsRole();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

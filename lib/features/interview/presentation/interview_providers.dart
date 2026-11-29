@@ -5,7 +5,7 @@ import '../../../shared/data/fakes/fake_interview_repository.dart';
 import '../../../shared/domain/domain.dart';
 import '../../ai/domain/ai_models.dart';
 import '../../ai/presentation/ai_providers.dart';
-import '../../auth/presentation/auth_providers.dart';
+import '../../auth/data/account_providers.dart';
 
 final interviewRepositoryProvider = Provider<InterviewRepository>(
   (ref) => FakeInterviewRepository(),

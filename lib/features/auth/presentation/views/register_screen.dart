@@ -8,10 +8,10 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../../../profile/presentation/profile_providers.dart';
-import '../auth_providers.dart';
+import '../viewmodels/register_view_model.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/password_field.dart';
+import '../widgets/role_choice.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -26,6 +26,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  UserRole? _role;
+  bool _roleMissing = false;
 
   @override
   void dispose() {
@@ -36,47 +38,50 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   Future<void> _submit() async {
-    if (!_form.currentState!.validate()) return;
-    final profiles = ref.read(profileRepositoryProvider);
-    final ok = await ref.read(authFormControllerProvider.notifier).run((repo) async {
-      final result = await repo.register(
-        fullName: _name.text.trim(),
-        email: _email.text.trim(),
-        password: _password.text,
-      );
-      final user = result.valueOrNull;
-      if (user != null) {
-        await profiles.saveProfile(
-          UserProfile(
-            userId: user.uid,
-            fullName: _name.text.trim(),
-            email: user.email,
-            createdAt: DateTime.now(),
-          ),
-        );
-      }
-      return result;
-    });
-    if (ok && mounted) context.go(Routes.home);
+    final formOk = _form.currentState!.validate();
+    setState(() => _roleMissing = _role == null);
+    if (!formOk || _role == null) return;
+    final ok = await ref
+        .read(registerViewModelProvider.notifier)
+        .register(fullName: _name.text, email: _email.text, password: _password.text, role: _role!);
+    // The splash screen opens the home of the chosen role.
+    if (ok && mounted) context.go(Routes.splash);
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(authFormControllerProvider);
-    ref.listen(authFormControllerProvider, (_, next) {
+    final state = ref.watch(registerViewModelProvider);
+    ref.listen(registerViewModelProvider, (_, next) {
       if (next is AsyncError) {
         showAppSnackBar(context, ErrorView.messageFor(next.error), error: true);
       }
     });
+    final scheme = Theme.of(context).colorScheme;
     return AuthScaffold(
       showBack: true,
       title: 'Create your account',
-      subtitle: 'Your resumes and applications stay private to you.',
+      subtitle: 'Choose how you will use ResumeCraft. This cannot be changed later.',
       child: Form(
         key: _form,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            RoleChoice(
+              value: _role,
+              onChanged: (r) => setState(() {
+                _role = r;
+                _roleMissing = false;
+              }),
+            ),
+            if (_roleMissing)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(
+                  'Choose job seeker or employer.',
+                  style: TextStyle(color: scheme.error),
+                ),
+              ),
+            AppSpacing.gapLg,
             TextFormField(
               key: const Key('register_name'),
               controller: _name,
@@ -94,6 +99,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               key: const Key('register_email'),
               controller: _email,
               keyboardType: TextInputType.emailAddress,
+              // Stop Android keyboards from capitalizing the first letter.
+              textCapitalization: TextCapitalization.none,
+              autocorrect: false,
+              enableSuggestions: false,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
               decoration: const InputDecoration(

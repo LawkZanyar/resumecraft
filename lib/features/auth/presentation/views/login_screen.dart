@@ -11,7 +11,7 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/data/fakes/fake_auth_repository.dart';
-import '../auth_providers.dart';
+import '../viewmodels/login_view_model.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/password_field.dart';
 
@@ -36,31 +36,31 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    final ok = await ref.read(authFormControllerProvider.notifier).run(
-          (repo) => repo.signIn(
-            email: _email.text.trim(),
-            password: _password.text,
-          ),
-        );
-    if (ok && mounted) context.go(Routes.home);
+    final ok = await ref
+        .read(loginViewModelProvider.notifier)
+        .signIn(email: _email.text, password: _password.text);
+    // The splash screen waits for the role, then opens that role's home.
+    if (ok && mounted) context.go(Routes.splash);
   }
 
-  void _useSample() {
-    _email.text = FakeAuthRepository.sampleEmail;
+  void _useSample({required bool employer}) {
+    _email.text = employer
+        ? FakeAuthRepository.sampleEmployerEmail
+        : FakeAuthRepository.sampleEmail;
     _password.text = FakeAuthRepository.samplePassword;
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(authFormControllerProvider);
-    ref.listen(authFormControllerProvider, (_, next) {
+    final state = ref.watch(loginViewModelProvider);
+    ref.listen(loginViewModelProvider, (_, next) {
       if (next is AsyncError) {
         showAppSnackBar(context, ErrorView.messageFor(next.error), error: true);
       }
     });
     return AuthScaffold(
       title: 'Welcome back',
-      subtitle: 'Sign in to continue building your career.',
+      subtitle: 'Sign in as a job seeker or an employer.',
       child: Form(
         key: _form,
         child: AutofillGroup(
@@ -71,6 +71,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 key: const Key('login_email'),
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
+                // Stop Android keyboards from capitalizing the first letter.
+                textCapitalization: TextCapitalization.none,
+                autocorrect: false,
+                enableSuggestions: false,
                 autofillHints: const [AutofillHints.email],
                 textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(
@@ -116,14 +120,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               if (AppConfig.useFakes) ...[
                 AppSpacing.gapLg,
                 AppCard(
-                  onTap: _useSample,
+                  key: const Key('sample_seeker'),
+                  onTap: () => _useSample(employer: false),
                   child: const Row(
                     children: [
                       Icon(Icons.person_outline_rounded),
                       AppSpacing.gapMd,
-                      Expanded(
-                        child: Text('Fill in the sample account for a demo'),
-                      ),
+                      Expanded(child: Text('Fill in the sample job seeker')),
+                      SampleBadge(),
+                    ],
+                  ),
+                ),
+                AppSpacing.gapSm,
+                AppCard(
+                  key: const Key('sample_employer'),
+                  onTap: () => _useSample(employer: true),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.business_center_outlined),
+                      AppSpacing.gapMd,
+                      Expanded(child: Text('Fill in the sample employer')),
                       SampleBadge(),
                     ],
                   ),

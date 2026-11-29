@@ -7,7 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/phase_label.dart';
-import '../../../profile/presentation/profile_providers.dart';
+import '../../../auth/data/account_providers.dart';
 import '../widgets/home_widgets.dart';
 
 /// Dashboard: welcome, resume status, quick actions, activity and AI tips.

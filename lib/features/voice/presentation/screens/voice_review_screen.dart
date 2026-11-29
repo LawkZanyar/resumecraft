@@ -12,7 +12,7 @@ import '../../../../shared/domain/domain.dart';
 import '../../../ai/presentation/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../../../ai_assistant/presentation/widgets/resume_picker.dart';
-import '../../../auth/presentation/auth_providers.dart';
+import '../../../auth/data/account_providers.dart';
 import '../../../resume/presentation/resume_providers.dart';
 import '../voice_providers.dart';
 
