@@ -2,16 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/config/app_config.dart';
-import '../../../../core/providers/core_providers.dart';
-import '../auth_providers.dart';
+import '../viewmodels/session_view_model.dart';
 import '../widgets/auth_scaffold.dart';
 
-const onboardingSeenKey = 'onboarding_seen';
-
-/// Shows the brand while the session is restored, then routes the user.
+/// Shows the brand while the session and the account's role are restored,
+/// then opens onboarding, sign-in, or the role's home.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -22,15 +19,9 @@ class SplashScreen extends ConsumerStatefulWidget {
 class _SplashScreenState extends ConsumerState<SplashScreen> {
   bool _navigated = false;
 
-  void _route(AsyncValue<Object?> auth) {
-    if (_navigated || auth.isLoading) return;
+  void _go(String? target) {
+    if (_navigated || target == null) return;
     _navigated = true;
-    final seen =
-        ref.read(sharedPreferencesProvider).getBool(onboardingSeenKey) ?? false;
-    final signedIn = ref.read(currentUserProvider) != null;
-    final target = signedIn
-        ? Routes.home
-        : (seen ? Routes.login : Routes.onboarding);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) context.go(target);
     });
@@ -38,8 +29,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final auth = ref.watch(authStateProvider);
-    _route(auth);
+    _go(ref.watch(splashDestinationProvider));
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       backgroundColor: scheme.primary,
@@ -51,9 +41,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             AppSpacing.gapLg,
             Text(
               AppConfig.appName,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: scheme.onPrimary,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: scheme.onPrimary),
             ),
             AppSpacing.gapSm,
             Text(

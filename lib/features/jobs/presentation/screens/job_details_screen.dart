@@ -11,7 +11,7 @@ import '../../../../core/widgets/phase_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../applications/presentation/application_providers.dart';
-import '../../../auth/presentation/auth_providers.dart';
+import '../../../auth/data/account_providers.dart';
 import '../jobs_providers.dart';
 import '../widgets/job_card.dart';
 

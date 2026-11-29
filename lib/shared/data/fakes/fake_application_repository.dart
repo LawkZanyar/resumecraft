@@ -1,13 +1,21 @@
 import 'dart:async';
 
 import '../../domain/domain.dart';
+import '../sample/sample_employer.dart';
 import '../sample/sample_jobs.dart';
 import 'fake_stream.dart';
 
-/// In-memory job applications. Each user starts with labeled sample entries.
+/// In-memory job applications. Each user starts with labeled sample entries,
+/// and the sample employer starts with labeled sample applicants.
 class FakeApplicationRepository implements ApplicationRepository {
   FakeApplicationRepository({this.seedSamples = true, DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+    : _clock = clock ?? DateTime.now {
+    if (seedSamples) {
+      for (final a in sampleEmployerApplications(_clock())) {
+        _apps[a.applicationId] = a;
+      }
+    }
+  }
 
   final bool seedSamples;
   final DateTime Function() _clock;
@@ -32,6 +40,33 @@ class FakeApplicationRepository implements ApplicationRepository {
             ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
       _changes.stream,
     );
+  }
+
+  @override
+  Stream<List<JobApplication>> watchEmployerApplications(String employerId) => watchWithInitial(
+    () =>
+        _apps.values.where((a) => a.employerId == employerId).toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+    _changes.stream,
+  );
+
+  @override
+  Future<Result<void>> updateByEmployer({
+    required String applicationId,
+    required ApplicationStatus status,
+    required String employerNotes,
+  }) async {
+    final a = _apps[applicationId];
+    if (a == null) return const Result.err(Failure.notFound());
+    final now = _clock();
+    _apps[applicationId] = a.copyWith(
+      status: status,
+      employerNotes: employerNotes,
+      updatedAt: now,
+      firstResponseAt: a.firstResponseAt ?? (status != a.status ? now : null),
+    );
+    _changes.add(null);
+    return const Result.ok(null);
   }
 
   @override

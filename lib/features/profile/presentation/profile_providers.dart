@@ -1,29 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/core_providers.dart';
-import '../../../shared/data/fakes/fake_profile_repository.dart';
-import '../../../shared/domain/domain.dart';
-import '../../auth/presentation/auth_providers.dart';
-
-final profileRepositoryProvider = Provider<ProfileRepository>(
-  (ref) => FakeProfileRepository(),
-);
-
-/// Profile of the signed-in user; null while signed out.
-final currentProfileProvider = StreamProvider<UserProfile?>((ref) {
-  final user = ref.watch(currentUserProvider);
-  if (user == null) return Stream.value(null);
-  return ref.watch(profileRepositoryProvider).watchProfile(user.uid).map(
-        (p) =>
-            p ??
-            UserProfile(
-              userId: user.uid,
-              fullName: user.displayName ?? '',
-              email: user.email,
-              createdAt: DateTime.now(),
-            ),
-      );
-});
 
 /// Notification preferences stored on the device.
 class NotificationPrefs {

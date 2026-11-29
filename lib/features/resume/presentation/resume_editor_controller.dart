@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/domain/domain.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../../profile/presentation/profile_providers.dart';
+import '../../auth/data/account_providers.dart';
+
 import 'resume_providers.dart';
 
 /// Editor key for a resume that has not been saved yet.

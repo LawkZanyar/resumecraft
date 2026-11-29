@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/providers/core_providers.dart';
-import 'splash_screen.dart';
+import '../viewmodels/session_view_model.dart';
 
 class _Page {
   const _Page(this.icon, this.title, this.body);
@@ -102,9 +102,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         Text(
                           page.body,
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
                         ),
                       ],
                     ),
@@ -136,9 +136,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   onPressed: last
                       ? _finish
                       : () => _controller.nextPage(
-                            duration: AppSpacing.animMedium,
-                            curve: Curves.easeOut,
-                          ),
+                          duration: AppSpacing.animMedium,
+                          curve: Curves.easeOut,
+                        ),
                   child: Text(last ? 'Get started' : 'Next'),
                 ),
               ),

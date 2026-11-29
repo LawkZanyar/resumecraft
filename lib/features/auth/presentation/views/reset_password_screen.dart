@@ -5,7 +5,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../auth_providers.dart';
+import '../viewmodels/reset_password_view_model.dart';
 import '../widgets/auth_scaffold.dart';
 
 class ResetPasswordScreen extends ConsumerStatefulWidget {
@@ -28,16 +28,14 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    final ok = await ref
-        .read(authFormControllerProvider.notifier)
-        .run((repo) => repo.sendPasswordReset(_email.text.trim()));
+    final ok = await ref.read(resetPasswordViewModelProvider.notifier).sendReset(_email.text);
     if (ok && mounted) setState(() => _sent = true);
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(authFormControllerProvider);
-    ref.listen(authFormControllerProvider, (_, next) {
+    final state = ref.watch(resetPasswordViewModelProvider);
+    ref.listen(resetPasswordViewModelProvider, (_, next) {
       if (next is AsyncError) {
         showAppSnackBar(context, ErrorView.messageFor(next.error), error: true);
       }
@@ -64,6 +62,10 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                   TextFormField(
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
+                    // Stop Android keyboards from capitalizing the first letter.
+                    textCapitalization: TextCapitalization.none,
+                    autocorrect: false,
+                    enableSuggestions: false,
                     decoration: const InputDecoration(
                       labelText: 'Email',
                       prefixIcon: Icon(Icons.mail_outline_rounded),
