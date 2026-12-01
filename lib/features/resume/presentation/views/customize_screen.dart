@@ -6,8 +6,8 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../domain/resume_templates.dart';
-import '../resume_providers.dart';
 import '../templates/resume_document.dart';
+import '../viewmodels/resume_list_view_model.dart';
 
 /// Customization panel: colors, fonts, layout and sections, with live preview.
 class CustomizeScreen extends ConsumerStatefulWidget {
@@ -23,13 +23,12 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
   Resume? _draft;
   bool _saving = false;
 
-  void _set(ResumeCustomization Function(ResumeCustomization c) f) => setState(
-        () => _draft = _draft!.copyWith(customization: f(_draft!.customization)),
-      );
+  void _set(ResumeCustomization Function(ResumeCustomization c) f) =>
+      setState(() => _draft = _draft!.copyWith(customization: f(_draft!.customization)));
 
   Future<void> _save() async {
     setState(() => _saving = true);
-    final r = await ref.read(resumeRepositoryProvider).saveResume(_draft!);
+    final r = await ref.read(resumeListViewModelProvider.notifier).save(_draft!);
     if (!mounted) return;
     setState(() => _saving = false);
     showAppSnackBar(context, r.isOk ? 'Customization saved' : 'Could not save', error: !r.isOk);
@@ -113,7 +112,8 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
                     const SectionHeader('Font'),
                     SegmentedButton<ResumeFont>(
                       segments: [
-                        for (final f in ResumeFont.values) ButtonSegment(value: f, label: Text(f.label)),
+                        for (final f in ResumeFont.values)
+                          ButtonSegment(value: f, label: Text(f.label)),
                       ],
                       selected: {c.font},
                       onSelectionChanged: (s) => _set((c) => c.copyWith(font: s.first)),
@@ -121,7 +121,8 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
                     const SectionHeader('Layout'),
                     SegmentedButton<ResumeLayout>(
                       segments: [
-                        for (final l in ResumeLayout.values) ButtonSegment(value: l, label: Text(l.label)),
+                        for (final l in ResumeLayout.values)
+                          ButtonSegment(value: l, label: Text(l.label)),
                       ],
                       selected: {c.layout},
                       onSelectionChanged: (s) => _set((c) => c.copyWith(layout: s.first)),
@@ -156,7 +157,9 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
                               value: !c.hiddenSections.contains(c.sectionOrder[i]),
                               onChanged: (on) => _set((c) {
                                 final hidden = {...c.hiddenSections};
-                                on ? hidden.remove(c.sectionOrder[i]) : hidden.add(c.sectionOrder[i]);
+                                on
+                                    ? hidden.remove(c.sectionOrder[i])
+                                    : hidden.add(c.sectionOrder[i]);
                                 return c.copyWith(hiddenSections: hidden);
                               }),
                             ),

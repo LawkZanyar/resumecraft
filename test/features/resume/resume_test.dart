@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:resumecraft/features/resume/presentation/resume_providers.dart';
-import 'package:resumecraft/features/resume/presentation/screens/resume_editor_screen.dart';
-import 'package:resumecraft/features/resume/presentation/screens/resume_list_screen.dart';
+import 'package:resumecraft/features/resume/data/resume_providers.dart';
 import 'package:resumecraft/features/resume/presentation/templates/resume_document.dart';
+import 'package:resumecraft/features/resume/presentation/views/resume_editor_screen.dart';
+import 'package:resumecraft/features/resume/presentation/views/resume_list_screen.dart';
 import 'package:resumecraft/shared/data/fakes/fake_resume_repository.dart';
 import 'package:resumecraft/shared/data/sample/sample_resumes.dart';
 import 'package:resumecraft/shared/domain/domain.dart';
@@ -21,8 +21,7 @@ void main() {
       final now = DateTime.now();
       final created = (await repo.saveResume(
         Resume(resumeId: '', userId: 'u1', title: 'Mine', createdAt: now, updatedAt: now),
-      ))
-          .unwrap();
+      )).unwrap();
       expect(created.resumeId, isNotEmpty);
 
       await repo.renameResume(created.resumeId, 'Renamed');
@@ -70,11 +69,17 @@ void main() {
       expect(find.text('Name is required'), findsOneWidget);
 
       await tester.enterText(
-        find.descendant(of: find.byKey(const Key('field_title')), matching: find.byType(TextFormField)),
+        find.descendant(
+          of: find.byKey(const Key('field_title')),
+          matching: find.byType(TextFormField),
+        ),
         'My resume',
       );
       await tester.enterText(
-        find.descendant(of: find.byKey(const Key('field_full_name')), matching: find.byType(TextFormField)),
+        find.descendant(
+          of: find.byKey(const Key('field_full_name')),
+          matching: find.byType(TextFormField),
+        ),
         'Test User',
       );
       await tester.tap(find.byKey(const Key('editor_next')));
@@ -105,7 +110,9 @@ void main() {
         customization: resume.customization.copyWith(hiddenSections: {ResumeSection.experience}),
       );
       await tester.pumpWidget(
-        MaterialApp(home: SingleChildScrollView(child: ResumeDocument(resume: hidden))),
+        MaterialApp(
+          home: SingleChildScrollView(child: ResumeDocument(resume: hidden)),
+        ),
       );
       expect(find.textContaining('Northwind Studio'), findsNothing);
       expect(find.text('SKILLS'), findsOneWidget);
@@ -116,7 +123,9 @@ void main() {
         customization: resume.customization.copyWith(layout: ResumeLayout.sidebar),
       );
       await tester.pumpWidget(
-        MaterialApp(home: SingleChildScrollView(child: ResumeDocument(resume: side))),
+        MaterialApp(
+          home: SingleChildScrollView(child: ResumeDocument(resume: side)),
+        ),
       );
       expect(find.textContaining('Figma'), findsOneWidget);
       expect(find.textContaining('Kurdish'), findsOneWidget);

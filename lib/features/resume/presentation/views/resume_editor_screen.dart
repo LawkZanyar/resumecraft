@@ -6,7 +6,7 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/providers/core_providers.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../resume_editor_controller.dart';
+import '../viewmodels/resume_editor_view_model.dart';
 import '../widgets/editor_fields.dart';
 import '../widgets/editor_steps.dart';
 import '../widgets/save_status_chip.dart';
@@ -97,17 +97,19 @@ class _ResumeEditorScreenState extends ConsumerState<ResumeEditorScreen> {
             5 => CertificationsStep(draft: draft, edit: controller.edit, newId: newId),
             6 => LanguagesStep(draft: draft, edit: controller.edit, newId: newId),
             _ => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const StepIntro('Choose a template. You can change colors, fonts and '
-                      'sections after saving.'),
-                  TemplatePicker(
-                    resume: draft,
-                    selectedId: draft.templateId,
-                    onSelected: (id) => controller.edit((d) => d.copyWith(templateId: id)),
-                  ),
-                ],
-              ),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const StepIntro(
+                  'Choose a template. You can change colors, fonts and '
+                  'sections after saving.',
+                ),
+                TemplatePicker(
+                  resume: draft,
+                  selectedId: draft.templateId,
+                  onSelected: (id) => controller.edit((d) => d.copyWith(templateId: id)),
+                ),
+              ],
+            ),
           };
           return Column(
             children: [

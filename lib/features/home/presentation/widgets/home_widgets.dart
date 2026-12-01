@@ -29,9 +29,7 @@ class WelcomeHeader extends StatelessWidget {
         AppSpacing.gapXs,
         Text(
           'Let us move your career forward today.',
-          style: text.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
+          style: text.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ],
     );
@@ -70,11 +68,7 @@ class ProgressCard extends StatelessWidget {
               Icon(icon, size: 18, color: scheme.secondary),
               AppSpacing.gapSm,
               Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.labelLarge,
-                  maxLines: 2,
-                ),
+                child: Text(title, style: Theme.of(context).textTheme.labelLarge, maxLines: 2),
               ),
             ],
           ),
@@ -128,36 +122,70 @@ class QuickActionsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        for (final a in actions)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: AppCard(
-                onTap: a.onTap,
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
-                child: Column(
-                  children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor: scheme.secondaryContainer,
-                      child: Icon(a.icon, color: scheme.secondary, size: 20),
-                    ),
-                    AppSpacing.gapSm,
-                    Text(
-                      a.label,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      style: Theme.of(context).textTheme.labelSmall,
-                    ),
-                  ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Two per row on narrow phones or with large text, four otherwise.
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        final perRow = box.maxWidth < 360 || scale > 1.3 ? 2 : 4;
+        final rows = <List<QuickAction>>[
+          for (var i = 0; i < actions.length; i += perRow)
+            actions.sublist(i, (i + perRow).clamp(0, actions.length)),
+        ];
+        return Column(
+          children: [
+            for (final row in rows)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [for (final a in row) Expanded(child: _QuickActionCard(action: a))],
+                  ),
                 ),
               ),
-            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _QuickActionCard extends StatelessWidget {
+  const _QuickActionCard({required this.action});
+
+  final QuickAction action;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Semantics(
+        button: true,
+        label: action.label,
+        excludeSemantics: true,
+        child: AppCard(
+          onTap: action.onTap,
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: scheme.secondaryContainer,
+                child: Icon(action.icon, color: scheme.secondary, size: 20),
+              ),
+              AppSpacing.gapSm,
+              Text(
+                action.label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ],
           ),
-      ],
+        ),
+      ),
     );
   }
 }
@@ -188,9 +216,7 @@ class InterviewEntryCard extends StatelessWidget {
               children: [
                 Text(
                   'AI Interview Simulator',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: scheme.onPrimary,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onPrimary),
                 ),
                 Text(
                   'Practice with questions based on your resume',

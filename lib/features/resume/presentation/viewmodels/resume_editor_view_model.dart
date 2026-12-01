@@ -1,9 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../shared/domain/domain.dart';
-import '../../auth/data/account_providers.dart';
-
-import 'resume_providers.dart';
+import '../../../../shared/domain/domain.dart';
+import '../../../auth/data/account_providers.dart';
+import '../../data/resume_providers.dart';
 
 /// Editor key for a resume that has not been saved yet.
 const newResumeKey = 'new';
@@ -25,12 +24,7 @@ class ResumeEditorState {
 
   bool get isNew => draft.resumeId.isEmpty;
 
-  ResumeEditorState copyWith({
-    Resume? draft,
-    bool? dirty,
-    SaveStatus? status,
-    String? error,
-  }) =>
+  ResumeEditorState copyWith({Resume? draft, bool? dirty, SaveStatus? status, String? error}) =>
       ResumeEditorState(
         draft: draft ?? this.draft,
         dirty: dirty ?? this.dirty,
@@ -40,8 +34,8 @@ class ResumeEditorState {
 }
 
 /// Holds the resume being edited. Changes stay in memory until [save].
-class ResumeEditorController extends AsyncNotifier<ResumeEditorState> {
-  ResumeEditorController(this.resumeKey);
+class ResumeEditorViewModel extends AsyncNotifier<ResumeEditorState> {
+  ResumeEditorViewModel(this.resumeKey);
 
   final String resumeKey;
 
@@ -100,4 +94,4 @@ class ResumeEditorController extends AsyncNotifier<ResumeEditorState> {
 }
 
 final resumeEditorProvider = AsyncNotifierProvider.autoDispose
-    .family<ResumeEditorController, ResumeEditorState, String>(ResumeEditorController.new);
+    .family<ResumeEditorViewModel, ResumeEditorState, String>(ResumeEditorViewModel.new);

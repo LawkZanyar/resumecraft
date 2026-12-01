@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
-import 'screens/onboarding_screen.dart';
+import '../../onboarding/presentation/views/onboarding_screen.dart';
 import 'views/login_screen.dart';
 import 'views/register_screen.dart';
 import 'views/reset_password_screen.dart';

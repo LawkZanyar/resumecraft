@@ -7,7 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../resume_providers.dart';
+import '../viewmodels/resume_list_view_model.dart';
 import '../widgets/resume_card.dart';
 import '../widgets/resume_entry_actions.dart';
 

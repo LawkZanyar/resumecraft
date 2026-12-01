@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 
 /// Create / scan / templates shortcuts at the top of My Resumes.
 class ResumeEntryActions extends StatelessWidget {
@@ -26,7 +26,7 @@ class ResumeEntryActions extends StatelessWidget {
           child: _Action(
             icon: Icons.document_scanner_outlined,
             label: 'Scan paper resume',
-            footer: PhaseLabel(3),
+            footer: SprintLabel(3),
           ),
         ),
         AppSpacing.gapMd,
@@ -55,23 +55,17 @@ class _Action extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-      onTap: onTap ??
-          () => ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('$label is available in Phase 3.')),
-              ),
+      onTap:
+          onTap ??
+          () => ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('$label is available in Sprint 3.'))),
       child: Column(
         children: [
           Icon(icon, color: scheme.secondary),
           AppSpacing.gapSm,
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelMedium,
-          ),
-          if (footer != null) ...[
-            AppSpacing.gapXs,
-            FittedBox(child: footer),
-          ],
+          Text(label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelMedium),
+          if (footer != null) ...[AppSpacing.gapXs, FittedBox(child: footer)],
         ],
       ),
     );

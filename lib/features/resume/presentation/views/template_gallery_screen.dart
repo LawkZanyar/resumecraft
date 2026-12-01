@@ -7,7 +7,7 @@ import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/data/sample/sample_resumes.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../domain/resume_templates.dart';
-import '../resume_providers.dart';
+import '../viewmodels/resume_list_view_model.dart';
 import '../widgets/template_picker.dart';
 
 /// Browse templates. Each is previewed with a labeled sample resume, and can
@@ -47,8 +47,8 @@ class _TemplateGalleryScreenState extends ConsumerState<TemplateGalleryScreen> {
     );
     if (target == null) return;
     final result = await ref
-        .read(resumeRepositoryProvider)
-        .saveResume(target.copyWith(templateId: _selected));
+        .read(resumeListViewModelProvider.notifier)
+        .save(target.copyWith(templateId: _selected));
     if (mounted) {
       showAppSnackBar(
         context,
