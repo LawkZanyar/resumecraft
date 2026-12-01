@@ -1,12 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../shared/data/fakes/fake_application_repository.dart';
-import '../../../shared/domain/domain.dart';
-import '../../auth/data/account_providers.dart';
-
-final applicationRepositoryProvider = Provider<ApplicationRepository>(
-  (ref) => FakeApplicationRepository(),
-);
+import '../../../../shared/domain/domain.dart';
+import '../../../auth/data/account_providers.dart';
+import '../../data/application_providers.dart';
 
 final applicationsProvider = StreamProvider<List<JobApplication>>((ref) {
   final uid = ref.watch(currentUserIdProvider);

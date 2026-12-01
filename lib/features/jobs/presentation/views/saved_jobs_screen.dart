@@ -6,7 +6,7 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../jobs_providers.dart';
+import '../viewmodels/job_details_view_model.dart';
 import '../widgets/job_card.dart';
 
 class SavedJobsScreen extends ConsumerWidget {

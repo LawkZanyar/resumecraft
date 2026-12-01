@@ -1,12 +1,12 @@
 import 'package:go_router/go_router.dart';
 
-import '../../applications/presentation/screens/application_details_screen.dart';
-import '../../applications/presentation/screens/stats_screen.dart';
-import '../../applications/presentation/screens/tracker_screen.dart';
-import 'screens/job_details_screen.dart';
-import 'screens/job_search_screen.dart';
-import 'screens/nearby_jobs_screen.dart';
-import 'screens/saved_jobs_screen.dart';
+import '../../applications/presentation/views/application_details_screen.dart';
+import '../../applications/presentation/views/stats_screen.dart';
+import '../../applications/presentation/views/tracker_screen.dart';
+import 'views/job_details_screen.dart';
+import 'views/job_search_screen.dart';
+import 'views/nearby_jobs_screen.dart';
+import 'views/saved_jobs_screen.dart';
 
 /// Sub-routes of the Jobs tab (`/jobs/...`).
 final jobsRoutes = <RouteBase>[

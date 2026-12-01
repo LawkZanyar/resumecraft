@@ -9,7 +9,7 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../jobs/presentation/widgets/job_card.dart';
-import '../application_providers.dart';
+import '../viewmodels/tracker_view_model.dart';
 
 Color statusColor(ApplicationStatus s) => switch (s) {
   ApplicationStatus.interested => AppColors.textSecondary,

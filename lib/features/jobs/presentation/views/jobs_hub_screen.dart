@@ -6,8 +6,8 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../applications/presentation/application_providers.dart';
-import '../jobs_providers.dart';
+import '../../../applications/presentation/viewmodels/tracker_view_model.dart';
+import '../viewmodels/job_search_view_model.dart';
 import '../widgets/job_card.dart';
 
 /// Jobs tab: search, nearby, saved jobs and the application tracker.

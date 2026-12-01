@@ -7,7 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../application_providers.dart';
+import '../viewmodels/tracker_view_model.dart';
 import '../widgets/application_widgets.dart';
 
 /// Application tracker grouped by status, with upcoming events on top.

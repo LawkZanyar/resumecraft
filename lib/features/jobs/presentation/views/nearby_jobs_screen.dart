@@ -8,58 +8,22 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../domain/geo.dart';
-import '../jobs_providers.dart';
+import '../viewmodels/nearby_jobs_view_model.dart';
 import '../widgets/job_card.dart';
 
 /// Nearby layout: radius control and job markers around a center point.
 /// Phase 1 uses a labeled sample location; GPS and the real map come in Phase 3.
-class NearbyJobsScreen extends ConsumerStatefulWidget {
+class NearbyJobsScreen extends ConsumerWidget {
   const NearbyJobsScreen({super.key});
 
   @override
-  ConsumerState<NearbyJobsScreen> createState() => _NearbyJobsScreenState();
-}
-
-class _NearbyJobsScreenState extends ConsumerState<NearbyJobsScreen> {
-  double _radius = 25;
-  AsyncValue<List<Job>> _jobs = const AsyncLoading();
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() => _jobs = const AsyncLoading());
-    final r = await ref
-        .read(jobRepositoryProvider)
-        .searchJobs(
-          JobQuery(
-            latitude: sampleCenter.latitude,
-            longitude: sampleCenter.longitude,
-            radiusKm: _radius,
-            pageSize: 100,
-          ),
-        );
-    if (!mounted) return;
-    setState(
-      () => _jobs = r.when(
-        ok: (p) => AsyncData(p.jobs),
-        err: (f) => AsyncError(f, StackTrace.current),
-      ),
-    );
-  }
-
-  double _dist(Job j) =>
-      distanceKm(sampleCenter.latitude, sampleCenter.longitude, j.latitude!, j.longitude!);
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final st = ref.watch(nearbyJobsViewModelProvider);
+    final vm = ref.read(nearbyJobsViewModelProvider.notifier);
     return Scaffold(
       appBar: AppBar(title: const Text('Nearby jobs')),
       body: ListView(
@@ -76,47 +40,46 @@ class _NearbyJobsScreenState extends ConsumerState<NearbyJobsScreen> {
             ),
           ),
           AppSpacing.gapSm,
-          const PhaseLockedButton(
-            phase: 3,
+          const SprintLockedButton(
+            sprint: 3,
             label: 'Use my location',
             icon: Icons.my_location_rounded,
           ),
           AppSpacing.gapLg,
           Text(
-            'Search radius: ${_radius.round()} km',
+            'Search radius: ${st.radiusKm.round()} km',
             style: Theme.of(context).textTheme.titleSmall,
           ),
           Slider(
             key: const Key('radius_slider'),
-            value: _radius,
+            value: st.radiusKm,
             min: 5,
             max: 200,
             divisions: 39,
-            label: '${_radius.round()} km',
-            onChanged: (v) => setState(() => _radius = v),
-            onChangeEnd: (_) => _load(),
+            label: '${st.radiusKm.round()} km',
+            onChanged: vm.setRadius,
+            onChangeEnd: (_) => vm.load(),
           ),
-          _jobs.when(
+          st.jobs.when(
             loading: () => const LoadingView(),
-            error: (e, _) => ErrorView(error: e, onRetry: _load),
+            error: (e, _) => ErrorView(error: e, onRetry: vm.load),
             data: (jobs) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _RadarLayout(jobs: jobs, radiusKm: _radius),
+                _RadarLayout(jobs: jobs, radiusKm: st.radiusKm),
                 AppSpacing.gapSm,
                 Text(
-                  'Layout preview. The interactive map arrives in Phase 3.',
+                  'Layout preview. The interactive map arrives in Sprint 3.',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
-                SectionHeader('${jobs.length} jobs within ${_radius.round()} km'),
+                SectionHeader('${jobs.length} jobs within ${st.radiusKm.round()} km'),
                 if (jobs.isEmpty)
                   EmptyView(
                     icon: Icons.location_searching_rounded,
                     title: 'No jobs in this radius',
                     action: OutlinedButton(
                       onPressed: () {
-                        setState(() => _radius = math.min(200, _radius * 2));
-                        _load();
+                        vm.widen();
                       },
                       child: const Text('Widen the search'),
                     ),
@@ -124,7 +87,7 @@ class _NearbyJobsScreenState extends ConsumerState<NearbyJobsScreen> {
                 for (final j in jobs)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: JobCard(job: j, distanceKm: _dist(j)),
+                    child: JobCard(job: j, distanceKm: vm.distanceOf(j)),
                   ),
               ],
             ),

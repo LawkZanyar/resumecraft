@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:resumecraft/features/applications/presentation/application_providers.dart';
-import 'package:resumecraft/features/applications/presentation/screens/tracker_screen.dart';
+import 'package:resumecraft/features/applications/data/application_providers.dart';
+import 'package:resumecraft/features/applications/presentation/viewmodels/tracker_view_model.dart';
+import 'package:resumecraft/features/applications/presentation/views/tracker_screen.dart';
 import 'package:resumecraft/shared/data/fakes/fake_application_repository.dart';
 import 'package:resumecraft/shared/data/sample/sample_jobs.dart';
 import 'package:resumecraft/shared/domain/domain.dart';

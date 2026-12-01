@@ -1,10 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../shared/data/fakes/fake_job_repository.dart';
-import '../../../shared/domain/domain.dart';
-import '../../auth/data/account_providers.dart';
-
-final jobRepositoryProvider = Provider<JobRepository>((ref) => FakeJobRepository());
+import '../../../../shared/domain/domain.dart';
+import '../../data/jobs_providers.dart';
 
 /// State of a job search: the query, the jobs loaded so far, and paging.
 class JobSearchState {
@@ -49,7 +46,8 @@ class JobSearchState {
   );
 }
 
-class JobSearchController extends Notifier<JobSearchState> {
+/// ViewModel of the job search: query, results and paging.
+class JobSearchViewModel extends Notifier<JobSearchState> {
   @override
   JobSearchState build() {
     Future.microtask(() => search(const JobQuery()));
@@ -86,20 +84,6 @@ class JobSearchController extends Notifier<JobSearchState> {
   }
 }
 
-final jobSearchProvider = NotifierProvider<JobSearchController, JobSearchState>(
-  JobSearchController.new,
-);
-
-final jobByIdProvider = FutureProvider.family<Job, String>((ref, id) async {
-  return (await ref.watch(jobRepositoryProvider).getJob(id)).unwrap();
-});
-
-final savedJobsProvider = StreamProvider<List<Job>>((ref) {
-  final uid = ref.watch(currentUserIdProvider);
-  if (uid == null) return Stream.value(const []);
-  return ref.watch(jobRepositoryProvider).watchSavedJobs(uid);
-});
-
-final isJobSavedProvider = Provider.family<bool, String>(
-  (ref, id) => ref.watch(savedJobsProvider).value?.any((j) => j.jobId == id) ?? false,
+final jobSearchProvider = NotifierProvider<JobSearchViewModel, JobSearchState>(
+  JobSearchViewModel.new,
 );
