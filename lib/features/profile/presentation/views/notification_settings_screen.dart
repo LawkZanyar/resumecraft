@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/phase_label.dart';
-import '../profile_providers.dart';
+import '../../../../core/widgets/sprint_label.dart';
+import '../viewmodels/notification_settings_view_model.dart';
 
 class NotificationSettingsScreen extends ConsumerWidget {
   const NotificationSettingsScreen({super.key});
@@ -18,9 +18,9 @@ class NotificationSettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: AppSpacing.page,
         children: [
-          const SectionHeader('Reminders', trailing: PhaseLabel(4)),
+          const SectionHeader('Reminders', trailing: SprintLabel(4)),
           Text(
-            'Your choices are saved now. Reminders start being scheduled in Phase 4.',
+            'Your choices are saved now. Reminders start being scheduled in Sprint 4.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
           AppSpacing.gapMd,
@@ -32,21 +32,18 @@ class NotificationSettingsScreen extends ConsumerWidget {
                   title: const Text('Interview reminders'),
                   subtitle: const Text('Before a scheduled interview'),
                   value: prefs.interviewReminders,
-                  onChanged: (v) =>
-                      controller.update(prefs.copyWith(interviewReminders: v)),
+                  onChanged: (v) => controller.update(prefs.copyWith(interviewReminders: v)),
                 ),
                 SwitchListTile(
                   title: const Text('Follow-up reminders'),
                   subtitle: const Text('When it is time to follow up'),
                   value: prefs.followUpReminders,
-                  onChanged: (v) =>
-                      controller.update(prefs.copyWith(followUpReminders: v)),
+                  onChanged: (v) => controller.update(prefs.copyWith(followUpReminders: v)),
                 ),
                 SwitchListTile(
                   title: const Text('Deadline reminders'),
                   value: prefs.deadlineReminders,
-                  onChanged: (v) =>
-                      controller.update(prefs.copyWith(deadlineReminders: v)),
+                  onChanged: (v) => controller.update(prefs.copyWith(deadlineReminders: v)),
                 ),
               ],
             ),

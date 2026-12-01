@@ -4,15 +4,15 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/sprint_label.dart';
 import '../features/ai_assistant/presentation/assistant_routes.dart';
-import '../features/ai_assistant/presentation/screens/assistant_hub_screen.dart';
+import '../features/ai_assistant/presentation/views/assistant_hub_screen.dart';
 import '../features/auth/data/account_providers.dart';
 import '../features/auth/presentation/auth_routes.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/jobs/presentation/jobs_routes.dart';
 import '../features/jobs/presentation/screens/jobs_hub_screen.dart';
 import '../features/profile/presentation/profile_routes.dart';
-import '../features/profile/presentation/screens/notification_settings_screen.dart';
-import '../features/profile/presentation/screens/profile_screen.dart';
+import '../features/profile/presentation/views/notification_settings_screen.dart';
+import '../features/profile/presentation/views/profile_screen.dart';
 import '../features/resume/presentation/resume_routes.dart';
 import '../features/resume/presentation/screens/resume_list_screen.dart';
 import '../features/vault/presentation/screens/vault_screen.dart';

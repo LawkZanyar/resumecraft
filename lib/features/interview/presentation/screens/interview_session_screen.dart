@@ -7,9 +7,9 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../ai/presentation/ai_providers.dart';
+import '../../../ai/data/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../interview_providers.dart';
 import '../widgets/answer_feedback.dart';
@@ -125,7 +125,7 @@ class _InterviewSessionScreenState extends ConsumerState<InterviewSessionScreen>
                 Icon(Icons.mic_none_rounded, size: 18),
                 SizedBox(width: 6),
                 Expanded(child: Text('Answer by voice')),
-                PhaseLabel(3),
+                SprintLabel(3),
               ],
             ),
             AppSpacing.gapLg,

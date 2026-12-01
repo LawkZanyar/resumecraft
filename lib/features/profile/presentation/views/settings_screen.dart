@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../app/theme/theme_mode_controller.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../viewmodels/profile_view_models.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final mode = ref.watch(themeModeProvider);
+    final mode = ref.watch(appearanceViewModelProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Appearance')),
       body: ListView(
@@ -23,14 +23,11 @@ class SettingsScreen extends ConsumerWidget {
             child: RadioGroup<ThemeMode>(
               groupValue: mode,
               onChanged: (m) {
-                if (m != null) ref.read(themeModeProvider.notifier).setMode(m);
+                if (m != null) ref.read(appearanceViewModelProvider.notifier).setMode(m);
               },
               child: const Column(
                 children: [
-                  RadioListTile(
-                    value: ThemeMode.system,
-                    title: Text('Use device setting'),
-                  ),
+                  RadioListTile(value: ThemeMode.system, title: Text('Use device setting')),
                   RadioListTile(value: ThemeMode.light, title: Text('Light')),
                   RadioListTile(value: ThemeMode.dark, title: Text('Dark')),
                 ],
