@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../ai/data/ai_providers.dart';
 import '../../../ai/domain/ai_models.dart';
-import '../../../resume/presentation/resume_providers.dart';
+import '../../../resume/data/resume_providers.dart';
 
 /// True when the offline sample engine answers (results show "Sample AI result").
 final aiIsSampleProvider = Provider<bool>((ref) => ref.watch(aiServiceProvider).isSample);

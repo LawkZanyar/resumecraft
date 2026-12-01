@@ -8,12 +8,12 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../domain/resume_templates.dart';
-import '../resume_providers.dart';
 import '../templates/resume_document.dart';
+import '../viewmodels/resume_list_view_model.dart';
 
 enum _MenuAction { edit, preview, customize, rename, duplicate, exportPdf, delete }
 
@@ -23,7 +23,7 @@ class ResumeCard extends ConsumerWidget {
   final Resume resume;
 
   Future<void> _onMenu(BuildContext context, WidgetRef ref, _MenuAction a) async {
-    final repo = ref.read(resumeRepositoryProvider);
+    final vm = ref.read(resumeListViewModelProvider.notifier);
     final id = resume.resumeId;
     switch (a) {
       case _MenuAction.edit:
@@ -33,12 +33,12 @@ class ResumeCard extends ConsumerWidget {
       case _MenuAction.customize:
         await context.push(Routes.resumeCustomize(id));
       case _MenuAction.exportPdf:
-        showAppSnackBar(context, 'PDF export is available in Phase 2.');
+        showAppSnackBar(context, 'PDF export is available in Sprint 2.');
       case _MenuAction.rename:
         final title = await showRenameDialog(context, resume.title);
-        if (title != null) await repo.renameResume(id, title);
+        if (title != null) await vm.rename(id, title);
       case _MenuAction.duplicate:
-        final r = await repo.duplicateResume(id);
+        final r = await vm.duplicate(id);
         if (context.mounted) {
           showAppSnackBar(context, r.isOk ? 'Resume duplicated' : 'Could not duplicate');
         }
@@ -54,7 +54,7 @@ class ResumeCard extends ConsumerWidget {
             ],
           ),
         );
-        if (ok ?? false) await repo.deleteResume(id);
+        if (ok ?? false) await vm.delete(id);
     }
   }
 
@@ -83,7 +83,12 @@ class ResumeCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(resume.title, style: text.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(
+                  resume.title,
+                  style: text.titleMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 AppSpacing.gapXs,
                 Text('${template.name} template', style: text.bodySmall),
                 Text('Edited ${Formatters.relative(resume.updatedAt)}', style: text.bodySmall),
@@ -113,9 +118,7 @@ class ResumeCard extends ConsumerWidget {
               const PopupMenuItem(value: _MenuAction.customize, child: Text('Customize')),
               const PopupMenuItem(
                 value: _MenuAction.exportPdf,
-                child: Row(
-                  children: [Text('Export PDF'), SizedBox(width: 8), PhaseLabel(2)],
-                ),
+                child: Row(children: [Text('Export PDF'), SizedBox(width: 8), SprintLabel(2)]),
               ),
               const PopupMenuItem(value: _MenuAction.rename, child: Text('Rename')),
               const PopupMenuItem(value: _MenuAction.duplicate, child: Text('Duplicate')),

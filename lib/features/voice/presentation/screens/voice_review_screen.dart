@@ -13,8 +13,8 @@ import '../../../ai/data/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../../../ai_assistant/presentation/widgets/resume_picker.dart';
 import '../../../auth/data/account_providers.dart';
-import '../../../resume/presentation/resume_providers.dart';
 import '../voice_providers.dart';
+import '../../../resume/data/resume_providers.dart';
 
 /// Review and edit organized voice content before adding it to a resume.
 class VoiceReviewScreen extends ConsumerStatefulWidget {

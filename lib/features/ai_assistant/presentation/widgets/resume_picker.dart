@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../../../resume/presentation/resume_providers.dart';
+import '../../../resume/presentation/viewmodels/resume_list_view_model.dart';
 
 /// Dropdown of the user's resumes. Calls [onChanged] with the chosen resume,
 /// and picks the most recent one automatically.

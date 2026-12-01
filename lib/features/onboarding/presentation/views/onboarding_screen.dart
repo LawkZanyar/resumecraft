@@ -4,8 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../core/providers/core_providers.dart';
-import '../viewmodels/session_view_model.dart';
+import '../viewmodels/onboarding_view_model.dart';
 
 class _Page {
   const _Page(this.icon, this.title, this.body);
@@ -39,6 +38,13 @@ const _pages = [
     'Answer realistic questions and get scored feedback that only uses your '
         'real background.',
   ),
+  _Page(
+    Icons.handshake_outlined,
+    'For job seekers and employers',
+    'Job seekers build resumes, apply and chat with employers. Employers post '
+        'jobs, review applicants and reply in the same app. You choose your role '
+        'when you create an account.',
+  ),
 ];
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -59,7 +65,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _finish() async {
-    await ref.read(sharedPreferencesProvider).setBool(onboardingSeenKey, true);
+    await ref.read(onboardingViewModelProvider.notifier).markSeen();
     if (mounted) context.go(Routes.login);
   }
 
@@ -82,31 +88,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 onPageChanged: (i) => setState(() => _index = i),
                 itemBuilder: (context, i) {
                   final page = _pages[i];
-                  return Padding(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircleAvatar(
-                          radius: 64,
-                          backgroundColor: scheme.secondaryContainer,
-                          child: Icon(page.icon, size: 60, color: scheme.secondary),
-                        ),
-                        AppSpacing.gapXl,
-                        Text(
-                          page.title,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                        AppSpacing.gapMd,
-                        Text(
-                          page.body,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
-                        ),
-                      ],
+                  return Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CircleAvatar(
+                            radius: 64,
+                            backgroundColor: scheme.secondaryContainer,
+                            child: Icon(page.icon, size: 60, color: scheme.secondary),
+                          ),
+                          AppSpacing.gapXl,
+                          Text(
+                            page.title,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
+                          AppSpacing.gapMd,
+                          Text(
+                            page.body,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },

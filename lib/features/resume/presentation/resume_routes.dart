@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
 
-import 'screens/customize_screen.dart';
-import 'screens/resume_editor_screen.dart';
-import 'screens/resume_preview_screen.dart';
-import 'screens/template_gallery_screen.dart';
+import 'views/customize_screen.dart';
+import 'views/resume_editor_screen.dart';
+import 'views/resume_preview_screen.dart';
+import 'views/template_gallery_screen.dart';
 
 /// Sub-routes of the My Resumes tab (`/resumes/...`).
 final resumeRoutes = <RouteBase>[

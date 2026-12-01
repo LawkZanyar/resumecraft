@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../resume_providers.dart';
 import '../templates/resume_document.dart';
+import '../viewmodels/resume_list_view_model.dart';
 
 /// Live preview of a resume exactly as its template renders it.
 class ResumePreviewScreen extends ConsumerWidget {
@@ -58,8 +58,8 @@ class ResumePreviewScreen extends ConsumerWidget {
                 child: ResumeDocument(resume: r),
               ),
               AppSpacing.gapLg,
-              const PhaseLockedButton(
-                phase: 2,
+              const SprintLockedButton(
+                sprint: 2,
                 label: 'Export PDF',
                 icon: Icons.picture_as_pdf_outlined,
               ),
