@@ -4,64 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../../shared/domain/domain.dart';
-import '../../../ai/domain/ai_models.dart';
-import '../../../ai/presentation/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
-import '../../../resume/presentation/resume_providers.dart';
+import '../viewmodels/assistant_view_models.dart';
 import '../widgets/resume_picker.dart';
-
-/// One piece of resume text the AI can improve.
-class ImproveItem {
-  const ImproveItem({
-    required this.key,
-    required this.label,
-    required this.text,
-    required this.apply,
-    this.role = '',
-    this.company = '',
-  });
-
-  final String key;
-  final String label;
-  final String text;
-  final Resume Function(Resume resume, String newText) apply;
-  final String role;
-  final String company;
-
-  bool get isExperience => role.isNotEmpty || company.isNotEmpty;
-}
-
-List<ImproveItem> improveItemsFor(Resume r) => [
-  ImproveItem(
-    key: 'summary',
-    label: 'Professional summary',
-    text: r.personalInformation.summary,
-    apply: (r, t) => r.copyWith(personalInformation: r.personalInformation.copyWith(summary: t)),
-  ),
-  for (final e in r.experience)
-    ImproveItem(
-      key: 'exp-${e.id}',
-      label: [e.role, e.company].where((s) => s.isNotEmpty).join(' at '),
-      text: e.description,
-      role: e.role,
-      company: e.company,
-      apply: (r, t) => r.copyWith(
-        experience: [for (final x in r.experience) x.id == e.id ? x.copyWith(description: t) : x],
-      ),
-    ),
-  for (final p in r.projects)
-    ImproveItem(
-      key: 'proj-${p.id}',
-      label: 'Project: ${p.name}',
-      text: p.description,
-      apply: (r, t) => r.copyWith(
-        projects: [for (final x in r.projects) x.id == p.id ? x.copyWith(description: t) : x],
-      ),
-    ),
-];
-
-enum _Action { rewrite, grammar, generate }
 
 /// Rewrite, grammar correction and description generation, with review.
 class ImproveResumeScreen extends ConsumerStatefulWidget {
@@ -72,34 +17,15 @@ class ImproveResumeScreen extends ConsumerStatefulWidget {
 }
 
 class _ImproveResumeScreenState extends ConsumerState<ImproveResumeScreen> {
-  Resume? _resume;
-  final Map<String, AsyncValue<TextSuggestion>> _results = {};
+  ImproveResumeViewModel get _vm => ref.read(improveResumeViewModelProvider.notifier);
 
-  Future<void> _run(ImproveItem item, _Action action) async {
-    final ai = ref.read(aiServiceProvider);
-    var notes = item.text;
-    if (action == _Action.generate) {
-      final typed = await _askNotes(item);
-      if (typed == null || typed.trim().isEmpty) return;
-      notes = typed;
+  Future<void> _run(ImproveItem item, ImproveAction action) async {
+    String? notes;
+    if (action == ImproveAction.generate) {
+      notes = await _askNotes(item);
+      if (notes == null || notes.trim().isEmpty) return;
     }
-    setState(() => _results[item.key] = const AsyncLoading());
-    final out = switch (action) {
-      _Action.rewrite => await ai.rewriteText(item.text, context: item.label),
-      _Action.grammar => await ai.correctGrammar(item.text),
-      _Action.generate => await ai.generateDescription(
-        role: item.role,
-        company: item.company,
-        notes: notes,
-      ),
-    };
-    if (!mounted) return;
-    setState(() {
-      _results[item.key] = out.when(
-        ok: AsyncData.new,
-        err: (f) => AsyncError(f, StackTrace.current),
-      );
-    });
+    await _vm.run(item, action, notes: notes);
   }
 
   Future<String?> _askNotes(ImproveItem item) {
@@ -124,38 +50,25 @@ class _ImproveResumeScreenState extends ConsumerState<ImproveResumeScreen> {
   }
 
   Future<void> _accept(ImproveItem item, String text) async {
-    final r = _resume;
-    if (r == null) return;
-    final result = await ref.read(resumeRepositoryProvider).saveResume(item.apply(r, text));
+    final result = await _vm.accept(item, text);
     if (!mounted) return;
     result.when(
-      ok: (saved) {
-        setState(() {
-          _resume = saved;
-          _results.remove(item.key);
-        });
-        showAppSnackBar(context, 'Change saved to your resume');
-      },
+      ok: (_) => showAppSnackBar(context, 'Change saved to your resume'),
       err: (f) => showAppSnackBar(context, f.message, error: true),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final isSample = ref.watch(aiServiceProvider).isSample;
-    final r = _resume;
+    final isSample = ref.watch(aiIsSampleProvider);
+    final state = ref.watch(improveResumeViewModelProvider);
+    final r = state.resume;
     return Scaffold(
       appBar: AppBar(title: const Text('Improve resume')),
       body: ListView(
         padding: AppSpacing.page,
         children: [
-          ResumePicker(
-            selectedId: r?.resumeId,
-            onChanged: (x) => setState(() {
-              _resume = x;
-              _results.clear();
-            }),
-          ),
+          ResumePicker(selectedId: r?.resumeId, onChanged: _vm.select),
           AppSpacing.gapLg,
           if (r != null)
             for (final item in improveItemsFor(r))
@@ -180,23 +93,23 @@ class _ImproveResumeScreenState extends ConsumerState<ImproveResumeScreen> {
                               key: Key('rewrite_${item.key}'),
                               avatar: const Icon(Icons.auto_fix_high_rounded, size: 18),
                               label: const Text('Rewrite'),
-                              onPressed: () => _run(item, _Action.rewrite),
+                              onPressed: () => _run(item, ImproveAction.rewrite),
                             ),
                             ActionChip(
                               avatar: const Icon(Icons.spellcheck_rounded, size: 18),
                               label: const Text('Fix grammar'),
-                              onPressed: () => _run(item, _Action.grammar),
+                              onPressed: () => _run(item, ImproveAction.grammar),
                             ),
                           ],
                           if (item.isExperience)
                             ActionChip(
                               avatar: const Icon(Icons.edit_note_rounded, size: 18),
                               label: const Text('Generate from notes'),
-                              onPressed: () => _run(item, _Action.generate),
+                              onPressed: () => _run(item, ImproveAction.generate),
                             ),
                         ],
                       ),
-                      if (_results[item.key] case final res?)
+                      if (state.results[item.key] case final res?)
                         Padding(
                           padding: const EdgeInsets.only(top: AppSpacing.md),
                           child: res.when(
@@ -207,7 +120,7 @@ class _ImproveResumeScreenState extends ConsumerState<ImproveResumeScreen> {
                               suggestion: s,
                               isSample: isSample,
                               onAccept: (t) => _accept(item, t),
-                              onReject: () => setState(() => _results.remove(item.key)),
+                              onReject: () => _vm.reject(item),
                             ),
                           ),
                         ),

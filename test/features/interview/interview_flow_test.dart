@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resumecraft/features/ai/data/fake_ai_service.dart';
 import 'package:resumecraft/features/ai/domain/ai_models.dart';
-import 'package:resumecraft/features/ai/presentation/ai_providers.dart';
+import 'package:resumecraft/features/ai/data/ai_providers.dart';
 import 'package:resumecraft/features/interview/presentation/interview_providers.dart';
 import 'package:resumecraft/features/interview/presentation/screens/interview_session_screen.dart';
 import 'package:resumecraft/shared/data/fakes/fake_interview_repository.dart';

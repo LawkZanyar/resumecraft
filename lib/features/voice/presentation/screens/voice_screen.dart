@@ -6,10 +6,10 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/data/sample/sample_ai.dart';
-import '../../../ai/presentation/ai_providers.dart';
+import '../../../ai/data/ai_providers.dart';
 import '../voice_providers.dart';
 
 /// Voice-to-resume: describe your background, then let AI organize it.
@@ -73,7 +73,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: () =>
-                        showAppSnackBar(context, 'Live recording is available in Phase 3.'),
+                        showAppSnackBar(context, 'Live recording is available in Sprint 3.'),
                     child: const Padding(
                       padding: EdgeInsets.all(28),
                       child: Icon(Icons.mic_none_rounded, size: 44),
@@ -81,7 +81,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
                   ),
                 ),
                 AppSpacing.gapSm,
-                const PhaseLabel(3),
+                const SprintLabel(3),
               ],
             ),
           ),

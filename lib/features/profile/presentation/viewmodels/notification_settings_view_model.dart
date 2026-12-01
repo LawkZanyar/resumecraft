@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/providers/core_providers.dart';
+import '../../../../core/providers/core_providers.dart';
 
 /// Notification preferences stored on the device.
 class NotificationPrefs {
@@ -23,16 +23,16 @@ class NotificationPrefs {
     bool? followUpReminders,
     bool? deadlineReminders,
     int? reminderLeadHours,
-  }) =>
-      NotificationPrefs(
-        interviewReminders: interviewReminders ?? this.interviewReminders,
-        followUpReminders: followUpReminders ?? this.followUpReminders,
-        deadlineReminders: deadlineReminders ?? this.deadlineReminders,
-        reminderLeadHours: reminderLeadHours ?? this.reminderLeadHours,
-      );
+  }) => NotificationPrefs(
+    interviewReminders: interviewReminders ?? this.interviewReminders,
+    followUpReminders: followUpReminders ?? this.followUpReminders,
+    deadlineReminders: deadlineReminders ?? this.deadlineReminders,
+    reminderLeadHours: reminderLeadHours ?? this.reminderLeadHours,
+  );
 }
 
-class NotificationPrefsController extends Notifier<NotificationPrefs> {
+/// ViewModel of the notification settings (stored on the device).
+class NotificationSettingsViewModel extends Notifier<NotificationPrefs> {
   static const _prefix = 'notif_';
 
   @override
@@ -57,6 +57,6 @@ class NotificationPrefsController extends Notifier<NotificationPrefs> {
 }
 
 final notificationPrefsProvider =
-    NotifierProvider<NotificationPrefsController, NotificationPrefs>(
-  NotificationPrefsController.new,
-);
+    NotifierProvider<NotificationSettingsViewModel, NotificationPrefs>(
+      NotificationSettingsViewModel.new,
+    );

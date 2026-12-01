@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../shared/data/fakes/fake_interview_repository.dart';
 import '../../../shared/domain/domain.dart';
+import '../../ai/data/ai_providers.dart';
 import '../../ai/domain/ai_models.dart';
-import '../../ai/presentation/ai_providers.dart';
 import '../../auth/data/account_providers.dart';
 
 final interviewRepositoryProvider = Provider<InterviewRepository>(

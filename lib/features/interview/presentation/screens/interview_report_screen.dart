@@ -10,7 +10,7 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../../../ai/presentation/ai_providers.dart';
+import '../../../ai/data/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../interview_providers.dart';
 import '../widgets/answer_feedback.dart';

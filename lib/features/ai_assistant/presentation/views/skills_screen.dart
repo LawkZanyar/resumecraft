@@ -4,11 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../../shared/domain/domain.dart';
 import '../../../ai/domain/ai_models.dart';
-import '../../../ai/presentation/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
-import '../../../resume/presentation/resume_providers.dart';
+import '../viewmodels/assistant_view_models.dart';
 import '../widgets/resume_picker.dart';
 
 /// Skills that the user's own experience text supports.
@@ -20,64 +18,42 @@ class SkillsScreen extends ConsumerStatefulWidget {
 }
 
 class _SkillsScreenState extends ConsumerState<SkillsScreen> {
-  Resume? _resume;
-  AsyncValue<List<SkillSuggestion>>? _result;
-  final Set<String> _added = {};
+  SkillsViewModel get _vm => ref.read(skillsViewModelProvider.notifier);
 
   Future<void> _suggest() async {
-    final r = _resume;
-    if (r == null) return;
-    setState(() => _result = const AsyncLoading());
-    final out = await ref.read(aiServiceProvider).suggestSkills(r);
-    if (!mounted) return;
-    setState(
-      () => _result = out.when(ok: AsyncData.new, err: (f) => AsyncError(f, StackTrace.current)),
-    );
+    await _vm.suggest();
   }
 
   Future<void> _add(SkillSuggestion s) async {
-    final r = _resume;
-    if (r == null) return;
-    final updated = r.copyWith(skills: [...r.skills, s.skill]);
-    final result = await ref.read(resumeRepositoryProvider).saveResume(updated);
+    final title = ref.read(skillsViewModelProvider).resume?.title ?? '';
+    final result = await _vm.add(s);
     if (!mounted) return;
-    if (result.isOk) {
-      setState(() {
-        _resume = result.valueOrNull;
-        _added.add(s.skill);
-      });
-      showAppSnackBar(context, '"${s.skill}" added to ${r.title}');
-    } else {
-      showAppSnackBar(context, 'Could not add the skill.', error: true);
-    }
+    result.isOk
+        ? showAppSnackBar(context, '"${s.skill}" added to $title')
+        : showAppSnackBar(context, 'Could not add the skill.', error: true);
   }
 
   @override
   Widget build(BuildContext context) {
-    final isSample = ref.watch(aiServiceProvider).isSample;
+    final isSample = ref.watch(aiIsSampleProvider);
+    final state = ref.watch(skillsViewModelProvider);
+    final result = state.result;
     return Scaffold(
       appBar: AppBar(title: const Text('Skill recommendations')),
       body: ListView(
         padding: AppSpacing.page,
         children: [
-          ResumePicker(
-            selectedId: _resume?.resumeId,
-            onChanged: (r) => setState(() {
-              _resume = r;
-              _result = null;
-              _added.clear();
-            }),
-          ),
+          ResumePicker(selectedId: state.resume?.resumeId, onChanged: _vm.select),
           AppSpacing.gapLg,
           FilledButton.icon(
             key: const Key('suggest_skills_button'),
-            onPressed: _resume == null || _result is AsyncLoading ? null : _suggest,
+            onPressed: state.resume == null || result is AsyncLoading ? null : _suggest,
             icon: const Icon(Icons.psychology_alt_outlined),
             label: const Text('Suggest skills'),
           ),
           AppSpacing.gapLg,
-          if (_result != null)
-            _result!.when(
+          if (result != null)
+            result.when(
               loading: () => const AiLoadingView(message: 'Reading your experience…'),
               error: (e, _) => ErrorView(error: e, onRetry: _suggest),
               data: (list) => list.isEmpty
@@ -115,7 +91,7 @@ class _SkillsScreenState extends ConsumerState<SkillsScreen> {
                                       ],
                                     ),
                                   ),
-                                  _added.contains(s.skill)
+                                  state.added.contains(s.skill)
                                       ? const Icon(Icons.check_rounded)
                                       : TextButton(
                                           onPressed: () => _add(s),

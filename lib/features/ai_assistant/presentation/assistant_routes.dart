@@ -5,9 +5,9 @@ import '../../interview/presentation/screens/interview_session_screen.dart';
 import '../../interview/presentation/screens/interview_setup_screen.dart';
 import '../../voice/presentation/screens/voice_review_screen.dart';
 import '../../voice/presentation/screens/voice_screen.dart';
-import 'screens/analysis_screen.dart';
-import 'screens/improve_resume_screen.dart';
-import 'screens/skills_screen.dart';
+import 'views/analysis_screen.dart';
+import 'views/improve_resume_screen.dart';
+import 'views/skills_screen.dart';
 
 /// Sub-routes of the AI Career Assistant tab (`/assistant/...`).
 final assistantRoutes = <RouteBase>[
