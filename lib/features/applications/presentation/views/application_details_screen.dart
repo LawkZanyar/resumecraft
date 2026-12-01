@@ -6,10 +6,11 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../application_providers.dart';
+import '../viewmodels/application_details_view_model.dart';
+import '../viewmodels/tracker_view_model.dart';
 import '../widgets/application_widgets.dart';
 
 /// Change status, dates and notes of one application.
@@ -33,7 +34,7 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
   }
 
   Future<void> _save(JobApplication updated, {String? message}) async {
-    final r = await ref.read(applicationRepositoryProvider).updateApplication(updated);
+    final r = await ref.read(applicationDetailsViewModelProvider.notifier).save(updated);
     if (!mounted) return;
     if (!r.isOk) {
       showAppSnackBar(context, 'Could not save the change.', error: true);
@@ -72,7 +73,7 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
       ),
     );
     if (ok != true) return;
-    await ref.read(applicationRepositoryProvider).deleteApplication(a.applicationId);
+    await ref.read(applicationDetailsViewModelProvider.notifier).delete(a.applicationId);
     if (mounted) context.pop();
   }
 
@@ -178,8 +179,8 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                 ),
               ),
               AppSpacing.gapSm,
-              const PhaseLockedTile(
-                phase: 4,
+              const SprintLockedTile(
+                sprint: 4,
                 icon: Icons.notifications_active_outlined,
                 title: 'Reminders for these dates',
               ),
@@ -203,8 +204,8 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                 ),
               ),
               const SectionHeader('Follow-up message'),
-              const PhaseLockedButton(
-                phase: 4,
+              const SprintLockedButton(
+                sprint: 4,
                 label: 'Write a follow-up message with AI',
                 icon: Icons.auto_awesome,
               ),

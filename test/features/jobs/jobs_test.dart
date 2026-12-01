@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:resumecraft/features/jobs/data/jobs_providers.dart';
 import 'package:resumecraft/features/jobs/domain/geo.dart';
-import 'package:resumecraft/features/jobs/presentation/jobs_providers.dart';
-import 'package:resumecraft/features/jobs/presentation/screens/job_search_screen.dart';
+import 'package:resumecraft/features/jobs/presentation/views/job_search_screen.dart';
 import 'package:resumecraft/shared/data/fakes/fake_job_repository.dart';
 import 'package:resumecraft/shared/data/sample/sample_jobs.dart';
 import 'package:resumecraft/shared/domain/domain.dart';

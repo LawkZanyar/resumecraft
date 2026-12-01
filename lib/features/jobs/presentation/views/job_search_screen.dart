@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/data/sample/sample_jobs.dart';
-import '../jobs_providers.dart';
+import '../viewmodels/job_search_view_model.dart';
 import '../widgets/job_card.dart';
 
 /// Search by title, category and location.

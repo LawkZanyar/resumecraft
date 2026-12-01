@@ -7,12 +7,10 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/phase_label.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../../../applications/presentation/application_providers.dart';
-import '../../../auth/data/account_providers.dart';
-import '../jobs_providers.dart';
+import '../viewmodels/job_details_view_model.dart';
 import '../widgets/job_card.dart';
 
 /// Job details, company information and the application link.
@@ -21,31 +19,15 @@ class JobDetailsScreen extends ConsumerWidget {
 
   final String jobId;
 
-  Future<void> _toggleSave(BuildContext context, WidgetRef ref, Job job, bool saved) async {
-    final uid = ref.read(currentUserIdProvider);
-    if (uid == null) return;
-    final repo = ref.read(jobRepositoryProvider);
-    final r = saved ? await repo.removeSavedJob(uid, job.jobId) : await repo.saveJob(uid, job);
+  Future<void> _toggleSave(BuildContext context, WidgetRef ref, Job job) async {
+    final r = await ref.read(jobDetailsViewModelProvider.notifier).toggleSave(job);
     if (context.mounted && !r.isOk) {
       showAppSnackBar(context, 'Could not update saved jobs.', error: true);
     }
   }
 
   Future<void> _track(BuildContext context, WidgetRef ref, Job job) async {
-    final uid = ref.read(currentUserIdProvider);
-    if (uid == null) return;
-    final r = await ref
-        .read(applicationRepositoryProvider)
-        .addApplication(
-          JobApplication(
-            applicationId: '',
-            userId: uid,
-            jobId: job.jobId,
-            jobSnapshot: job,
-            status: ApplicationStatus.interested,
-            createdAt: DateTime.now(),
-          ),
-        );
+    final r = await ref.read(jobDetailsViewModelProvider.notifier).track(job);
     if (!context.mounted) return;
     r.when(
       ok: (a) => ScaffoldMessenger.of(context).showSnackBar(
@@ -74,7 +56,7 @@ class JobDetailsScreen extends ConsumerWidget {
               key: const Key('save_job'),
               tooltip: saved ? 'Remove from saved' : 'Save job',
               icon: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded),
-              onPressed: () => _toggleSave(context, ref, j, saved),
+              onPressed: () => _toggleSave(context, ref, j),
             ),
         ],
       ),
@@ -123,8 +105,8 @@ class JobDetailsScreen extends ConsumerWidget {
                 ),
               ),
               AppSpacing.gapXl,
-              const PhaseLockedButton(
-                phase: 4,
+              const SprintLockedButton(
+                sprint: 2,
                 label: 'Check compatibility with my resume',
                 icon: Icons.fact_check_outlined,
               ),

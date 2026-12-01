@@ -7,9 +7,13 @@ import '../features/ai_assistant/presentation/assistant_routes.dart';
 import '../features/ai_assistant/presentation/views/assistant_hub_screen.dart';
 import '../features/auth/data/account_providers.dart';
 import '../features/auth/presentation/auth_routes.dart';
+import '../features/employer/presentation/employer_routes.dart';
+import '../features/employer/presentation/views/applicants_screen.dart';
+import '../features/employer/presentation/views/employer_dashboard_screen.dart';
+import '../features/employer/presentation/views/my_jobs_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/jobs/presentation/jobs_routes.dart';
-import '../features/jobs/presentation/screens/jobs_hub_screen.dart';
+import '../features/jobs/presentation/views/jobs_hub_screen.dart';
 import '../features/profile/presentation/profile_routes.dart';
 import '../features/profile/presentation/views/notification_settings_screen.dart';
 import '../features/profile/presentation/views/profile_screen.dart';
@@ -103,13 +107,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [_tab(Routes.profile, const ProfileScreen(), profileRoutes)]),
           // 5-8: employer tabs (Fatemeh; Messages: Lawk).
           StatefulShellBranch(
-            routes: [_tab(Routes.dashboard, _soon('Dashboard', Icons.dashboard_outlined, 1))],
+            routes: [
+              _tab(Routes.dashboard, const EmployerDashboardScreen(), employerDashboardRoutes),
+            ],
           ),
           StatefulShellBranch(
-            routes: [_tab(Routes.myJobs, _soon('My Jobs', Icons.work_outline_rounded, 1))],
+            routes: [_tab(Routes.myJobs, const MyJobsScreen(), myJobsRoutes)],
           ),
           StatefulShellBranch(
-            routes: [_tab(Routes.applicants, _soon('Applicants', Icons.people_outline_rounded, 1))],
+            routes: [_tab(Routes.applicants, const ApplicantsScreen(), applicantsRoutes)],
           ),
           StatefulShellBranch(
             routes: [_tab(Routes.messages, _soon('Messages', Icons.forum_outlined, 2))],
