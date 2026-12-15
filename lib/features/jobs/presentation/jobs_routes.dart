@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../../ai_assistant/presentation/views/compatibility_screen.dart';
 import '../../applications/presentation/views/application_details_screen.dart';
 import '../../applications/presentation/views/stats_screen.dart';
 import '../../applications/presentation/views/tracker_screen.dart';
@@ -16,6 +17,12 @@ final jobsRoutes = <RouteBase>[
   GoRoute(
     path: 'view/:id',
     builder: (_, s) => JobDetailsScreen(jobId: s.pathParameters['id']!),
+    routes: [
+      GoRoute(
+        path: 'compatibility',
+        builder: (_, s) => CompatibilityScreen(jobId: s.pathParameters['id']!),
+      ),
+    ],
   ),
   GoRoute(
     path: 'tracker',

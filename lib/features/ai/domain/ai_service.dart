@@ -39,7 +39,24 @@ abstract interface class AiService {
     required String jobTitle,
     required InterviewCategory category,
     Resume? resume,
+    Job? job,
     int count = 5,
+  });
+
+  /// A follow-up that adapts to the previous answer, or null when the
+  /// answer needs no follow-up.
+  Future<Result<InterviewQuestion?>> generateFollowUpQuestion({
+    required InterviewQuestion question,
+    required String answer,
+    required AnswerEvaluation evaluation,
+    required String jobTitle,
+  });
+
+  /// A short, professional follow-up message for a tracked application,
+  /// using only the facts in [application] and the user's name.
+  Future<Result<TextSuggestion>> generateFollowUpMessage({
+    required JobApplication application,
+    required String userName,
   });
 
   /// Scores one answer on relevance, clarity, confidence language and completeness.
@@ -52,4 +69,19 @@ abstract interface class AiService {
 
   /// Final performance report for a finished session.
   Future<Result<InterviewReport>> summarizeInterview(InterviewSession session);
+
+  /// Compares a resume with a job: score, matched and missing skills, tips.
+  Future<Result<CompatibilityResult>> analyzeCompatibility(Resume resume, Job job);
+
+  /// Turns OCR text from a scanned resume into resume sections, marking
+  /// fields it is unsure about. Only uses text that is actually present.
+  Future<Result<ParsedResume>> parseResumeText(String text);
+
+  /// A professionally rewritten version of [resume] that keeps every fact.
+  Future<Result<Resume>> rewriteResume(Resume resume);
+
+  /// Applies an analysis's [suggestions] to [resume] (wording, structure,
+  /// bullets and summary only) and returns the revision for review.
+  /// Suggestions that need new facts become "[add ...]" gaps.
+  Future<Result<ResumeRevision>> applySuggestions(Resume resume, List<String> suggestions);
 }

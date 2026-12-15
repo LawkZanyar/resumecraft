@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../../chat/presentation/widgets/start_chat_button.dart';
 import '../viewmodels/application_details_view_model.dart';
 import '../viewmodels/tracker_view_model.dart';
 import '../widgets/application_widgets.dart';
@@ -107,25 +108,51 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                 ),
               ),
               const SectionHeader('Status'),
-              DropdownButtonFormField<ApplicationStatus>(
-                key: const Key('status_dropdown'),
-                initialValue: a.status,
-                decoration: const InputDecoration(labelText: 'Status'),
-                items: [
-                  for (final s in ApplicationStatus.values)
-                    DropdownMenuItem(value: s, child: StatusPill(s)),
-                ],
-                onChanged: (s) {
-                  if (s == null || s == a.status) return;
-                  final applied = s == ApplicationStatus.applied && a.applicationDate == null
-                      ? DateTime.now()
-                      : null;
-                  _save(
-                    a.copyWith(status: s, applicationDate: applied),
-                    message: 'Status: ${s.label}',
-                  );
-                },
-              ),
+              if (a.isInApp) ...[
+                // Sent in the app: the employer sets the status; it updates live here.
+                AppCard(
+                  key: const Key('in_app_status'),
+                  child: Row(
+                    children: [
+                      StatusPill(a.status),
+                      AppSpacing.gapMd,
+                      Expanded(
+                        child: Text(
+                          'Sent in the app. ${a.jobSnapshot.company} updates this status.',
+                          style: text.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                AppSpacing.gapSm,
+                StartChatButton(
+                  job: a.jobSnapshot,
+                  seekerId: a.userId,
+                  seekerName: a.seekerName,
+                  applicationId: a.applicationId,
+                  label: 'Message the employer',
+                ),
+              ] else
+                DropdownButtonFormField<ApplicationStatus>(
+                  key: const Key('status_dropdown'),
+                  initialValue: a.status,
+                  decoration: const InputDecoration(labelText: 'Status'),
+                  items: [
+                    for (final s in ApplicationStatus.values)
+                      DropdownMenuItem(value: s, child: StatusPill(s)),
+                  ],
+                  onChanged: (s) {
+                    if (s == null || s == a.status) return;
+                    final applied = s == ApplicationStatus.applied && a.applicationDate == null
+                        ? DateTime.now()
+                        : null;
+                    _save(
+                      a.copyWith(status: s, applicationDate: applied),
+                      message: 'Status: ${s.label}',
+                    );
+                  },
+                ),
               const SectionHeader('Dates'),
               AppCard(
                 padding: EdgeInsets.zero,

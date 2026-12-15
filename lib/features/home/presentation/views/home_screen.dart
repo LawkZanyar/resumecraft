@@ -10,6 +10,7 @@ import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../../../applications/presentation/widgets/application_widgets.dart';
+import '../../../chat/presentation/widgets/chat_widgets.dart';
 import '../../../jobs/presentation/widgets/job_card.dart';
 import '../viewmodels/home_view_model.dart';
 import '../widgets/home_widgets.dart';
@@ -27,6 +28,7 @@ class HomeScreen extends ConsumerWidget {
     final tips = ref.watch(homeTipsProvider);
     final apps = ref.watch(homeRecentApplicationsProvider);
     final posts = ref.watch(homeOpenPostsProvider);
+    final unread = ref.watch(homeUnreadMessagesProvider);
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
@@ -74,14 +76,16 @@ class HomeScreen extends ConsumerWidget {
               AppSpacing.gapLg,
               InterviewEntryCard(onTap: () => context.push(Routes.interview)),
               AppSpacing.gapMd,
-              const AppCard(
-                key: Key('home_messages'),
+              AppCard(
+                key: const Key('home_messages'),
+                onTap: () => context.push(Routes.inbox),
                 child: Row(
                   children: [
-                    Icon(Icons.forum_outlined),
+                    const Icon(Icons.forum_outlined),
                     AppSpacing.gapMd,
-                    Expanded(child: Text('Messages with employers')),
-                    SprintLabel(2),
+                    const Expanded(child: Text('Messages with employers')),
+                    UnreadBadge(unread),
+                    const Icon(Icons.chevron_right_rounded),
                   ],
                 ),
               ),

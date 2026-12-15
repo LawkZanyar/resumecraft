@@ -1,0 +1,12 @@
+{
+  "name": "resumecraft-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed_jobs.mjs",
+    "seed:prod": "node seed_jobs.mjs --prod"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}

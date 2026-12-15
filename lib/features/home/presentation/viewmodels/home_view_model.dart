@@ -6,7 +6,8 @@ import '../../../../shared/domain/domain.dart';
 import '../../../ai/data/ai_providers.dart';
 import '../../../applications/presentation/viewmodels/tracker_view_model.dart';
 import '../../../auth/data/account_providers.dart';
-import '../../../interview/presentation/interview_providers.dart';
+import '../../../chat/presentation/viewmodels/chat_view_models.dart';
+import '../../../interview/presentation/viewmodels/interview_view_model.dart';
 import '../../../jobs/data/jobs_providers.dart';
 import '../../../resume/domain/resume_completion.dart';
 import '../../../resume/presentation/viewmodels/resume_list_view_model.dart';
@@ -112,6 +113,9 @@ final homeRecentApplicationsProvider = Provider<AsyncValue<List<JobApplication>>
 final homeOpenPostsProvider = StreamProvider<List<Job>>(
   (ref) => ref.watch(jobPostRepositoryProvider).watchOpenPosts(),
 );
+
+/// Unread chat messages, for the Messages card.
+final homeUnreadMessagesProvider = Provider<int>((ref) => ref.watch(unreadMessagesProvider));
 
 /// ViewModel of the job seeker's Home dashboard: greeting, resume status,
 /// recent applications, jobs and AI tips.

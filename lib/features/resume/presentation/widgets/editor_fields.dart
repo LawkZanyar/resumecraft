@@ -46,12 +46,7 @@ class DraftField extends StatelessWidget {
 
 /// Card wrapping one list entry (an experience, a degree, ...).
 class EntryCard extends StatelessWidget {
-  const EntryCard({
-    super.key,
-    required this.title,
-    required this.onDelete,
-    required this.children,
-  });
+  const EntryCard({super.key, required this.title, required this.onDelete, required this.children});
 
   final String title;
   final VoidCallback onDelete;
@@ -99,9 +94,13 @@ class FieldPair extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [Expanded(child: left), AppSpacing.gapMd, Expanded(child: right)],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(child: left),
+      AppSpacing.gapMd,
+      Expanded(child: right),
+    ],
+  );
 }
 
 class AddEntryButton extends StatelessWidget {
@@ -112,10 +111,10 @@ class AddEntryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => OutlinedButton.icon(
-        onPressed: onPressed,
-        icon: const Icon(Icons.add_rounded),
-        label: Text(label),
-      );
+    onPressed: onPressed,
+    icon: const Icon(Icons.add_rounded),
+    label: Text(label),
+  );
 }
 
 class StepIntro extends StatelessWidget {
@@ -125,12 +124,12 @@ class StepIntro extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-        child: Text(
-          text,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+    child: Text(
+      text,
+      style: Theme.of(
+        context,
+      ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ),
+  );
 }

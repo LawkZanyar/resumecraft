@@ -8,12 +8,16 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.onTap,
+    this.onLongPress,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
     this.color,
   });
 
   final Widget child;
   final VoidCallback? onTap;
+
+  /// Opens a menu of actions (long-press gesture).
+  final VoidCallback? onLongPress;
   final EdgeInsetsGeometry padding;
   final Color? color;
 
@@ -44,6 +48,7 @@ class AppCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
           child: Padding(padding: padding, child: child),
         ),
       ),
@@ -65,9 +70,7 @@ class SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
       child: Row(
         children: [
-          Expanded(
-            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-          ),
+          Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium)),
           ?trailing,
           ?action,
         ],

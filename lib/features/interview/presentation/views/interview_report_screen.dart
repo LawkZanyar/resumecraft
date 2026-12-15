@@ -10,9 +10,9 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../../../ai/data/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
-import '../interview_providers.dart';
+import '../../../ai_assistant/presentation/viewmodels/assistant_view_models.dart';
+import '../viewmodels/interview_view_model.dart';
 import '../widgets/answer_feedback.dart';
 
 /// Final performance report for a saved session.
@@ -24,7 +24,7 @@ class InterviewReportScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sessions = ref.watch(interviewSessionsProvider);
-    final isSample = ref.watch(aiServiceProvider).isSample;
+    final isSample = ref.watch(aiIsSampleProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Interview report')),
       body: AsyncValueView<List<InterviewSession>>(

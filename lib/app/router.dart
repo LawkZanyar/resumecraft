@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/widgets/sprint_label.dart';
 import '../features/ai_assistant/presentation/assistant_routes.dart';
 import '../features/ai_assistant/presentation/views/assistant_hub_screen.dart';
 import '../features/auth/data/account_providers.dart';
 import '../features/auth/presentation/auth_routes.dart';
+import '../features/chat/presentation/chat_routes.dart';
+import '../features/chat/presentation/views/conversation_list_screen.dart';
 import '../features/employer/presentation/employer_routes.dart';
 import '../features/employer/presentation/views/applicants_screen.dart';
 import '../features/employer/presentation/views/employer_dashboard_screen.dart';
@@ -19,7 +20,7 @@ import '../features/profile/presentation/views/notification_settings_screen.dart
 import '../features/profile/presentation/views/profile_screen.dart';
 import '../features/resume/presentation/resume_routes.dart';
 import '../features/resume/presentation/views/resume_list_screen.dart';
-import '../features/vault/presentation/screens/vault_screen.dart';
+import '../features/vault/presentation/vault_routes.dart';
 import '../shared/domain/domain.dart';
 import 'not_found_screen.dart';
 import 'routes.dart';
@@ -55,10 +56,6 @@ String? authRedirect({required bool signedIn, required String location, UserRole
 GoRoute _tab(String path, Widget screen, [List<RouteBase> routes = const []]) =>
     GoRoute(path: path, builder: (_, _) => screen, routes: routes);
 
-/// Placeholder for a tab that is built in [sprint].
-Widget _soon(String title, IconData icon, int sprint) =>
-    SprintPlaceholderScreen(title: title, sprint: sprint, icon: icon);
-
 /// App router. Branch order is fixed: the role shells map their tabs onto
 /// these indexes (see [RoleShell]). Members replace their own tab lines.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -79,15 +76,15 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (_, state) => NotFoundScreen(location: state.uri.path),
     routes: [
       ...authRoutes,
-      // Full-screen routes for both roles. Vault (Lawk) is finished in Sprint 3;
-      // notification settings move to Lawk's notifications feature in Sprint 4.
-      GoRoute(path: Routes.vault, builder: (_, _) => const VaultScreen()),
+      // Full-screen routes for both roles. Notification settings move to
+      // Lawk's notifications feature in Sprint 4.
+      ...vaultRoutes,
       GoRoute(
         path: Routes.notificationSettings,
         builder: (_, _) => const NotificationSettingsScreen(),
       ),
-      // Chat (Lawk, Sprint 2): the job seeker's inbox.
-      GoRoute(path: Routes.inbox, builder: (_, _) => _soon('Messages', Icons.forum_outlined, 2)),
+      // Chat (Lawk): the job seeker's inbox and the chat screen, full screen.
+      ...chatRoutes,
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => RoleShell(navigationShell: shell),
         branches: [
@@ -111,15 +108,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               _tab(Routes.dashboard, const EmployerDashboardScreen(), employerDashboardRoutes),
             ],
           ),
-          StatefulShellBranch(
-            routes: [_tab(Routes.myJobs, const MyJobsScreen(), myJobsRoutes)],
-          ),
+          StatefulShellBranch(routes: [_tab(Routes.myJobs, const MyJobsScreen(), myJobsRoutes)]),
           StatefulShellBranch(
             routes: [_tab(Routes.applicants, const ApplicantsScreen(), applicantsRoutes)],
           ),
-          StatefulShellBranch(
-            routes: [_tab(Routes.messages, _soon('Messages', Icons.forum_outlined, 2))],
-          ),
+          StatefulShellBranch(routes: [_tab(Routes.messages, const ConversationListScreen())]),
         ],
       ),
     ],
