@@ -5,12 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../applications/presentation/widgets/application_widgets.dart';
 import '../viewmodels/employer_view_models.dart';
 import '../widgets/employer_widgets.dart';
+import '../widgets/recent_chats.dart';
 
 /// Employer home: open jobs, new applicants, applicants by status and the
 /// latest activity.
@@ -61,12 +61,26 @@ class EmployerDashboardScreen extends ConsumerWidget {
                 for (final a in d.recent)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: ApplicantTile(application: a),
+                    child: ApplicantTile(
+                      application: a,
+                      onTap: () => context.push(Routes.applicantDetails(a.applicationId)),
+                    ),
                   ),
-              const SectionHeader('Recent messages', trailing: SprintLabel(2)),
-              const AppCard(child: Text('Chat with applicants arrives in Sprint 2.')),
+              SectionHeader(
+                'Recent messages',
+                action: TextButton(
+                  onPressed: () => context.go(Routes.messages),
+                  child: const Text('All'),
+                ),
+              ),
+              const RecentChats(),
               AppSpacing.gapLg,
-              const SprintLockedButton(sprint: 2, label: 'Post a new job', icon: Icons.add_rounded),
+              FilledButton.icon(
+                key: const Key('dashboard_post_job'),
+                onPressed: () => context.push(Routes.jobPostNew),
+                icon: const Icon(Icons.add_rounded),
+                label: const Text('Post a new job'),
+              ),
             ],
           ),
         ),

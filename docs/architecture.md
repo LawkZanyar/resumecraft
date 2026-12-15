@@ -82,9 +82,9 @@ lib/
 | ProfileRepository | `FakeProfileRepository` | `FirestoreProfileRepository` |
 | ResumeRepository | `FakeResumeRepository` | `FirestoreResumeRepository` |
 | JobRepository | `FakeJobRepository` (sample) | `FirestoreJobRepository` or `JoobleJobRepository` |
-| JobPostRepository | `FakeJobPostRepository` (sample employer posts) | Firestore (Sprint 2) |
+| JobPostRepository | `FakeJobPostRepository` (sample employer posts) | `FirestoreJobPostRepository` |
 | ApplicationRepository | `FakeApplicationRepository` | `FirestoreApplicationRepository` |
-| ChatRepository | fake (Sprint 2) | Firestore (Sprint 2) |
+| ChatRepository | `FakeChatRepository` (one sample chat) | `FirestoreChatRepository` |
 | InterviewRepository | `FakeInterviewRepository` | `FirestoreInterviewRepository` |
 | NotificationRepository | `FakeNotificationRepository` | `FirestoreNotificationRepository` |
 | AiService | `FakeAiService` (labeled "Sample AI result") | `FirebaseAiService` (Gemini) |

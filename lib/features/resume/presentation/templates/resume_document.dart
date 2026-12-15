@@ -32,13 +32,23 @@ class ResumeDocument extends StatelessWidget {
           height: 1.35,
           fontFamily: _fontFamily(resume.customization.font),
         ),
-        child: _TemplateBody(resume: resume),
+        // A thumbnail shows the first page only; longer resumes are clipped.
+        child: fixedPage
+            ? SingleChildScrollView(
+                physics: const NeverScrollableScrollPhysics(),
+                child: _TemplateBody(resume: resume),
+              )
+            : _TemplateBody(resume: resume),
       ),
     );
-    return FittedBox(
-      fit: BoxFit.fitWidth,
-      alignment: Alignment.topCenter,
-      child: fixedPage ? ClipRect(child: page) : page,
+    // The page is a printed document: it keeps its own type size and is not
+    // affected by the phone's text-size setting (the preview can be zoomed).
+    return MediaQuery.withNoTextScaling(
+      child: FittedBox(
+        fit: BoxFit.fitWidth,
+        alignment: Alignment.topCenter,
+        child: fixedPage ? ClipRect(child: page) : page,
+      ),
     );
   }
 

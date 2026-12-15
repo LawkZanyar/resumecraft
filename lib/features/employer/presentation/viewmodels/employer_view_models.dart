@@ -17,7 +17,7 @@ final employerPostsProvider = StreamProvider<List<Job>>((ref) {
 final employerApplicationsProvider = StreamProvider<List<JobApplication>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
-  return ref.watch(employerApplicationRepositoryProvider).watchEmployerApplications(uid);
+  return ref.watch(applicationRepositoryProvider).watchEmployerApplications(uid);
 });
 
 /// Numbers for the employer dashboard.

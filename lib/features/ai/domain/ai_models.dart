@@ -98,6 +98,77 @@ class VoiceResumeDraft {
   );
 }
 
+/// How well a resume fits a job. Missing skills are only ever taken from the
+/// job's own requirements, and matches only from the resume's own text.
+class CompatibilityResult {
+  const CompatibilityResult({
+    required this.score,
+    required this.summary,
+    this.matchedSkills = const [],
+    this.missingSkills = const [],
+    this.tips = const [],
+  });
+
+  final int score;
+  final String summary;
+  final List<String> matchedSkills;
+  final List<String> missingSkills;
+  final List<String> tips;
+}
+
+/// Resume data organized from scanned (OCR) text. Fields the parser was
+/// unsure about are listed in [uncertainFields] so the review screen can
+/// highlight them, using keys such as `personal.fullName` or `experience.0.role`.
+class ParsedResume {
+  const ParsedResume({
+    required this.rawText,
+    this.personal = const PersonalInfo(),
+    this.experience = const [],
+    this.education = const [],
+    this.skills = const [],
+    this.certifications = const [],
+    this.projects = const [],
+    this.languages = const [],
+    this.uncertainFields = const {},
+  });
+
+  final String rawText;
+  final PersonalInfo personal;
+  final List<Experience> experience;
+  final List<Education> education;
+  final List<String> skills;
+  final List<Certification> certifications;
+  final List<ResumeProject> projects;
+  final List<LanguageSkill> languages;
+  final Set<String> uncertainFields;
+
+  bool get isEmpty =>
+      personal.fullName.isEmpty &&
+      personal.email.isEmpty &&
+      experience.isEmpty &&
+      education.isEmpty &&
+      skills.isEmpty;
+
+  /// Builds an editable resume from the parsed sections.
+  Resume toResume({required String userId, required String title, DateTime? now}) {
+    final t = now ?? DateTime.now();
+    return Resume(
+      resumeId: '',
+      userId: userId,
+      title: title,
+      createdAt: t,
+      updatedAt: t,
+      personalInformation: personal,
+      experience: experience,
+      education: education,
+      skills: skills,
+      certifications: certifications,
+      projects: projects,
+      languages: languages,
+    );
+  }
+}
+
 /// Interview categories the simulator offers.
 enum InterviewCategory {
   general('General'),
@@ -109,4 +180,83 @@ enum InterviewCategory {
 
   const InterviewCategory(this.label);
   final String label;
+}
+
+/// One resume text field the AI changed, shown before and after for review.
+class RevisedField {
+  const RevisedField({required this.key, required this.label, required this.change});
+
+  /// 'summary', 'exp-{id}' or 'proj-{id}'.
+  final String key;
+  final String label;
+
+  /// Original and revised text, with fact-check flags.
+  final TextSuggestion change;
+}
+
+/// The AI's revision of a whole resume. Nothing is saved until the user
+/// picks which fields to keep with [apply].
+class ResumeRevision {
+  const ResumeRevision({required this.original, required this.revised, this.flags = const {}});
+
+  final Resume original;
+
+  /// Same sections, entries and order as [original]; only text is changed.
+  final Resume revised;
+
+  /// Details not found in [original], per field key.
+  final Map<String, List<FabricationFlag>> flags;
+
+  ResumeRevision withFlags(Map<String, List<FabricationFlag>> flags) =>
+      ResumeRevision(original: original, revised: revised, flags: flags);
+
+  /// The fields whose text changed, in resume order.
+  List<RevisedField> get changes {
+    final o = original, r = revised;
+    final out = <RevisedField>[];
+    void add(String key, String label, String before, String after) {
+      if (before.trim() == after.trim()) return;
+      out.add(
+        RevisedField(
+          key: key,
+          label: label,
+          change: TextSuggestion(original: before, suggestion: after, flags: flags[key] ?? []),
+        ),
+      );
+    }
+
+    add(
+      'summary',
+      'Professional summary',
+      o.personalInformation.summary,
+      r.personalInformation.summary,
+    );
+    for (final (i, e) in o.experience.indexed) {
+      final label = [e.role, e.company].where((s) => s.isNotEmpty).join(' at ');
+      add('exp-${e.id}', label, e.description, r.experience[i].description);
+    }
+    for (final (i, p) in o.projects.indexed) {
+      add('proj-${p.id}', 'Project: ${p.name}', p.description, r.projects[i].description);
+    }
+    return out;
+  }
+
+  /// [original] with only the fields in [keys] replaced by the revised text.
+  Resume apply(Set<String> keys) => original.copyWith(
+    personalInformation: keys.contains('summary')
+        ? original.personalInformation.copyWith(summary: revised.personalInformation.summary)
+        : original.personalInformation,
+    experience: [
+      for (final (i, e) in original.experience.indexed)
+        keys.contains('exp-${e.id}')
+            ? e.copyWith(description: revised.experience[i].description)
+            : e,
+    ],
+    projects: [
+      for (final (i, p) in original.projects.indexed)
+        keys.contains('proj-${p.id}')
+            ? p.copyWith(description: revised.projects[i].description)
+            : p,
+    ],
+  );
 }

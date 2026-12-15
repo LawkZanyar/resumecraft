@@ -9,9 +9,9 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../ai/data/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
-import '../interview_providers.dart';
+import '../../../ai_assistant/presentation/viewmodels/assistant_view_models.dart';
+import '../viewmodels/interview_view_model.dart';
 import '../widgets/answer_feedback.dart';
 
 /// One question at a time: answer, get feedback, move on.
@@ -47,7 +47,7 @@ class _InterviewSessionScreenState extends ConsumerState<InterviewSessionScreen>
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(interviewControllerProvider);
-    final isSample = ref.watch(aiServiceProvider).isSample;
+    final isSample = ref.watch(aiIsSampleProvider);
     ref.listen(interviewControllerProvider, (prev, next) {
       if (next?.stage == InterviewStage.done && prev?.stage != InterviewStage.done) {
         context.pushReplacement('${Routes.interviewReport}?id=${next!.session.sessionId}');

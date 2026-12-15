@@ -1,0 +1,993 @@
+{
+  "profile": {
+    "userId": "__UID__",
+    "role": "seeker",
+    "fullName": "Sara Ahmed",
+    "email": "sara.ahmed@example.com",
+    "profileImage": null,
+    "location": "Erbil, Iraq",
+    "aiConsentAt": null,
+    "createdAt": "2026-11-04T19:20:57.025635Z",
+    "companyName": "",
+    "companyLocation": "",
+    "companyDescription": "",
+    "fcmTokens": []
+  },
+  "resumes": [
+    {
+      "resumeId": "sample-resume-designer-__UID__",
+      "userId": "__UID__",
+      "title": "Product Designer (Sample)",
+      "personalInformation": {
+        "fullName": "Sara Ahmed",
+        "jobTitle": "Product Designer",
+        "email": "sara.ahmed@example.com",
+        "phone": "+964 750 000 0001",
+        "location": "Erbil, Iraq",
+        "website": "example.com/sara",
+        "summary": "Product designer with three years of experience designing mobile apps for small businesses."
+      },
+      "education": [
+        {
+          "id": "edu-1",
+          "institution": "Example University of Design",
+          "degree": "BSc",
+          "field": "Software Engineering",
+          "startDate": "2017",
+          "endDate": "2021",
+          "description": ""
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp-1",
+          "company": "Northwind Studio",
+          "role": "Product Designer",
+          "location": "Erbil",
+          "startDate": "Mar 2023",
+          "endDate": "",
+          "isCurrent": true,
+          "description": "Designed the booking flow for a clinic app.\nRan usability tests with customers."
+        },
+        {
+          "id": "exp-2",
+          "company": "Bluepeak Apps",
+          "role": "Junior UI Designer",
+          "location": "Sulaymaniyah",
+          "startDate": "Jun 2021",
+          "endDate": "Feb 2023",
+          "isCurrent": false,
+          "description": "made screens for the shop app and fixed design bugs"
+        }
+      ],
+      "skills": [
+        "Figma",
+        "User research",
+        "Prototyping",
+        "Design systems"
+      ],
+      "certifications": [],
+      "projects": [
+        {
+          "id": "proj-1",
+          "name": "Clinic booking redesign",
+          "description": "Redesigned appointment booking for a fictional clinic.",
+          "link": ""
+        }
+      ],
+      "languages": [
+        {
+          "id": "lang-1",
+          "name": "Kurdish",
+          "level": "Native"
+        },
+        {
+          "id": "lang-2",
+          "name": "English",
+          "level": "Fluent"
+        }
+      ],
+      "templateId": "modern",
+      "customization": {
+        "accentColor": 4281628918,
+        "font": "sans",
+        "layout": "single",
+        "sectionOrder": [
+          "summary",
+          "experience",
+          "education",
+          "skills",
+          "projects",
+          "certifications",
+          "languages"
+        ],
+        "hiddenSections": []
+      },
+      "aiScore": 74,
+      "isSample": true,
+      "createdAt": "2026-11-05T19:20:57.025635Z",
+      "updatedAt": "2026-11-25T17:20:57.025635Z"
+    },
+    {
+      "resumeId": "sample-resume-developer-__UID__",
+      "userId": "__UID__",
+      "title": "Flutter Developer (Sample)",
+      "personalInformation": {
+        "fullName": "Omar Khalid",
+        "jobTitle": "Junior Flutter Developer",
+        "email": "omar.khalid@example.com",
+        "phone": "",
+        "location": "Duhok, Iraq",
+        "website": "",
+        "summary": ""
+      },
+      "education": [
+        {
+          "id": "edu-1",
+          "institution": "Example Polytechnic",
+          "degree": "BSc",
+          "field": "Computer Science",
+          "startDate": "2022",
+          "endDate": "2026",
+          "description": ""
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp-1",
+          "company": "Cedar Labs",
+          "role": "Mobile Developer Intern",
+          "location": "",
+          "startDate": "Jul 2025",
+          "endDate": "Sep 2025",
+          "isCurrent": false,
+          "description": "worked on the app and helped the team"
+        }
+      ],
+      "skills": [
+        "Dart",
+        "Flutter",
+        "Git"
+      ],
+      "certifications": [],
+      "projects": [],
+      "languages": [],
+      "templateId": "classic",
+      "customization": {
+        "accentColor": 4280596640,
+        "font": "serif",
+        "layout": "single",
+        "sectionOrder": [
+          "summary",
+          "experience",
+          "education",
+          "skills",
+          "projects",
+          "certifications",
+          "languages"
+        ],
+        "hiddenSections": []
+      },
+      "aiScore": null,
+      "isSample": true,
+      "createdAt": "2026-11-16T19:20:57.025635Z",
+      "updatedAt": "2026-11-24T19:20:57.025635Z"
+    }
+  ],
+  "applications": [
+    {
+      "applicationId": "sample-app-1-__UID__",
+      "userId": "__UID__",
+      "jobId": "sample-02",
+      "jobSnapshot": {
+        "jobId": "sample-02",
+        "title": "UI/UX Designer",
+        "company": "Northwind Studio (Sample)",
+        "location": "Erbil, Iraq",
+        "latitude": 36.185,
+        "longitude": 44.02,
+        "locationIsApproximate": false,
+        "description": "Design clear, accessible screens for client projects and test them with users.",
+        "requirements": [
+          "Figma",
+          "User research",
+          "Prototyping",
+          "Design systems"
+        ],
+        "niceToHave": [],
+        "applicationUrl": "https://example.com/sample-jobs/02",
+        "source": "sample",
+        "category": "Design",
+        "employmentType": "Full-time",
+        "salary": null,
+        "salaryMin": null,
+        "salaryMax": null,
+        "postedAt": "2026-11-11T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": null,
+        "status": "open"
+      },
+      "status": "interviewScheduled",
+      "applicationDate": "2026-11-19T19:20:57.025635Z",
+      "interviewDate": "2026-11-28T07:00:00.000Z",
+      "followUpDate": null,
+      "notes": "Sample: bring portfolio printouts.",
+      "matchScore": null,
+      "createdAt": "2026-11-18T19:20:57.025635Z",
+      "employerId": null,
+      "resumeId": null,
+      "resumeSnapshot": null,
+      "seekerName": "",
+      "employerNotes": "",
+      "updatedAt": null,
+      "firstResponseAt": null
+    },
+    {
+      "applicationId": "sample-app-2-__UID__",
+      "userId": "__UID__",
+      "jobId": "sample-01",
+      "jobSnapshot": {
+        "jobId": "sample-01",
+        "title": "Junior Flutter Developer",
+        "company": "Bluepeak Apps (Sample)",
+        "location": "Erbil, Iraq",
+        "latitude": 36.199,
+        "longitude": 44.0105,
+        "locationIsApproximate": false,
+        "description": "Build and maintain mobile features for a fictional retail app with a small team.",
+        "requirements": [
+          "Flutter",
+          "Dart",
+          "Git",
+          "REST APIs",
+          "Teamwork"
+        ],
+        "niceToHave": [],
+        "applicationUrl": "https://example.com/sample-jobs/01",
+        "source": "sample",
+        "category": "Software",
+        "employmentType": "Full-time",
+        "salary": "$700–900 / month",
+        "salaryMin": null,
+        "salaryMax": null,
+        "postedAt": "2026-11-12T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": null,
+        "status": "open"
+      },
+      "status": "applied",
+      "applicationDate": "2026-11-23T19:20:57.025635Z",
+      "interviewDate": null,
+      "followUpDate": "2026-11-30T06:00:00.000Z",
+      "notes": "",
+      "matchScore": null,
+      "createdAt": "2026-11-23T19:20:57.025635Z",
+      "employerId": null,
+      "resumeId": null,
+      "resumeSnapshot": null,
+      "seekerName": "",
+      "employerNotes": "",
+      "updatedAt": null,
+      "firstResponseAt": null
+    },
+    {
+      "applicationId": "sample-app-3-__UID__",
+      "userId": "__UID__",
+      "jobId": "sample-03",
+      "jobSnapshot": {
+        "jobId": "sample-03",
+        "title": "Social Media Coordinator",
+        "company": "Cedar & Pine Marketing (Sample)",
+        "location": "Erbil, Iraq",
+        "latitude": 36.205,
+        "longitude": 43.995,
+        "locationIsApproximate": false,
+        "description": "Plan and publish posts for small business clients and report on engagement.",
+        "requirements": [
+          "Social media management",
+          "Copywriting",
+          "Canva",
+          "Communication"
+        ],
+        "niceToHave": [],
+        "applicationUrl": "https://example.com/sample-jobs/03",
+        "source": "sample",
+        "category": "Marketing",
+        "employmentType": "Part-time",
+        "salary": null,
+        "salaryMin": null,
+        "salaryMax": null,
+        "postedAt": "2026-11-10T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": null,
+        "status": "open"
+      },
+      "status": "interested",
+      "applicationDate": null,
+      "interviewDate": null,
+      "followUpDate": null,
+      "notes": "",
+      "matchScore": null,
+      "createdAt": "2026-11-24T19:20:57.025635Z",
+      "employerId": null,
+      "resumeId": null,
+      "resumeSnapshot": null,
+      "seekerName": "",
+      "employerNotes": "",
+      "updatedAt": null,
+      "firstResponseAt": null
+    },
+    {
+      "applicationId": "sample-inapp-sara-1",
+      "userId": "__UID__",
+      "jobId": "nova-02",
+      "jobSnapshot": {
+        "jobId": "nova-02",
+        "title": "UI/UX Designer",
+        "company": "Nova Tech HR (Sample)",
+        "location": "Erbil, Iraq",
+        "latitude": 36.2063,
+        "longitude": 44.0089,
+        "locationIsApproximate": false,
+        "description": "Design clear screens for a made-up recruiting product. Sample post.",
+        "requirements": [
+          "Figma",
+          "User Research",
+          "Prototyping"
+        ],
+        "niceToHave": [
+          "Design Systems",
+          "Usability Testing"
+        ],
+        "applicationUrl": "",
+        "source": "employer",
+        "category": "Software",
+        "employmentType": "Full-time",
+        "salary": null,
+        "salaryMin": 700,
+        "salaryMax": 950,
+        "postedAt": "2026-11-16T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": "__EMPLOYER_UID__",
+        "status": "open"
+      },
+      "status": "interviewScheduled",
+      "applicationDate": "2026-11-19T19:20:57.025635Z",
+      "interviewDate": null,
+      "followUpDate": null,
+      "notes": "Sample application.",
+      "matchScore": null,
+      "createdAt": "2026-11-19T19:20:57.025635Z",
+      "employerId": "__EMPLOYER_UID__",
+      "resumeId": "sample-resume-designer-__UID__",
+      "resumeSnapshot": {
+        "resumeId": "sample-resume-designer-__UID__",
+        "userId": "__UID__",
+        "title": "Product Designer (Sample)",
+        "personalInformation": {
+          "fullName": "Sara Ahmed",
+          "jobTitle": "Product Designer",
+          "email": "sara.ahmed@example.com",
+          "phone": "+964 750 000 0001",
+          "location": "Erbil, Iraq",
+          "website": "example.com/sara",
+          "summary": "Product designer with three years of experience designing mobile apps for small businesses."
+        },
+        "education": [
+          {
+            "id": "edu-1",
+            "institution": "Example University of Design",
+            "degree": "BSc",
+            "field": "Software Engineering",
+            "startDate": "2017",
+            "endDate": "2021",
+            "description": ""
+          }
+        ],
+        "experience": [
+          {
+            "id": "exp-1",
+            "company": "Northwind Studio",
+            "role": "Product Designer",
+            "location": "Erbil",
+            "startDate": "Mar 2023",
+            "endDate": "",
+            "isCurrent": true,
+            "description": "Designed the booking flow for a clinic app.\nRan usability tests with customers."
+          },
+          {
+            "id": "exp-2",
+            "company": "Bluepeak Apps",
+            "role": "Junior UI Designer",
+            "location": "Sulaymaniyah",
+            "startDate": "Jun 2021",
+            "endDate": "Feb 2023",
+            "isCurrent": false,
+            "description": "made screens for the shop app and fixed design bugs"
+          }
+        ],
+        "skills": [
+          "Figma",
+          "User research",
+          "Prototyping",
+          "Design systems"
+        ],
+        "certifications": [],
+        "projects": [
+          {
+            "id": "proj-1",
+            "name": "Clinic booking redesign",
+            "description": "Redesigned appointment booking for a fictional clinic.",
+            "link": ""
+          }
+        ],
+        "languages": [
+          {
+            "id": "lang-1",
+            "name": "Kurdish",
+            "level": "Native"
+          },
+          {
+            "id": "lang-2",
+            "name": "English",
+            "level": "Fluent"
+          }
+        ],
+        "templateId": "modern",
+        "customization": {
+          "accentColor": 4281628918,
+          "font": "sans",
+          "layout": "single",
+          "sectionOrder": [
+            "summary",
+            "experience",
+            "education",
+            "skills",
+            "projects",
+            "certifications",
+            "languages"
+          ],
+          "hiddenSections": []
+        },
+        "aiScore": 74,
+        "isSample": true,
+        "createdAt": "2026-11-05T19:20:57.025635Z",
+        "updatedAt": "2026-11-25T17:20:57.025635Z"
+      },
+      "seekerName": "Sara Ahmed",
+      "employerNotes": "",
+      "updatedAt": "2026-11-21T19:20:57.025635Z",
+      "firstResponseAt": "2026-11-21T19:20:57.025635Z"
+    },
+    {
+      "applicationId": "sample-inapp-sara-2",
+      "userId": "__UID__",
+      "jobId": "nova-01",
+      "jobSnapshot": {
+        "jobId": "nova-01",
+        "title": "Mobile Developer (Flutter)",
+        "company": "Nova Tech HR (Sample)",
+        "location": "Erbil, Iraq",
+        "latitude": 36.1911,
+        "longitude": 44.0092,
+        "locationIsApproximate": false,
+        "description": "Build features for a fictional HR app used by small companies. Sample post.",
+        "requirements": [
+          "Flutter",
+          "Dart",
+          "Firebase",
+          "Git"
+        ],
+        "niceToHave": [
+          "REST APIs",
+          "Figma"
+        ],
+        "applicationUrl": "",
+        "source": "employer",
+        "category": "Software",
+        "employmentType": "Full-time",
+        "salary": null,
+        "salaryMin": 800,
+        "salaryMax": 1100,
+        "postedAt": "2026-11-18T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": "__EMPLOYER_UID__",
+        "status": "open"
+      },
+      "status": "underReview",
+      "applicationDate": "2026-11-23T19:20:57.025635Z",
+      "interviewDate": null,
+      "followUpDate": null,
+      "notes": "Sample application.",
+      "matchScore": null,
+      "createdAt": "2026-11-23T19:20:57.025635Z",
+      "employerId": "__EMPLOYER_UID__",
+      "resumeId": "sample-resume-designer-__UID__",
+      "resumeSnapshot": {
+        "resumeId": "sample-resume-designer-__UID__",
+        "userId": "__UID__",
+        "title": "Product Designer (Sample)",
+        "personalInformation": {
+          "fullName": "Sara Ahmed",
+          "jobTitle": "Product Designer",
+          "email": "sara.ahmed@example.com",
+          "phone": "+964 750 000 0001",
+          "location": "Erbil, Iraq",
+          "website": "example.com/sara",
+          "summary": "Product designer with three years of experience designing mobile apps for small businesses."
+        },
+        "education": [
+          {
+            "id": "edu-1",
+            "institution": "Example University of Design",
+            "degree": "BSc",
+            "field": "Software Engineering",
+            "startDate": "2017",
+            "endDate": "2021",
+            "description": ""
+          }
+        ],
+        "experience": [
+          {
+            "id": "exp-1",
+            "company": "Northwind Studio",
+            "role": "Product Designer",
+            "location": "Erbil",
+            "startDate": "Mar 2023",
+            "endDate": "",
+            "isCurrent": true,
+            "description": "Designed the booking flow for a clinic app.\nRan usability tests with customers."
+          },
+          {
+            "id": "exp-2",
+            "company": "Bluepeak Apps",
+            "role": "Junior UI Designer",
+            "location": "Sulaymaniyah",
+            "startDate": "Jun 2021",
+            "endDate": "Feb 2023",
+            "isCurrent": false,
+            "description": "made screens for the shop app and fixed design bugs"
+          }
+        ],
+        "skills": [
+          "Figma",
+          "User research",
+          "Prototyping",
+          "Design systems"
+        ],
+        "certifications": [],
+        "projects": [
+          {
+            "id": "proj-1",
+            "name": "Clinic booking redesign",
+            "description": "Redesigned appointment booking for a fictional clinic.",
+            "link": ""
+          }
+        ],
+        "languages": [
+          {
+            "id": "lang-1",
+            "name": "Kurdish",
+            "level": "Native"
+          },
+          {
+            "id": "lang-2",
+            "name": "English",
+            "level": "Fluent"
+          }
+        ],
+        "templateId": "modern",
+        "customization": {
+          "accentColor": 4281628918,
+          "font": "sans",
+          "layout": "single",
+          "sectionOrder": [
+            "summary",
+            "experience",
+            "education",
+            "skills",
+            "projects",
+            "certifications",
+            "languages"
+          ],
+          "hiddenSections": []
+        },
+        "aiScore": 74,
+        "isSample": true,
+        "createdAt": "2026-11-05T19:20:57.025635Z",
+        "updatedAt": "2026-11-25T17:20:57.025635Z"
+      },
+      "seekerName": "Sara Ahmed",
+      "employerNotes": "",
+      "updatedAt": "2026-11-24T19:20:57.025635Z",
+      "firstResponseAt": "2026-11-24T19:20:57.025635Z"
+    },
+    {
+      "applicationId": "sample-inapp-lana-1",
+      "userId": "sample-seeker-lana",
+      "jobId": "nova-01",
+      "jobSnapshot": {
+        "jobId": "nova-01",
+        "title": "Mobile Developer (Flutter)",
+        "company": "Nova Tech HR (Sample)",
+        "location": "Erbil, Iraq",
+        "latitude": 36.1911,
+        "longitude": 44.0092,
+        "locationIsApproximate": false,
+        "description": "Build features for a fictional HR app used by small companies. Sample post.",
+        "requirements": [
+          "Flutter",
+          "Dart",
+          "Firebase",
+          "Git"
+        ],
+        "niceToHave": [
+          "REST APIs",
+          "Figma"
+        ],
+        "applicationUrl": "",
+        "source": "employer",
+        "category": "Software",
+        "employmentType": "Full-time",
+        "salary": null,
+        "salaryMin": 800,
+        "salaryMax": 1100,
+        "postedAt": "2026-11-18T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": "__EMPLOYER_UID__",
+        "status": "open"
+      },
+      "status": "applied",
+      "applicationDate": "2026-11-24T19:20:57.025635Z",
+      "interviewDate": null,
+      "followUpDate": null,
+      "notes": "Sample application.",
+      "matchScore": null,
+      "createdAt": "2026-11-24T19:20:57.025635Z",
+      "employerId": "__EMPLOYER_UID__",
+      "resumeId": "sample-resume-lana",
+      "resumeSnapshot": {
+        "resumeId": "sample-resume-lana",
+        "userId": "sample-seeker-lana",
+        "title": "Lana Karim (Sample)",
+        "personalInformation": {
+          "fullName": "Lana Karim",
+          "jobTitle": "Junior Flutter Developer",
+          "email": "lana@example.com",
+          "phone": "",
+          "location": "Erbil, Iraq",
+          "website": "",
+          "summary": "Computer science graduate who built two small Flutter apps. Sample applicant."
+        },
+        "education": [],
+        "experience": [],
+        "skills": [
+          "Flutter",
+          "Dart",
+          "Git"
+        ],
+        "certifications": [],
+        "projects": [],
+        "languages": [],
+        "templateId": "classic",
+        "customization": {
+          "accentColor": 4281628918,
+          "font": "sans",
+          "layout": "single",
+          "sectionOrder": [
+            "summary",
+            "experience",
+            "education",
+            "skills",
+            "projects",
+            "certifications",
+            "languages"
+          ],
+          "hiddenSections": []
+        },
+        "aiScore": null,
+        "isSample": true,
+        "createdAt": "2026-10-26T19:20:57.025635Z",
+        "updatedAt": "2026-11-21T19:20:57.025635Z"
+      },
+      "seekerName": "Lana Karim (Sample)",
+      "employerNotes": "",
+      "updatedAt": "2026-11-24T19:20:57.025635Z",
+      "firstResponseAt": null
+    },
+    {
+      "applicationId": "sample-inapp-ahmed-1",
+      "userId": "sample-seeker-ahmed",
+      "jobId": "nova-03",
+      "jobSnapshot": {
+        "jobId": "nova-03",
+        "title": "Junior Data Analyst",
+        "company": "Nova Tech HR (Sample)",
+        "location": "Sulaymaniyah, Iraq",
+        "latitude": 35.5613,
+        "longitude": 45.4373,
+        "locationIsApproximate": false,
+        "description": "Turn sample hiring data into simple weekly reports. Sample post.",
+        "requirements": [
+          "SQL",
+          "Excel",
+          "Data Visualization"
+        ],
+        "niceToHave": [
+          "Python",
+          "Power BI"
+        ],
+        "applicationUrl": "",
+        "source": "employer",
+        "category": "Software",
+        "employmentType": "Full-time",
+        "salary": null,
+        "salaryMin": 600,
+        "salaryMax": 850,
+        "postedAt": "2026-11-14T21:00:00.000Z",
+        "updatedAt": null,
+        "isSample": true,
+        "employerId": "__EMPLOYER_UID__",
+        "status": "open"
+      },
+      "status": "applied",
+      "applicationDate": "2026-11-22T19:20:57.025635Z",
+      "interviewDate": null,
+      "followUpDate": null,
+      "notes": "Sample application.",
+      "matchScore": null,
+      "createdAt": "2026-11-22T19:20:57.025635Z",
+      "employerId": "__EMPLOYER_UID__",
+      "resumeId": "sample-resume-ahmed",
+      "resumeSnapshot": {
+        "resumeId": "sample-resume-ahmed",
+        "userId": "sample-seeker-ahmed",
+        "title": "Ahmed Saleh (Sample)",
+        "personalInformation": {
+          "fullName": "Ahmed Saleh",
+          "jobTitle": "Data Analyst",
+          "email": "ahmed@example.com",
+          "phone": "",
+          "location": "Erbil, Iraq",
+          "website": "",
+          "summary": "Business graduate who prepares Excel and SQL reports. Sample applicant."
+        },
+        "education": [],
+        "experience": [],
+        "skills": [
+          "SQL",
+          "Excel",
+          "Python"
+        ],
+        "certifications": [],
+        "projects": [],
+        "languages": [],
+        "templateId": "classic",
+        "customization": {
+          "accentColor": 4281628918,
+          "font": "sans",
+          "layout": "single",
+          "sectionOrder": [
+            "summary",
+            "experience",
+            "education",
+            "skills",
+            "projects",
+            "certifications",
+            "languages"
+          ],
+          "hiddenSections": []
+        },
+        "aiScore": null,
+        "isSample": true,
+        "createdAt": "2026-10-26T19:20:57.025635Z",
+        "updatedAt": "2026-11-21T19:20:57.025635Z"
+      },
+      "seekerName": "Ahmed Saleh (Sample)",
+      "employerNotes": "",
+      "updatedAt": "2026-11-22T19:20:57.025635Z",
+      "firstResponseAt": null
+    }
+  ],
+  "employerProfile": {
+    "userId": "__EMPLOYER_UID__",
+    "role": "employer",
+    "fullName": "Omar Haddad",
+    "email": "omar.haddad@example.com",
+    "profileImage": null,
+    "location": "Erbil, Iraq",
+    "aiConsentAt": null,
+    "createdAt": "2026-10-26T19:20:57.025635Z",
+    "companyName": "Nova Tech HR (Sample)",
+    "companyLocation": "Erbil, Iraq",
+    "companyDescription": "A made-up HR technology company used for demos.",
+    "fcmTokens": []
+  },
+  "jobPosts": [
+    {
+      "jobId": "nova-01",
+      "title": "Mobile Developer (Flutter)",
+      "company": "Nova Tech HR (Sample)",
+      "location": "Erbil, Iraq",
+      "latitude": 36.1911,
+      "longitude": 44.0092,
+      "locationIsApproximate": false,
+      "description": "Build features for a fictional HR app used by small companies. Sample post.",
+      "requirements": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "Git"
+      ],
+      "niceToHave": [
+        "REST APIs",
+        "Figma"
+      ],
+      "applicationUrl": "",
+      "source": "employer",
+      "category": "Software",
+      "employmentType": "Full-time",
+      "salary": null,
+      "salaryMin": 800,
+      "salaryMax": 1100,
+      "postedAt": "2026-11-18T21:00:00.000Z",
+      "updatedAt": null,
+      "isSample": true,
+      "employerId": "__EMPLOYER_UID__",
+      "status": "open"
+    },
+    {
+      "jobId": "nova-02",
+      "title": "UI/UX Designer",
+      "company": "Nova Tech HR (Sample)",
+      "location": "Erbil, Iraq",
+      "latitude": 36.2063,
+      "longitude": 44.0089,
+      "locationIsApproximate": false,
+      "description": "Design clear screens for a made-up recruiting product. Sample post.",
+      "requirements": [
+        "Figma",
+        "User Research",
+        "Prototyping"
+      ],
+      "niceToHave": [
+        "Design Systems",
+        "Usability Testing"
+      ],
+      "applicationUrl": "",
+      "source": "employer",
+      "category": "Software",
+      "employmentType": "Full-time",
+      "salary": null,
+      "salaryMin": 700,
+      "salaryMax": 950,
+      "postedAt": "2026-11-16T21:00:00.000Z",
+      "updatedAt": null,
+      "isSample": true,
+      "employerId": "__EMPLOYER_UID__",
+      "status": "open"
+    },
+    {
+      "jobId": "nova-03",
+      "title": "Junior Data Analyst",
+      "company": "Nova Tech HR (Sample)",
+      "location": "Sulaymaniyah, Iraq",
+      "latitude": 35.5613,
+      "longitude": 45.4373,
+      "locationIsApproximate": false,
+      "description": "Turn sample hiring data into simple weekly reports. Sample post.",
+      "requirements": [
+        "SQL",
+        "Excel",
+        "Data Visualization"
+      ],
+      "niceToHave": [
+        "Python",
+        "Power BI"
+      ],
+      "applicationUrl": "",
+      "source": "employer",
+      "category": "Software",
+      "employmentType": "Full-time",
+      "salary": null,
+      "salaryMin": 600,
+      "salaryMax": 850,
+      "postedAt": "2026-11-14T21:00:00.000Z",
+      "updatedAt": null,
+      "isSample": true,
+      "employerId": "__EMPLOYER_UID__",
+      "status": "open"
+    },
+    {
+      "jobId": "nova-04",
+      "title": "IT Support Intern",
+      "company": "Nova Tech HR (Sample)",
+      "location": "Duhok, Iraq",
+      "latitude": 36.8669,
+      "longitude": 42.9503,
+      "locationIsApproximate": false,
+      "description": "Help a fictional office keep laptops and accounts working. Sample post.",
+      "requirements": [
+        "Communication",
+        "Troubleshooting",
+        "Windows"
+      ],
+      "niceToHave": [
+        "Networking"
+      ],
+      "applicationUrl": "",
+      "source": "employer",
+      "category": "Software",
+      "employmentType": "Internship",
+      "salary": null,
+      "salaryMin": null,
+      "salaryMax": null,
+      "postedAt": "2026-11-12T21:00:00.000Z",
+      "updatedAt": null,
+      "isSample": true,
+      "employerId": "__EMPLOYER_UID__",
+      "status": "open"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "nova-02___UID__",
+      "participants": [
+        "__UID__",
+        "__EMPLOYER_UID__"
+      ],
+      "seekerId": "__UID__",
+      "employerId": "__EMPLOYER_UID__",
+      "jobId": "nova-02",
+      "seekerName": "Sara Ahmed",
+      "employerName": "Omar Haddad",
+      "companyName": "Nova Tech HR (Sample)",
+      "jobTitle": "UI/UX Designer",
+      "applicationId": "sample-inapp-sara-1",
+      "lastMessage": {
+        "id": "sample-m3",
+        "senderId": "__EMPLOYER_UID__",
+        "text": "Great, we will send the details. (Sample)",
+        "sentAt": "2026-11-23T19:20:57.025635Z",
+        "deleted": false
+      },
+      "unread": {
+        "__UID__": 1
+      },
+      "lastRead": {
+        "__EMPLOYER_UID__": "2026-11-23T19:20:57.025635Z"
+      },
+      "createdAt": "2026-11-22T17:20:57.025635Z",
+      "updatedAt": "2026-11-23T19:20:57.025635Z",
+      "messages": [
+        {
+          "id": "sample-m1",
+          "senderId": "__EMPLOYER_UID__",
+          "text": "Hello Sara, thanks for applying. Are you free for a short call on Thursday? (Sample)",
+          "sentAt": "2026-11-22T17:20:57.025635Z",
+          "deleted": false
+        },
+        {
+          "id": "sample-m2",
+          "senderId": "__UID__",
+          "text": "Hello! Yes, Thursday works for me. (Sample)",
+          "sentAt": "2026-11-22T18:20:57.025635Z",
+          "deleted": false
+        },
+        {
+          "id": "sample-m3",
+          "senderId": "__EMPLOYER_UID__",
+          "text": "Great, we will send the details. (Sample)",
+          "sentAt": "2026-11-23T19:20:57.025635Z",
+          "deleted": false
+        }
+      ]
+    }
+  ]
+}
