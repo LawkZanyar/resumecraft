@@ -224,37 +224,6 @@ class _SuggestionCardState extends State<SuggestionCard> {
     super.dispose();
   }
 
-  /// Flagged details need an explicit confirmation before they are saved.
-  Future<void> _accept() async {
-    final s = widget.suggestion;
-    final text = _editing ? _edit.text : s.suggestion;
-    final stillFlagged = s.flags.where((f) => text.toLowerCase().contains(f.text.toLowerCase()));
-    if (stillFlagged.isNotEmpty) {
-      final keep = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Keep details you did not write?'),
-          content: Text(
-            'These were not in your text: ${stillFlagged.map((f) => '"${f.text}"').join(', ')}. '
-            'Only keep them if they are true.',
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Edit first')),
-            FilledButton(
-              onPressed: () => Navigator.pop(c, true),
-              child: const Text('They are true'),
-            ),
-          ],
-        ),
-      );
-      if (keep != true) {
-        if (mounted) setState(() => _editing = true);
-        return;
-      }
-    }
-    widget.onAccept(text);
-  }
-
   @override
   Widget build(BuildContext context) {
     final s = widget.suggestion;
@@ -332,7 +301,7 @@ class _SuggestionCardState extends State<SuggestionCard> {
               ),
               FilledButton.icon(
                 key: const Key('suggestion_accept'),
-                onPressed: _accept,
+                onPressed: () => widget.onAccept(_editing ? _edit.text : s.suggestion),
                 icon: const Icon(Icons.check_rounded),
                 label: const Text('Accept'),
               ),

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/routes.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -149,12 +148,11 @@ class ProfileScreen extends ConsumerWidget {
                                 child: const Text('Withdraw'),
                               ),
                       ),
-                    ListTile(
-                      key: const Key('delete_account_tile'),
-                      leading: const Icon(Icons.delete_forever_outlined, color: AppColors.error),
-                      title: const Text('Delete account and data'),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: () => context.push(Routes.deleteAccount),
+                    const SprintLockedTile(
+                      key: Key('delete_account_tile'),
+                      sprint: 2,
+                      title: 'Delete account and data',
+                      icon: Icons.delete_forever_outlined,
                     ),
                   ],
                 ),

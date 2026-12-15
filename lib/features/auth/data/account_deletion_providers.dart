@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../applications/data/application_providers.dart';
-import '../../interview/data/interview_providers.dart';
+import '../../interview/presentation/interview_providers.dart';
 import '../../jobs/data/jobs_providers.dart';
 import '../../resume/data/resume_providers.dart';
-import '../../vault/data/vault_providers.dart';
 import 'account_deletion_service.dart';
 import 'account_providers.dart';
 
@@ -17,7 +16,5 @@ final accountDeletionProvider = Provider<AccountDeletionService>(
     applications: ref.watch(applicationRepositoryProvider),
     jobs: ref.watch(jobRepositoryProvider),
     interviews: ref.watch(interviewRepositoryProvider),
-    // Local encrypted vault files and key (Task 3.5).
-    extraSteps: [(_) => ref.read(vaultRepositoryProvider).deleteAll()],
   ),
 );

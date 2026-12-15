@@ -18,7 +18,6 @@ class JobsHubScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final search = ref.watch(jobSearchProvider);
     final stats = ref.watch(applicationStatsProvider).value;
-    final posts = ref.watch(openJobPostsProvider);
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Jobs')),
@@ -71,23 +70,6 @@ class JobsHubScreen extends ConsumerWidget {
                   onTap: () => context.push(Routes.trackerStats),
                 ),
               ],
-            ),
-            const SectionHeader('Posted in the app'),
-            posts.when(
-              loading: () => const LinearProgressIndicator(),
-              error: (e, _) => ErrorView(error: e),
-              data: (list) => list.isEmpty
-                  ? const AppCard(child: Text('No employer has posted a job yet.'))
-                  : Column(
-                      key: const Key('in_app_posts'),
-                      children: [
-                        for (final j in list.take(5))
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                            child: JobCard(job: j),
-                          ),
-                      ],
-                    ),
             ),
             const SectionHeader('Latest opportunities'),
             if (search.notice != null)

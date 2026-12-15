@@ -20,7 +20,7 @@ import '../features/profile/presentation/views/notification_settings_screen.dart
 import '../features/profile/presentation/views/profile_screen.dart';
 import '../features/resume/presentation/resume_routes.dart';
 import '../features/resume/presentation/views/resume_list_screen.dart';
-import '../features/vault/presentation/vault_routes.dart';
+import '../features/vault/presentation/screens/vault_screen.dart';
 import '../shared/domain/domain.dart';
 import 'not_found_screen.dart';
 import 'routes.dart';
@@ -76,9 +76,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (_, state) => NotFoundScreen(location: state.uri.path),
     routes: [
       ...authRoutes,
-      // Full-screen routes for both roles. Notification settings move to
-      // Lawk's notifications feature in Sprint 4.
-      ...vaultRoutes,
+      // Full-screen routes for both roles. Vault (Lawk) is finished in Sprint 3;
+      // notification settings move to Lawk's notifications feature in Sprint 4.
+      GoRoute(path: Routes.vault, builder: (_, _) => const VaultScreen()),
       GoRoute(
         path: Routes.notificationSettings,
         builder: (_, _) => const NotificationSettingsScreen(),

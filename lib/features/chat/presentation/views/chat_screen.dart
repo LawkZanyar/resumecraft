@@ -9,12 +9,9 @@ import '../widgets/chat_widgets.dart';
 
 /// One realtime chat between a job seeker and an employer about a job.
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key, required this.conversationId, this.embedded = false});
+  const ChatScreen({super.key, required this.conversationId});
 
   final String conversationId;
-
-  /// Shown next to the conversation list (wide screens): no back button.
-  final bool embedded;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -75,7 +72,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final title = c?.titleFor(state.me) ?? 'Chat';
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: !widget.embedded,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

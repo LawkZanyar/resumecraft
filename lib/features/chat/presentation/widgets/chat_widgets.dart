@@ -120,20 +120,11 @@ class MessageBubble extends StatelessWidget {
 
 /// A conversation in the list: the other person, the job, the last message.
 class ConversationTile extends StatelessWidget {
-  const ConversationTile({
-    super.key,
-    required this.conversation,
-    required this.me,
-    this.onTap,
-    this.selected = false,
-  });
+  const ConversationTile({super.key, required this.conversation, required this.me, this.onTap});
 
   final Conversation conversation;
   final String me;
   final VoidCallback? onTap;
-
-  /// Highlighted: open in the chat pane next to the list.
-  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +135,6 @@ class ConversationTile extends StatelessWidget {
     final title = c.titleFor(me);
     return ListTile(
       onTap: onTap,
-      selected: selected,
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       leading: CircleAvatar(child: Text(Formatters.initials(title))),
       title: Text(
