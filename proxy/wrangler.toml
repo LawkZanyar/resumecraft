@@ -1,0 +1,7 @@
+name = "resumecraft-job-proxy"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The Jooble key is a secret, never stored here:
+#   npx wrangler secret put JOOBLE_API_KEY
+# For local `wrangler dev`, put JOOBLE_API_KEY=... in proxy/.dev.vars (git-ignored).

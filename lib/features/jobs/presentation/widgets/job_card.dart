@@ -17,6 +17,12 @@ class JobSourceLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => job.isSample
       ? const SampleBadge()
+      : job.isEmployerPost
+      ? Pill(
+          text: JobSource.employer.label,
+          color: Theme.of(context).colorScheme.primary,
+          icon: Icons.storefront_outlined,
+        )
       : Pill(
           text: 'via ${job.source.label}',
           color: Theme.of(context).colorScheme.secondary,
