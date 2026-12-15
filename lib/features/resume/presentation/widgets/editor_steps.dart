@@ -93,25 +93,17 @@ class BasicsStep extends EditorStep {
 }
 
 class ExperienceStep extends EditorStep {
-  const ExperienceStep({
-    super.key,
-    required super.draft,
-    required super.edit,
-    required super.newId,
-  });
+  const ExperienceStep({super.key, required super.draft, required super.edit, required super.newId});
 
   @override
   Widget build(BuildContext context) {
     final list = draft.experience;
-    void set(int i, Experience e) =>
-        edit((d) => d.copyWith(experience: _replace(d.experience, i, e)));
+    void set(int i, Experience e) => edit((d) => d.copyWith(experience: _replace(d.experience, i, e)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const StepIntro(
-          'Add your jobs, internships and volunteer roles, newest first. '
-          'Write one achievement per line.',
-        ),
+        const StepIntro('Add your jobs, internships and volunteer roles, newest first. '
+            'Write one achievement per line.'),
         for (var i = 0; i < list.length; i++)
           EntryCard(
             key: ValueKey(list[i].id),
@@ -167,14 +159,7 @@ class ExperienceStep extends EditorStep {
           ),
         AddEntryButton(
           label: 'Add experience',
-          onPressed: () => edit(
-            (d) => d.copyWith(
-              experience: [
-                ...d.experience,
-                Experience(id: newId()),
-              ],
-            ),
-          ),
+          onPressed: () => edit((d) => d.copyWith(experience: [...d.experience, Experience(id: newId())])),
         ),
       ],
     );
@@ -240,14 +225,7 @@ class EducationStep extends EditorStep {
           ),
         AddEntryButton(
           label: 'Add education',
-          onPressed: () => edit(
-            (d) => d.copyWith(
-              education: [
-                ...d.education,
-                Education(id: newId()),
-              ],
-            ),
-          ),
+          onPressed: () => edit((d) => d.copyWith(education: [...d.education, Education(id: newId())])),
         ),
       ],
     );
@@ -278,13 +256,11 @@ class _SkillsStepState extends State<SkillsStep> {
     if (parts.isEmpty) return;
     widget.edit((d) {
       final existing = d.skills.map((s) => s.toLowerCase()).toSet();
-      return d.copyWith(
-        skills: [
-          ...d.skills,
-          for (final p in parts)
-            if (!existing.contains(p.toLowerCase())) p,
-        ],
-      );
+      return d.copyWith(skills: [
+        ...d.skills,
+        for (final p in parts)
+          if (!existing.contains(p.toLowerCase())) p,
+      ]);
     });
     _input.clear();
   }
@@ -295,10 +271,8 @@ class _SkillsStepState extends State<SkillsStep> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const StepIntro(
-          'List tools, technologies and strengths you can show evidence of. '
-          'Separate several with commas.',
-        ),
+        const StepIntro('List tools, technologies and strengths you can show evidence of. '
+            'Separate several with commas.'),
         TextField(
           key: const Key('skill_input'),
           controller: _input,
@@ -341,14 +315,11 @@ class ProjectsStep extends EditorStep {
   @override
   Widget build(BuildContext context) {
     final list = draft.projects;
-    void set(int i, ResumeProject e) =>
-        edit((d) => d.copyWith(projects: _replace(d.projects, i, e)));
+    void set(int i, ResumeProject e) => edit((d) => d.copyWith(projects: _replace(d.projects, i, e)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const StepIntro(
-          'Projects show what you can do. Add personal, university or work projects.',
-        ),
+        const StepIntro('Projects show what you can do. Add personal, university or work projects.'),
         for (var i = 0; i < list.length; i++)
           EntryCard(
             key: ValueKey(list[i].id),
@@ -378,14 +349,7 @@ class ProjectsStep extends EditorStep {
           ),
         AddEntryButton(
           label: 'Add project',
-          onPressed: () => edit(
-            (d) => d.copyWith(
-              projects: [
-                ...d.projects,
-                ResumeProject(id: newId()),
-              ],
-            ),
-          ),
+          onPressed: () => edit((d) => d.copyWith(projects: [...d.projects, ResumeProject(id: newId())])),
         ),
       ],
     );
@@ -393,12 +357,7 @@ class ProjectsStep extends EditorStep {
 }
 
 class CertificationsStep extends EditorStep {
-  const CertificationsStep({
-    super.key,
-    required super.draft,
-    required super.edit,
-    required super.newId,
-  });
+  const CertificationsStep({super.key, required super.draft, required super.edit, required super.newId});
 
   @override
   Widget build(BuildContext context) {
@@ -437,14 +396,8 @@ class CertificationsStep extends EditorStep {
           ),
         AddEntryButton(
           label: 'Add certification',
-          onPressed: () => edit(
-            (d) => d.copyWith(
-              certifications: [
-                ...d.certifications,
-                Certification(id: newId()),
-              ],
-            ),
-          ),
+          onPressed: () =>
+              edit((d) => d.copyWith(certifications: [...d.certifications, Certification(id: newId())])),
         ),
       ],
     );
@@ -459,8 +412,7 @@ class LanguagesStep extends EditorStep {
   @override
   Widget build(BuildContext context) {
     final list = draft.languages;
-    void set(int i, LanguageSkill e) =>
-        edit((d) => d.copyWith(languages: _replace(d.languages, i, e)));
+    void set(int i, LanguageSkill e) => edit((d) => d.copyWith(languages: _replace(d.languages, i, e)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -488,14 +440,7 @@ class LanguagesStep extends EditorStep {
           ),
         AddEntryButton(
           label: 'Add language',
-          onPressed: () => edit(
-            (d) => d.copyWith(
-              languages: [
-                ...d.languages,
-                LanguageSkill(id: newId()),
-              ],
-            ),
-          ),
+          onPressed: () => edit((d) => d.copyWith(languages: [...d.languages, LanguageSkill(id: newId())])),
         ),
       ],
     );

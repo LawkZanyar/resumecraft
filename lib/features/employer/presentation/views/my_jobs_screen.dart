@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../viewmodels/employer_view_models.dart';
 import '../widgets/employer_widgets.dart';
 
-/// The employer's job posts, live, with applicant counts.
+/// The employer's job posts. Creating and editing posts is Sprint 2.
 class MyJobsScreen extends ConsumerWidget {
   const MyJobsScreen({super.key});
 
@@ -23,12 +22,7 @@ class MyJobsScreen extends ConsumerWidget {
         data: (posts) => ListView(
           padding: AppSpacing.page,
           children: [
-            FilledButton.icon(
-              key: const Key('post_new_job'),
-              onPressed: () => context.push(Routes.jobPostNew),
-              icon: const Icon(Icons.add_rounded),
-              label: const Text('Post a new job'),
-            ),
+            const SprintLockedButton(sprint: 2, label: 'Post a new job', icon: Icons.add_rounded),
             AppSpacing.gapLg,
             if (posts.isEmpty)
               const EmptyView(
@@ -40,11 +34,7 @@ class MyJobsScreen extends ConsumerWidget {
               for (final (job, count) in posts)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                  child: JobPostCard(
-                    job: job,
-                    applicants: count,
-                    onTap: () => context.push(Routes.jobPostDetails(job.jobId)),
-                  ),
+                  child: JobPostCard(job: job, applicants: count),
                 ),
           ],
         ),

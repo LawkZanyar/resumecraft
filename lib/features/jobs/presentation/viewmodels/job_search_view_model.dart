@@ -87,8 +87,3 @@ class JobSearchViewModel extends Notifier<JobSearchState> {
 final jobSearchProvider = NotifierProvider<JobSearchViewModel, JobSearchState>(
   JobSearchViewModel.new,
 );
-
-/// Open jobs posted in the app by employers, live, newest first.
-final openJobPostsProvider = StreamProvider<List<Job>>(
-  (ref) => ref.watch(jobPostRepositoryProvider).watchOpenPosts(),
-);

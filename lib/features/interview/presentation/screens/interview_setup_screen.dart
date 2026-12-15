@@ -13,9 +13,8 @@ import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../ai/domain/ai_models.dart';
-import '../../../ai/presentation/views/ai_consent_screen.dart';
 import '../../../ai_assistant/presentation/widgets/resume_picker.dart';
-import '../viewmodels/interview_view_model.dart';
+import '../interview_providers.dart';
 
 /// Choose a position and category, then start a practice interview.
 class InterviewSetupScreen extends ConsumerStatefulWidget {
@@ -41,7 +40,6 @@ class _InterviewSetupScreenState extends ConsumerState<InterviewSetupScreen> {
 
   Future<void> _start() async {
     if (!_form.currentState!.validate()) return;
-    if (!await ensureAiConsent(context, ref) || !mounted) return;
     setState(() => _starting = true);
     final error = await ref
         .read(interviewControllerProvider.notifier)

@@ -5,7 +5,6 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../ai/domain/ai_models.dart';
-import '../../../ai/presentation/views/ai_consent_screen.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../viewmodels/assistant_view_models.dart';
 import '../widgets/resume_picker.dart';
@@ -22,7 +21,6 @@ class _SkillsScreenState extends ConsumerState<SkillsScreen> {
   SkillsViewModel get _vm => ref.read(skillsViewModelProvider.notifier);
 
   Future<void> _suggest() async {
-    if (!await ensureAiConsent(context, ref) || !mounted) return;
     await _vm.suggest();
   }
 

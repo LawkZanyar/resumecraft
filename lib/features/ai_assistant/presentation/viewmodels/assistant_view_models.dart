@@ -14,26 +14,16 @@ AsyncValue<T> _async<T>(Result<T> r) =>
 // ---------------------------------------------------------------- Analysis
 
 class AnalysisState {
-  const AnalysisState({this.resume, this.result, this.applying = false});
+  const AnalysisState({this.resume, this.result});
 
   final Resume? resume;
   final AsyncValue<ResumeAnalysis>? result;
-  final bool applying;
 
-  AnalysisState copyWith({
-    Resume? resume,
-    AsyncValue<ResumeAnalysis>? result,
-    bool clearResult = false,
-    bool? applying,
-  }) => AnalysisState(
-    resume: resume ?? this.resume,
-    result: clearResult ? null : result ?? this.result,
-    applying: applying ?? this.applying,
-  );
+  AnalysisState copyWith({Resume? resume, AsyncValue<ResumeAnalysis>? result}) =>
+      AnalysisState(resume: resume ?? this.resume, result: result ?? this.result);
 }
 
-/// ViewModel of the 100-point resume analysis, the saved score and
-/// "Apply these suggestions".
+/// ViewModel of the 100-point resume analysis.
 class AnalysisViewModel extends Notifier<AnalysisState> {
   @override
   AnalysisState build() => const AnalysisState();
@@ -47,36 +37,6 @@ class AnalysisViewModel extends Notifier<AnalysisState> {
     final out = await ref.read(aiServiceProvider).analyzeResume(r);
     if (!ref.mounted) return;
     state = state.copyWith(result: _async(out));
-  }
-
-  /// Saves the score on the resume (shown on Home and My Resumes).
-  Future<Result<Resume>> saveScore(ResumeAnalysis a) async {
-    final r = state.resume;
-    if (r == null) return const Result.err(Failure.notFound());
-    final saved = await ref.read(resumeRepositoryProvider).saveResume(r.copyWith(aiScore: a.score));
-    if (ref.mounted && saved.isOk) state = state.copyWith(resume: saved.unwrap());
-    return saved;
-  }
-
-  /// One AI request per tap: the AI applies its own suggestions; the View
-  /// shows the revision for review.
-  Future<Result<ResumeRevision>> applySuggestions(ResumeAnalysis a) async {
-    final r = state.resume;
-    if (r == null || state.applying) return const Result.err(Failure.validation('Busy.'));
-    state = state.copyWith(applying: true);
-    final out = await ref.read(aiServiceProvider).applySuggestions(r, [
-      ...a.weaknesses,
-      ...a.recommendations,
-    ]);
-    if (ref.mounted) state = state.copyWith(applying: false);
-    return out;
-  }
-
-  /// Saves the fields the user kept from a revision.
-  Future<Result<Resume>> keep(Resume kept) async {
-    final saved = await ref.read(resumeRepositoryProvider).saveResume(kept);
-    if (ref.mounted && saved.isOk) state = state.copyWith(resume: saved.unwrap());
-    return saved;
   }
 }
 

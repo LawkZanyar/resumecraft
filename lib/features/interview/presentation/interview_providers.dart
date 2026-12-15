@@ -1,11 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/providers/core_providers.dart';
-import '../../../../shared/domain/domain.dart';
-import '../../../ai/data/ai_providers.dart';
-import '../../../ai/domain/ai_models.dart';
-import '../../../auth/data/account_providers.dart';
-import '../../data/interview_providers.dart';
+import '../../../core/providers/core_providers.dart';
+import '../../../shared/data/fakes/fake_interview_repository.dart';
+import '../../../shared/domain/domain.dart';
+import '../../ai/data/ai_providers.dart';
+import '../../ai/domain/ai_models.dart';
+import '../../auth/data/account_providers.dart';
+
+final interviewRepositoryProvider = Provider<InterviewRepository>(
+  (ref) => FakeInterviewRepository(),
+);
 
 final interviewSessionsProvider = StreamProvider<List<InterviewSession>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
@@ -49,8 +53,8 @@ class InterviewState {
   );
 }
 
-/// ViewModel of a practice interview: questions, answers, feedback and report.
-class InterviewViewModel extends Notifier<InterviewState?> {
+/// Runs one practice interview: questions, answers, feedback and report.
+class InterviewController extends Notifier<InterviewState?> {
   @override
   InterviewState? build() => null;
 
@@ -148,6 +152,6 @@ class InterviewViewModel extends Notifier<InterviewState?> {
   void reset() => state = null;
 }
 
-final interviewControllerProvider = NotifierProvider<InterviewViewModel, InterviewState?>(
-  InterviewViewModel.new,
+final interviewControllerProvider = NotifierProvider<InterviewController, InterviewState?>(
+  InterviewController.new,
 );

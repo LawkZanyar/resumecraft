@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/widgets/responsive.dart';
 import '../../features/auth/data/account_providers.dart';
 import '../../features/chat/presentation/viewmodels/chat_view_models.dart';
 import '../../shared/domain/domain.dart';
@@ -97,54 +96,14 @@ class TabShell extends ConsumerWidget {
       ? Badge(label: Text(unread > 99 ? '99+' : '$unread'), child: Icon(icon))
       : Icon(icon);
 
-  void _select(int i) {
-    final branch = tabs[i].branch;
-    navigationShell.goBranch(branch, initialLocation: branch == navigationShell.currentIndex);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final unread = ref.watch(unreadMessagesProvider);
     final current = tabs.indexWhere((t) => t.branch == navigationShell.currentIndex);
-    final selected = current < 0 ? 0 : current;
-    // Landscape phones and tablets: the tabs move to a rail on the left, so
-    // the content keeps the full height.
-    if (useSideNavigation(context)) {
-      return Scaffold(
-        body: Row(
-          children: [
-            SafeArea(
-              right: false,
-              child: NavigationRail(
-                key: const Key('shell_rail'),
-                selectedIndex: selected,
-                labelType: NavigationRailLabelType.all,
-                groupAlignment: 0,
-                destinations: [
-                  for (final t in tabs)
-                    NavigationRailDestination(
-                      icon: Tooltip(
-                        message: t.tooltip ?? t.label,
-                        child: _icon(t.icon, t.showUnread, unread),
-                      ),
-                      selectedIcon: _icon(t.selectedIcon, t.showUnread, unread),
-                      label: Text(t.label),
-                    ),
-                ],
-                onDestinationSelected: _select,
-              ),
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(child: navigationShell),
-          ],
-        ),
-      );
-    }
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
-        key: const Key('shell_bottom_bar'),
-        selectedIndex: selected,
+        selectedIndex: current < 0 ? 0 : current,
         destinations: [
           for (final t in tabs)
             NavigationDestination(
@@ -154,7 +113,10 @@ class TabShell extends ConsumerWidget {
               tooltip: t.tooltip,
             ),
         ],
-        onDestinationSelected: _select,
+        onDestinationSelected: (i) {
+          final branch = tabs[i].branch;
+          navigationShell.goBranch(branch, initialLocation: branch == navigationShell.currentIndex);
+        },
       ),
     );
   }
