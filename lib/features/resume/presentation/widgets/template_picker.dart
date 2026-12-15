@@ -63,7 +63,9 @@ class TemplatePicker extends StatelessWidget {
                     AppSpacing.gapSm,
                     Row(
                       children: [
-                        Expanded(child: Text(t.name, style: Theme.of(context).textTheme.titleSmall)),
+                        Expanded(
+                          child: Text(t.name, style: Theme.of(context).textTheme.titleSmall),
+                        ),
                         if (t.id == selectedId)
                           Icon(Icons.check_circle_rounded, color: scheme.secondary, size: 18),
                       ],

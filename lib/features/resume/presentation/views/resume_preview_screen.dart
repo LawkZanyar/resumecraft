@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../templates/resume_document.dart';
 import '../viewmodels/resume_list_view_model.dart';
@@ -58,10 +57,11 @@ class ResumePreviewScreen extends ConsumerWidget {
                 child: ResumeDocument(resume: r),
               ),
               AppSpacing.gapLg,
-              const SprintLockedButton(
-                sprint: 2,
-                label: 'Export PDF',
-                icon: Icons.picture_as_pdf_outlined,
+              FilledButton.icon(
+                key: const Key('preview_export_pdf'),
+                onPressed: () => context.push(Routes.resumePdf(r.resumeId)),
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: const Text('Export PDF'),
               ),
             ],
           );

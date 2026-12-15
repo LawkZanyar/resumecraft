@@ -26,8 +26,7 @@ abstract final class ResumeTemplates {
 
   static const all = [classic, modern, minimal];
 
-  static ResumeTemplate byId(String id) =>
-      all.firstWhere((t) => t.id == id, orElse: () => classic);
+  static ResumeTemplate byId(String id) => all.firstWhere((t) => t.id == id, orElse: () => classic);
 
   /// Accent colors offered in the customization panel.
   static const accentColors = <int>[

@@ -8,9 +8,9 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../domain/resume_completion.dart';
 import '../../domain/resume_templates.dart';
 import '../templates/resume_document.dart';
 import '../viewmodels/resume_list_view_model.dart';
@@ -33,7 +33,7 @@ class ResumeCard extends ConsumerWidget {
       case _MenuAction.customize:
         await context.push(Routes.resumeCustomize(id));
       case _MenuAction.exportPdf:
-        showAppSnackBar(context, 'PDF export is available in Sprint 2.');
+        await context.push(Routes.resumePdf(id));
       case _MenuAction.rename:
         final title = await showRenameDialog(context, resume.title);
         if (title != null) await vm.rename(id, title);
@@ -75,7 +75,10 @@ class ResumeCard extends ConsumerWidget {
               decoration: BoxDecoration(
                 border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
               ),
-              child: IgnorePointer(child: ResumeDocument(resume: resume, fixedPage: true)),
+              // Thumbnails are expensive to paint; isolate them from list scrolling.
+              child: RepaintBoundary(
+                child: IgnorePointer(child: ResumeDocument(resume: resume, fixedPage: true)),
+              ),
             ),
           ),
           AppSpacing.gapLg,
@@ -92,6 +95,7 @@ class ResumeCard extends ConsumerWidget {
                 AppSpacing.gapXs,
                 Text('${template.name} template', style: text.bodySmall),
                 Text('Edited ${Formatters.relative(resume.updatedAt)}', style: text.bodySmall),
+                Text('${ResumeCompletion(resume).percent}% complete', style: text.bodySmall),
                 AppSpacing.gapSm,
                 Wrap(
                   spacing: 6,
@@ -116,10 +120,7 @@ class ResumeCard extends ConsumerWidget {
               const PopupMenuItem(value: _MenuAction.edit, child: Text('Edit')),
               const PopupMenuItem(value: _MenuAction.preview, child: Text('Preview')),
               const PopupMenuItem(value: _MenuAction.customize, child: Text('Customize')),
-              const PopupMenuItem(
-                value: _MenuAction.exportPdf,
-                child: Row(children: [Text('Export PDF'), SizedBox(width: 8), SprintLabel(2)]),
-              ),
+              const PopupMenuItem(value: _MenuAction.exportPdf, child: Text('Export PDF')),
               const PopupMenuItem(value: _MenuAction.rename, child: Text('Rename')),
               const PopupMenuItem(value: _MenuAction.duplicate, child: Text('Duplicate')),
               const PopupMenuItem(value: _MenuAction.delete, child: Text('Delete')),
