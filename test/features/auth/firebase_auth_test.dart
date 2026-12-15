@@ -4,15 +4,8 @@ import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resumecraft/app/router.dart';
 import 'package:resumecraft/app/routes.dart';
-import 'package:resumecraft/features/auth/data/account_deletion_service.dart';
 import 'package:resumecraft/features/auth/data/firebase_auth_repository.dart';
 import 'package:resumecraft/features/auth/data/firestore_profile_repository.dart';
-import 'package:resumecraft/shared/data/fakes/fake_application_repository.dart';
-import 'package:resumecraft/shared/data/fakes/fake_auth_repository.dart';
-import 'package:resumecraft/shared/data/fakes/fake_interview_repository.dart';
-import 'package:resumecraft/shared/data/fakes/fake_job_repository.dart';
-import 'package:resumecraft/shared/data/fakes/fake_profile_repository.dart';
-import 'package:resumecraft/shared/data/fakes/fake_resume_repository.dart';
 import 'package:resumecraft/shared/domain/domain.dart';
 
 void main() {
@@ -99,44 +92,6 @@ void main() {
       await repo.deleteProfile('u1');
       expect(await repo.watchProfile('u1').first, isNull);
       expect((await db.collection('users').doc('u1').collection('savedJobs').get()).docs, isEmpty);
-    });
-  });
-
-  group('AccountDeletionService', () {
-    test('needs the right password, then removes all data and the account', () async {
-      final auth = FakeAuthRepository(latency: Duration.zero);
-      final profiles = FakeProfileRepository();
-      final resumes = FakeResumeRepository(latency: Duration.zero);
-      final apps = FakeApplicationRepository();
-      final service = AccountDeletionService(
-        auth: auth,
-        profiles: profiles,
-        resumes: resumes,
-        applications: apps,
-        jobs: FakeJobRepository(latency: Duration.zero),
-        interviews: FakeInterviewRepository(),
-      );
-      final user = (await auth.register(
-        fullName: 'A',
-        email: 'a@b.co',
-        password: 'Password1',
-      )).unwrap();
-      await profiles.saveProfile(
-        UserProfile(userId: user.uid, fullName: 'A', email: 'a@b.co', createdAt: DateTime(2026)),
-      );
-      expect(await resumes.watchResumes(user.uid).first, isNotEmpty);
-      expect(await apps.watchApplications(user.uid).first, isNotEmpty);
-
-      final wrong = await service.deleteEverything('nope');
-      expect(wrong.isOk, isFalse);
-      expect(auth.currentUser, isNotNull);
-
-      final ok = await service.deleteEverything('Password1');
-      expect(ok.isOk, isTrue);
-      expect(auth.currentUser, isNull);
-      expect(await resumes.watchResumes(user.uid).first, isEmpty);
-      expect(await apps.watchApplications(user.uid).first, isEmpty);
-      expect(await profiles.watchProfile(user.uid).first, isNull);
     });
   });
 }

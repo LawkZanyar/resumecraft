@@ -1,7 +1,6 @@
 import 'package:go_router/go_router.dart';
 
 import 'views/customize_screen.dart';
-import 'views/pdf_export_screen.dart';
 import 'views/resume_editor_screen.dart';
 import 'views/resume_preview_screen.dart';
 import 'views/template_gallery_screen.dart';
@@ -17,10 +16,6 @@ final resumeRoutes = <RouteBase>[
   GoRoute(
     path: ':id/preview',
     builder: (_, s) => ResumePreviewScreen(resumeId: s.pathParameters['id']!),
-  ),
-  GoRoute(
-    path: ':id/pdf',
-    builder: (_, s) => PdfExportScreen(resumeId: s.pathParameters['id']!),
   ),
   GoRoute(
     path: ':id/customize',

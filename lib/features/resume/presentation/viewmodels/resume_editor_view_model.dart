@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/domain/domain.dart';
@@ -41,15 +39,8 @@ class ResumeEditorViewModel extends AsyncNotifier<ResumeEditorState> {
 
   final String resumeKey;
 
-  /// Changes are saved automatically after this pause in typing.
-  static Duration autosaveDelay = const Duration(seconds: 2);
-
-  Timer? _autosave;
-  bool _inFlight = false;
-
   @override
   Future<ResumeEditorState> build() async {
-    ref.onDispose(() => _autosave?.cancel());
     if (resumeKey == newResumeKey) {
       final user = ref.read(currentUserProvider);
       final profile = ref.read(currentProfileProvider).value;
@@ -77,24 +68,14 @@ class ResumeEditorViewModel extends AsyncNotifier<ResumeEditorState> {
   void edit(Resume Function(Resume draft) change) {
     final s = state.value;
     if (s == null) return;
-    final next = change(s.draft);
-    state = AsyncData(s.copyWith(draft: next, dirty: true, status: SaveStatus.idle));
-    _autosave?.cancel();
-    if (canAutosave(next)) _autosave = Timer(autosaveDelay, save);
+    state = AsyncData(s.copyWith(draft: change(s.draft), dirty: true, status: SaveStatus.idle));
   }
 
-  /// A resume is saved automatically once it has a title and a name.
-  static bool canAutosave(Resume r) =>
-      r.title.trim().isNotEmpty && r.personalInformation.fullName.trim().length >= 2;
-
   Future<bool> save() async {
-    _autosave?.cancel();
     final s = state.value;
-    if (s == null || _inFlight) return false;
-    _inFlight = true;
+    if (s == null) return false;
     state = AsyncData(s.copyWith(status: SaveStatus.saving));
     final result = await ref.read(resumeRepositoryProvider).saveResume(s.draft);
-    _inFlight = false;
     if (!ref.mounted) return result.isOk;
     final current = state.value ?? s;
     state = AsyncData(
@@ -108,8 +89,6 @@ class ResumeEditorViewModel extends AsyncNotifier<ResumeEditorState> {
         err: (f) => current.copyWith(status: SaveStatus.error, error: f.message),
       ),
     );
-    // Edits made during the save are saved on the next pause.
-    if (result.isOk && current.draft != s.draft) _autosave = Timer(autosaveDelay, save);
     return result.isOk;
   }
 }

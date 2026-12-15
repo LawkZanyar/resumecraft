@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../ai/presentation/views/ai_consent_screen.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../viewmodels/assistant_view_models.dart';
 import '../widgets/resume_picker.dart';
@@ -21,7 +20,6 @@ class _ImproveResumeScreenState extends ConsumerState<ImproveResumeScreen> {
   ImproveResumeViewModel get _vm => ref.read(improveResumeViewModelProvider.notifier);
 
   Future<void> _run(ImproveItem item, ImproveAction action) async {
-    if (!await ensureAiConsent(context, ref) || !mounted) return;
     String? notes;
     if (action == ImproveAction.generate) {
       notes = await _askNotes(item);

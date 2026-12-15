@@ -85,11 +85,6 @@ void main() {
       await tester.tap(find.byKey(const Key('editor_next')));
       await tester.pumpAndSettle();
       expect(find.text('Add experience'), findsOneWidget);
-
-      // Autosave kicks in after a pause once title and name are present.
-      await tester.pump(const Duration(seconds: 3));
-      await tester.pumpAndSettle();
-      expect(find.text('Saved'), findsOneWidget);
     });
   });
 
