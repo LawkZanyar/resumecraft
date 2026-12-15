@@ -3,6 +3,7 @@ import '../../../shared/data/sample/sample_ai.dart';
 import '../../../shared/domain/domain.dart';
 import '../domain/ai_models.dart';
 import '../domain/ai_service.dart';
+import 'resume_text_parser.dart';
 import 'text_rules.dart';
 
 /// Offline, rule-based "sample AI". Runs without any account, for
@@ -85,11 +86,16 @@ class FakeAiService implements AiService {
     required String jobTitle,
     required InterviewCategory category,
     Resume? resume,
+    Job? job,
     int count = 5,
   }) => _run(() {
     final role = jobTitle.trim().isEmpty ? 'this' : jobTitle.trim();
     String fill(String t) => t.replaceAll('{role}', role);
     final technical = [
+      // Questions about the job's own requirements come first.
+      if (job != null)
+        for (final r in job.requirements.take(2))
+          'This role asks for $r. Tell me about a time you used it, or how you would learn it.',
       ...?sampleTechnicalQuestions[category.label],
       if (resume != null)
         for (final s in resume.skills.take(2)) 'How have you used $s in your work or projects?',
@@ -144,6 +150,139 @@ class FakeAiService implements AiService {
   }) => _run(() => AnswerScorer(question: question, answer: answer, jobTitle: jobTitle).evaluate());
 
   @override
+  Future<Result<CompatibilityResult>> analyzeCompatibility(Resume resume, Job job) =>
+      _run(() => CompatibilityMatcher(resume, job).match());
+
+  @override
+  Future<Result<ParsedResume>> parseResumeText(String text) async {
+    if (text.trim().isEmpty) {
+      return const Result.err(Failure(FailureKind.emptyResponse, 'No text was found in the scan.'));
+    }
+    return _run(() => ResumeTextParser(text).parse());
+  }
+
+  @override
+  Future<Result<Resume>> rewriteResume(Resume resume) => _run(() {
+    String polish(String s) => s.trim().isEmpty ? s : TextRules.rewrite(s);
+    return resume.copyWith(
+      personalInformation: resume.personalInformation.copyWith(
+        summary: TextRules.fixGrammar(resume.personalInformation.summary),
+      ),
+      experience: [
+        for (final e in resume.experience) e.copyWith(description: polish(e.description)),
+      ],
+      education: [for (final e in resume.education) e.copyWith(description: polish(e.description))],
+      projects: [for (final p in resume.projects) p.copyWith(description: polish(p.description))],
+    );
+  });
+
+  /// Sample version: polishes the text and turns "add metrics" style
+  /// suggestions into a gap for the user to fill in.
+  @override
+  Future<Result<ResumeRevision>> applySuggestions(Resume resume, List<String> suggestions) =>
+      _run(() {
+        final wantsNumbers = suggestions.any(
+          (s) => RegExp(r'metric|number|measur|quantif|result', caseSensitive: false).hasMatch(s),
+        );
+        String polish(String s) {
+          if (s.trim().isEmpty) return s;
+          final out = TextRules.rewrite(s);
+          return wantsNumbers && !TextRules.hasNumber(out) ? '$out\n[add a number]' : out;
+        }
+
+        return ResumeRevision(
+          original: resume,
+          revised: resume.copyWith(
+            personalInformation: resume.personalInformation.copyWith(
+              summary: TextRules.fixGrammar(resume.personalInformation.summary),
+            ),
+            experience: [
+              for (final e in resume.experience) e.copyWith(description: polish(e.description)),
+            ],
+            projects: [
+              for (final p in resume.projects) p.copyWith(description: polish(p.description)),
+            ],
+          ),
+        );
+      });
+
+  @override
+  Future<Result<InterviewQuestion?>> generateFollowUpQuestion({
+    required InterviewQuestion question,
+    required String answer,
+    required AnswerEvaluation evaluation,
+    required String jobTitle,
+  }) => _run(() {
+    final lower = answer.toLowerCase();
+    final hasResult =
+        TextRules.hasNumber(answer) ||
+        RegExp(r'\b(result|outcome|so that|learned)\b').hasMatch(lower);
+    final text = TextRules.wordCount(answer) < 25
+        ? 'Could you give a specific example from your own experience for that?'
+        : !hasResult
+        ? 'What was the result of what you did, and how did you know it worked?'
+        : TextRules.hedgeCount(answer) > 1
+        ? 'You sounded unsure in parts of that answer. Which part are you most confident about, and why?'
+        : null;
+    if (text == null || evaluation.score >= 85) return null;
+    return InterviewQuestion(
+      id: '${question.id}-f',
+      text: text,
+      type: question.type,
+      isFollowUp: true,
+    );
+  });
+
+  @override
+  Future<Result<TextSuggestion>> generateFollowUpMessage({
+    required JobApplication application,
+    required String userName,
+  }) => _run(() {
+    final job = application.jobSnapshot;
+    final applied = application.applicationDate;
+    final interviewed =
+        application.interviewDate != null && application.interviewDate!.isBefore(DateTime.now());
+    final when = applied == null ? '' : ' on ${_date(applied)}';
+    final body = interviewed
+        ? 'Thank you for taking the time to speak with me about the ${job.title} position. '
+              'I enjoyed learning more about the role and the team, and I remain very interested '
+              'in the opportunity.'
+        : 'I applied for the ${job.title} position$when and wanted to follow up on my application. '
+              'I remain very interested in the role and would be glad to share any further '
+              'information that would help.';
+    final name = userName.trim().isEmpty ? '[Your name]' : userName.trim();
+    final message =
+        'Subject: Following up on my application for ${job.title}\n\n'
+        'Dear Hiring Team at ${job.company},\n\n'
+        '$body\n\n'
+        'Thank you for your time and consideration.\n\n'
+        'Kind regards,\n$name';
+    return TextSuggestion(
+      original: '',
+      suggestion: message,
+      notes: 'Add the recruiter\'s name if you know it. Check the details before sending.',
+    );
+  });
+
+  static String _date(DateTime d) {
+    const m = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    return '${d.day} ${m[d.month - 1]} ${d.year}';
+  }
+
+  @override
   Future<Result<InterviewReport>> summarizeInterview(InterviewSession session) => _run(() {
     final evals = session.answers.map((a) => a.evaluation).whereType<AnswerEvaluation>().toList();
     if (evals.isEmpty) {
@@ -174,6 +313,68 @@ class FakeAiService implements AiService {
       improvements: top(evals.expand((e) => e.toImprove)),
     );
   });
+}
+
+/// Rule-based resume-to-job matching for the sample engine.
+class CompatibilityMatcher {
+  CompatibilityMatcher(this.resume, this.job);
+
+  final Resume resume;
+  final Job job;
+
+  static const _ignore = {
+    'degree',
+    'skills',
+    'skill',
+    'experience',
+    'with',
+    'and',
+    'of',
+    'in',
+    'the',
+    'to',
+    'a',
+  };
+
+  bool _has(String requirement, String text, Set<String> skills) {
+    final req = requirement.toLowerCase().trim();
+    if (skills.contains(req)) return true;
+    final words = req
+        .split(RegExp(r'[^a-z0-9+#]+'))
+        .where((w) => w.length > 1 && !_ignore.contains(w));
+    return words.isNotEmpty && words.every((w) => RegExp(r'\b' + RegExp.escape(w)).hasMatch(text));
+  }
+
+  CompatibilityResult match() {
+    final text = resume.plainText.toLowerCase();
+    final skills = resume.skills.map((s) => s.toLowerCase().trim()).toSet();
+    final matched = <String>[];
+    final missing = <String>[];
+    for (final r in job.requirements) {
+      (_has(r, text, skills) ? matched : missing).add(r);
+    }
+    final total = job.requirements.length;
+    final score = total == 0 ? 50 : (matched.length * 100 / total).round();
+    final band = score >= 75
+        ? 'a strong match'
+        : score >= 50
+        ? 'a partial match'
+        : 'an early match';
+    return CompatibilityResult(
+      score: score,
+      summary: total == 0
+          ? 'This listing does not state requirements, so the match is uncertain.'
+          : 'Your resume is $band: it shows ${matched.length} of $total listed requirements.',
+      matchedSkills: matched,
+      missingSkills: missing,
+      tips: [
+        for (final m in missing.take(3))
+          'Build real evidence of "$m", for example a course or project, then add it to your resume.',
+        if (matched.isNotEmpty)
+          'Mention ${matched.first} near the top of your summary when applying.',
+      ],
+    );
+  }
 }
 
 /// Rule-based 100-point resume score.
@@ -384,7 +585,7 @@ class VoiceStructurer {
             institution: school,
           ),
         );
-      } else if (_iAm.hasMatch(s) && summary.isEmpty) {
+      } else if (_iAm.hasMatch(s) && summary.isEmpty && !_skillList.hasMatch(s)) {
         summary = TextRules.fixLine(TextRules.capitalize(_iAm.firstMatch(s)![1]!.trim()));
       } else if (experience.isNotEmpty && !_skillList.hasMatch(s)) {
         // A follow-on sentence about the last job: add it as another bullet.
