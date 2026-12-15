@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../viewmodels/employer_view_models.dart';
 import '../widgets/employer_widgets.dart';
 
 /// Everyone who applied to the employer's jobs, filterable by job.
-/// Reviewing an applicant and changing the status is Sprint 2.
+/// Tap an applicant to see their resume and change the status.
 class ApplicantsScreen extends ConsumerWidget {
   const ApplicantsScreen({super.key});
 
@@ -57,18 +58,13 @@ class ApplicantsScreen extends ConsumerWidget {
                   : ListView(
                       padding: AppSpacing.page,
                       children: [
-                        const Center(child: SprintLabel(2)),
-                        AppSpacing.gapSm,
-                        Text(
-                          'Opening an applicant and changing the status is built in Sprint 2.',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        AppSpacing.gapMd,
                         for (final a in apps)
                           Padding(
                             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                            child: ApplicantTile(application: a),
+                            child: ApplicantTile(
+                              application: a,
+                              onTap: () => context.push(Routes.applicantDetails(a.applicationId)),
+                            ),
                           ),
                       ],
                     ),
