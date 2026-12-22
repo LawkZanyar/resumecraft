@@ -7,10 +7,10 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../../../ai_assistant/presentation/viewmodels/assistant_view_models.dart';
+import '../../../voice/presentation/widgets/voice_input_button.dart';
 import '../viewmodels/interview_view_model.dart';
 import '../widgets/answer_feedback.dart';
 
@@ -120,14 +120,7 @@ class _InterviewSessionScreenState extends ConsumerState<InterviewSessionScreen>
               decoration: const InputDecoration(labelText: 'Your answer'),
             ),
             AppSpacing.gapSm,
-            const Row(
-              children: [
-                Icon(Icons.mic_none_rounded, size: 18),
-                SizedBox(width: 6),
-                Expanded(child: Text('Answer by voice')),
-                SprintLabel(3),
-              ],
-            ),
+            Center(child: VoiceInputButton(controller: _answer)),
             AppSpacing.gapLg,
             PrimaryButton(
               key: const Key('submit_answer'),
