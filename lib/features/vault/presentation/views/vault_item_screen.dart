@@ -14,10 +14,6 @@ import '../../data/vault_providers.dart';
 import '../viewmodels/vault_view_model.dart';
 import '../widgets/vault_auto_lock.dart';
 
-final _vaultResumeProvider = FutureProvider.autoDispose.family<Resume, String>(
-  (ref, id) async => (await ref.watch(vaultRepositoryProvider).openItem(id)).unwrap(),
-);
-
 enum _Action { sharePdf, exportJson, restore, move, delete }
 
 /// One decrypted vault version. Only reachable while the vault is unlocked.
@@ -97,7 +93,7 @@ class VaultItemScreen extends ConsumerWidget {
       });
       return const Scaffold(body: LoadingView());
     }
-    final resume = ref.watch(_vaultResumeProvider(itemId));
+    final resume = ref.watch(vaultResumeProvider(itemId));
     return VaultAutoLock(
       child: Scaffold(
         appBar: AppBar(

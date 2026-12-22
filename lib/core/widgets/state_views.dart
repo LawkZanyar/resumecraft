@@ -36,13 +36,7 @@ class LoadingView extends StatelessWidget {
 
 /// Friendly empty state with an optional call to action.
 class EmptyView extends StatelessWidget {
-  const EmptyView({
-    super.key,
-    required this.icon,
-    required this.title,
-    this.message,
-    this.action,
-  });
+  const EmptyView({super.key, required this.icon, required this.title, this.message, this.action});
 
   final IconData icon;
   final String title;
@@ -74,9 +68,9 @@ class EmptyView extends StatelessWidget {
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
             if (action != null) ...[AppSpacing.gapLg, action!],

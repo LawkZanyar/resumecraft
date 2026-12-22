@@ -10,8 +10,8 @@ abstract final class AppConfig {
   /// - false: Firebase Auth, Cloud Firestore, Firebase AI Logic and the job proxy.
   static const bool useFakes = bool.fromEnvironment('USE_FAKES', defaultValue: true);
 
-  /// Host of the Firebase Emulator Suite. 10.0.2.2 is the host machine from
-  /// the Android emulator.
+  /// Host of the Firebase Emulator Suite, used when the Firebase project id
+  /// starts with `demo-`. 10.0.2.2 is the host machine from the Android emulator.
   static const String emulatorHost = String.fromEnvironment(
     'EMULATOR_HOST',
     defaultValue: '10.0.2.2',
@@ -21,6 +21,10 @@ abstract final class AppConfig {
   /// `firebase_options.dart` belongs to a real project. Projects whose id
   /// starts with `demo-` always use the emulators.
   static const bool useEmulators = bool.fromEnvironment('USE_EMULATORS');
+
+  /// Cloudflare Worker that sends push notifications (Sprint 4).
+  /// Empty means "no push trigger": chat and status changes still work.
+  static const String pushWorkerUrl = String.fromEnvironment('PUSH_WORKER_URL');
 
   /// Base URL of the job API proxy (holds the Jooble key server-side).
   /// Empty means "no live job source": the labeled sample database is used.

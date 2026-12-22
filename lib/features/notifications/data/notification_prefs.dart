@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/providers/core_providers.dart';
+import '../../../core/providers/core_providers.dart';
 
 /// Notification preferences stored on the device.
 class NotificationPrefs {
@@ -31,8 +31,7 @@ class NotificationPrefs {
   );
 }
 
-/// ViewModel of the notification settings (stored on the device).
-class NotificationSettingsViewModel extends Notifier<NotificationPrefs> {
+class NotificationPrefsController extends Notifier<NotificationPrefs> {
   static const _prefix = 'notif_';
 
   @override
@@ -56,7 +55,6 @@ class NotificationSettingsViewModel extends Notifier<NotificationPrefs> {
   }
 }
 
-final notificationPrefsProvider =
-    NotifierProvider<NotificationSettingsViewModel, NotificationPrefs>(
-      NotificationSettingsViewModel.new,
-    );
+final notificationPrefsProvider = NotifierProvider<NotificationPrefsController, NotificationPrefs>(
+  NotificationPrefsController.new,
+);

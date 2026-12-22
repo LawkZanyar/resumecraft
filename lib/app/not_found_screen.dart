@@ -17,9 +17,7 @@ class NotFoundScreen extends StatelessWidget {
       body: EmptyView(
         icon: Icons.explore_off_outlined,
         title: 'This screen is not available',
-        message: location == null
-            ? null
-            : 'Nothing is registered for "$location" yet.',
+        message: location == null ? null : 'Nothing is registered for "$location" yet.',
         action: FilledButton(
           onPressed: () => context.go(Routes.home),
           child: const Text('Go to Home'),

@@ -18,3 +18,19 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+
+  workers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Job proxy tests
+        run: npm --prefix proxy test
+      - name: Push Worker tests and type check
+        working-directory: backend/push-worker
+        run: |
+          npm ci
+          npm test
+          npm run typecheck

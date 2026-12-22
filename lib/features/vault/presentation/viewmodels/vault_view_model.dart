@@ -104,3 +104,8 @@ class VaultViewModel extends Notifier<void> {
 }
 
 final vaultViewModelProvider = NotifierProvider<VaultViewModel, void>(VaultViewModel.new);
+
+/// One decrypted vault version, opened while the vault is unlocked.
+final vaultResumeProvider = FutureProvider.autoDispose.family<Resume, String>(
+  (ref, id) async => (await ref.watch(vaultRepositoryProvider).openItem(id)).unwrap(),
+);

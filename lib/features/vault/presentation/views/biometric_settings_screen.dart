@@ -6,8 +6,8 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../data/biometric_service.dart';
 import '../../data/vault_providers.dart';
-import '../widgets/vault_unlock.dart';
 import '../viewmodels/vault_view_model.dart';
+import '../widgets/vault_unlock.dart';
 
 /// Biometric settings: device capability, preferred unlock method and the
 /// fallback vault PIN.

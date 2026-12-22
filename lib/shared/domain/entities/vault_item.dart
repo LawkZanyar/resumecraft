@@ -24,32 +24,32 @@ class VaultItem {
   final DateTime createdAt;
 
   VaultItem copyWith({String? folder}) => VaultItem(
-        id: id,
-        title: title,
-        folder: folder ?? this.folder,
-        version: version,
-        createdAt: createdAt,
-        sourceResumeId: sourceResumeId,
-        sizeBytes: sizeBytes,
-      );
+    id: id,
+    title: title,
+    folder: folder ?? this.folder,
+    version: version,
+    createdAt: createdAt,
+    sourceResumeId: sourceResumeId,
+    sizeBytes: sizeBytes,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'title': title,
-        'folder': folder,
-        'version': version,
-        'sourceResumeId': sourceResumeId,
-        'sizeBytes': sizeBytes,
-        'createdAt': dateToStr(createdAt),
-      };
+    'id': id,
+    'title': title,
+    'folder': folder,
+    'version': version,
+    'sourceResumeId': sourceResumeId,
+    'sizeBytes': sizeBytes,
+    'createdAt': dateToStr(createdAt),
+  };
 
   factory VaultItem.fromMap(Map<String, Object?> m) => VaultItem(
-        id: str(m['id']),
-        title: str(m['title']),
-        folder: str(m['folder'], 'General'),
-        version: intOf(m['version'], 1),
-        sourceResumeId: strOrNull(m['sourceResumeId']),
-        sizeBytes: intOf(m['sizeBytes']),
-        createdAt: dateOf(m['createdAt']),
-      );
+    id: str(m['id']),
+    title: str(m['title']),
+    folder: str(m['folder'], 'General'),
+    version: intOf(m['version'], 1),
+    sourceResumeId: strOrNull(m['sourceResumeId']),
+    sizeBytes: intOf(m['sizeBytes']),
+    createdAt: dateOf(m['createdAt']),
+  );
 }

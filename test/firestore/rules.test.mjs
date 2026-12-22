@@ -102,6 +102,12 @@ describe('user profiles', () => {
     await assertSucceeds(updateDoc(doc(alice(), 'users/alice'), { fcmTokens: ['t1'] }));
     await assertFails(updateDoc(doc(bob(), 'users/alice'), { fcmTokens: ['t2'] }));
   });
+  it('device tokens are a short list', async () => {
+    const many = Array.from({ length: 11 }, (_, i) => `t${i}`);
+    await assertFails(updateDoc(doc(alice(), 'users/alice'), { fcmTokens: many }));
+    await assertFails(updateDoc(doc(alice(), 'users/alice'), { fcmTokens: 'not-a-list' }));
+    await assertSucceeds(updateDoc(doc(alice(), 'users/alice'), { fcmTokens: ['a', 'b'] }));
+  });
   it('saved jobs are private', async () => {
     await assertSucceeds(getDoc(doc(alice(), 'users/alice/savedJobs/j1')));
     await assertFails(getDoc(doc(bob(), 'users/alice/savedJobs/j1')));

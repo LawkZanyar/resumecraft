@@ -45,5 +45,17 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera is used only to scan a paper resume. Photos stay on your device.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo of a resume to scan it on your device.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The microphone is used only while you record your background or an interview answer.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Speech is turned into text so you can review it before it goes into a resume.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your approximate location is used only to show jobs near you.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Face ID unlocks your secure resume vault.</string>
 </dict>
 </plist>

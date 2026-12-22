@@ -40,6 +40,14 @@ service cloud.firestore {
       return data.role in ['seeker', 'employer'];
     }
 
+    // Push: the device tokens of this user's phones (Sprint 4). A short list of
+    // strings; only the owner writes it, the push Worker reads it with a
+    // service account.
+    function validTokens(data) {
+      return !('fcmTokens' in data)
+        || (data.fcmTokens is list && data.fcmTokens.size() <= 10);
+    }
+
     function keepsRole() {
       return !('role' in resource.data) || request.resource.data.role == resource.data.role;
     }
@@ -52,6 +60,7 @@ service cloud.firestore {
       allow update: if isUser(userId)
         && request.resource.data.userId == userId
         && validRole(request.resource.data)
+        && validTokens(request.resource.data)
         && keepsRole();
 
       match /savedJobs/{jobId} {

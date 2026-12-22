@@ -78,6 +78,9 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<void> signOut() => _auth.signOut();
 
   @override
+  Future<String?> idToken() async => _auth.currentUser?.getIdToken();
+
+  @override
   Future<Result<void>> reauthenticate(String password) => guard(() async {
     final u = _auth.currentUser;
     if (u == null || u.email == null) throw const Failure.auth('Not signed in.');
