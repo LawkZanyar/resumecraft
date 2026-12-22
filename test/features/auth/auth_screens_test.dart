@@ -58,10 +58,8 @@ void main() {
     await tester.tap(find.byKey(const Key('register_submit')));
     await tester.pumpAndSettle();
     expect(container.read(currentProfileProvider).value?.role, UserRole.employer);
-    // The employer shell: its own tabs, no seeker tabs.
-    final bar = find.byType(NavigationBar);
-    expect(find.descendant(of: bar, matching: find.text('My Jobs')), findsOneWidget);
-    expect(find.descendant(of: bar, matching: find.text('Resumes')), findsNothing);
+    expect(find.text('Your hiring at a glance'), findsOneWidget);
+    expect(find.text('My Jobs'), findsWidgets);
   });
 
   testWidgets('first launch shows onboarding, then login, then the seeker home', (tester) async {
@@ -112,13 +110,14 @@ void main() {
       UncontrolledProviderScope(container: container, child: const ResumeCraftApp()),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Your hiring at a glance'), findsOneWidget);
+    expect(find.text('Nova Tech HR (Sample)'), findsOneWidget);
     final bar = find.byType(NavigationBar);
-    expect(find.descendant(of: bar, matching: find.text('Dashboard')), findsOneWidget);
     expect(find.descendant(of: bar, matching: find.text('Resumes')), findsNothing);
     for (final label in ['My Jobs', 'Applicants', 'Messages', 'Profile', 'Dashboard']) {
       await tester.tap(find.descendant(of: bar, matching: find.text(label)));
       await tester.pumpAndSettle();
     }
-    expect(find.descendant(of: bar, matching: find.text('Dashboard')), findsOneWidget);
+    expect(find.text('Your hiring at a glance'), findsOneWidget);
   });
 }

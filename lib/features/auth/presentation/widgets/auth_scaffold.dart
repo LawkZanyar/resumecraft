@@ -35,9 +35,12 @@ class AuthScaffold extends StatelessWidget {
                   AppSpacing.gapXl,
                   Text(title, style: text.headlineMedium),
                   AppSpacing.gapSm,
-                  Text(subtitle, style: text.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  )),
+                  Text(
+                    subtitle,
+                    style: text.bodyLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                   AppSpacing.gapXl,
                   child,
                 ],

@@ -15,8 +15,8 @@ import '../features/employer/presentation/views/my_jobs_screen.dart';
 import '../features/home/presentation/views/home_screen.dart';
 import '../features/jobs/presentation/jobs_routes.dart';
 import '../features/jobs/presentation/views/jobs_hub_screen.dart';
+import '../features/notifications/presentation/notification_routes.dart';
 import '../features/profile/presentation/profile_routes.dart';
-import '../features/profile/presentation/views/notification_settings_screen.dart';
 import '../features/profile/presentation/views/profile_screen.dart';
 import '../features/resume/presentation/resume_routes.dart';
 import '../features/resume/presentation/views/resume_list_screen.dart';
@@ -57,7 +57,7 @@ GoRoute _tab(String path, Widget screen, [List<RouteBase> routes = const []]) =>
     GoRoute(path: path, builder: (_, _) => screen, routes: routes);
 
 /// App router. Branch order is fixed: the role shells map their tabs onto
-/// these indexes (see [RoleShell]). Members replace their own tab lines.
+/// these indexes (see [RoleShell]).
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _SessionRefresh(ref);
   ref.onDispose(refresh.dispose);
@@ -76,13 +76,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (_, state) => NotFoundScreen(location: state.uri.path),
     routes: [
       ...authRoutes,
-      // Full-screen routes for both roles. Notification settings move to
-      // Lawk's notifications feature in Sprint 4.
+      ...notificationRoutes,
       ...vaultRoutes,
-      GoRoute(
-        path: Routes.notificationSettings,
-        builder: (_, _) => const NotificationSettingsScreen(),
-      ),
       // Chat (Lawk): the job seeker's inbox and the chat screen, full screen.
       ...chatRoutes,
       StatefulShellRoute.indexedStack(

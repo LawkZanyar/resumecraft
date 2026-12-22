@@ -88,6 +88,9 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<String?> idToken() async => _current == null ? null : 'fake-id-token-${_current!.uid}';
+
+  @override
   Future<void> signOut() async {
     await _wait();
     _set(null);

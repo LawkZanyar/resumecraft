@@ -32,22 +32,14 @@ class PrimaryButton extends StatelessWidget {
           );
     return SizedBox(
       width: double.infinity,
-      child: FilledButton(
-        onPressed: loading ? null : onPressed,
-        child: child,
-      ),
+      child: FilledButton(onPressed: loading ? null : onPressed, child: child),
     );
   }
 }
 
 /// Full-width secondary (outlined) action.
 class SecondaryButton extends StatelessWidget {
-  const SecondaryButton({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.icon,
-  });
+  const SecondaryButton({super.key, required this.label, required this.onPressed, this.icon});
 
   final String label;
   final VoidCallback? onPressed;

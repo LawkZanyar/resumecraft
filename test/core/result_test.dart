@@ -38,9 +38,7 @@ void main() {
       personalInformation: const PersonalInfo(fullName: 'Sara'),
       experience: const [Experience(id: 'e1', company: 'Acme', role: 'Designer')],
       skills: const ['Figma'],
-      customization: const ResumeCustomization(
-        hiddenSections: {ResumeSection.projects},
-      ),
+      customization: const ResumeCustomization(hiddenSections: {ResumeSection.projects}),
       aiScore: 72,
     );
     final back = Resume.fromMap(r.toMap());

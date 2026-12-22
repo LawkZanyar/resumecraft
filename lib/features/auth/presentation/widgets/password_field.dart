@@ -29,9 +29,7 @@ class _PasswordFieldState extends State<PasswordField> {
     return TextFormField(
       controller: widget.controller,
       obscureText: _obscure,
-      autofillHints: [
-        widget.newPassword ? AutofillHints.newPassword : AutofillHints.password,
-      ],
+      autofillHints: [widget.newPassword ? AutofillHints.newPassword : AutofillHints.password],
       onFieldSubmitted: widget.onSubmitted,
       validator: widget.validator,
       decoration: InputDecoration(

@@ -2,17 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/domain/domain.dart';
 import '../../../auth/data/account_providers.dart';
+import '../../../push/data/push_providers.dart';
 import '../../data/chat_providers.dart';
 
 /// The signed-in user's conversations, newest activity first.
-final conversationsProvider = StreamProvider<List<Conversation>>((ref) {
+final conversationsProvider = StreamProvider.autoDispose<List<Conversation>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(chatRepositoryProvider).watchConversations(uid);
 });
 
 /// Total unread messages, for the badges on Messages.
-final unreadMessagesProvider = Provider<int>((ref) {
+final unreadMessagesProvider = Provider.autoDispose<int>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return 0;
   final list = ref.watch(conversationsProvider).value ?? const <Conversation>[];
@@ -30,7 +31,7 @@ class ConversationListViewModel extends Notifier<AsyncValue<List<Conversation>>>
 }
 
 final conversationListViewModelProvider =
-    NotifierProvider<ConversationListViewModel, AsyncValue<List<Conversation>>>(
+    NotifierProvider.autoDispose<ConversationListViewModel, AsyncValue<List<Conversation>>>(
       ConversationListViewModel.new,
     );
 
@@ -83,6 +84,8 @@ class ChatViewModel extends Notifier<ChatState> {
     if (t.isEmpty || state.me.isEmpty) return null;
     if (t.length > 2000) return 'Messages can be at most 2000 characters.';
     final r = await _repo.sendMessage(conversationId: conversationId, senderId: state.me, text: t);
+    // Notify the other person's phones (push Worker); never blocks the chat.
+    if (r.isOk) ref.read(pushTriggerProvider).chatMessage(conversationId).ignore();
     return r.failureOrNull?.message;
   }
 
@@ -148,6 +151,6 @@ class StartChatViewModel extends Notifier<void> {
   }
 }
 
-final startChatViewModelProvider = NotifierProvider<StartChatViewModel, void>(
+final startChatViewModelProvider = NotifierProvider.autoDispose<StartChatViewModel, void>(
   StartChatViewModel.new,
 );

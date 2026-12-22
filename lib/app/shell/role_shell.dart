@@ -37,6 +37,9 @@ class RoleShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Signing out: remove the tabs at once (the router then shows the login
+    // screen), so their screens do not rebuild for a user who is gone.
+    if (ref.watch(currentUserIdProvider) == null) return const SizedBox.shrink();
     final role = ref.watch(currentRoleProvider);
     return role == UserRole.employer
         ? EmployerShell(navigationShell: navigationShell)

@@ -41,36 +41,35 @@ class PersonalInfo {
     String? location,
     String? website,
     String? summary,
-  }) =>
-      PersonalInfo(
-        fullName: fullName ?? this.fullName,
-        jobTitle: jobTitle ?? this.jobTitle,
-        email: email ?? this.email,
-        phone: phone ?? this.phone,
-        location: location ?? this.location,
-        website: website ?? this.website,
-        summary: summary ?? this.summary,
-      );
+  }) => PersonalInfo(
+    fullName: fullName ?? this.fullName,
+    jobTitle: jobTitle ?? this.jobTitle,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    location: location ?? this.location,
+    website: website ?? this.website,
+    summary: summary ?? this.summary,
+  );
 
   Map<String, Object?> toMap() => {
-        'fullName': fullName,
-        'jobTitle': jobTitle,
-        'email': email,
-        'phone': phone,
-        'location': location,
-        'website': website,
-        'summary': summary,
-      };
+    'fullName': fullName,
+    'jobTitle': jobTitle,
+    'email': email,
+    'phone': phone,
+    'location': location,
+    'website': website,
+    'summary': summary,
+  };
 
   factory PersonalInfo.fromMap(Map<String, Object?> m) => PersonalInfo(
-        fullName: str(m['fullName']),
-        jobTitle: str(m['jobTitle']),
-        email: str(m['email']),
-        phone: str(m['phone']),
-        location: str(m['location']),
-        website: str(m['website']),
-        summary: str(m['summary']),
-      );
+    fullName: str(m['fullName']),
+    jobTitle: str(m['jobTitle']),
+    email: str(m['email']),
+    phone: str(m['phone']),
+    location: str(m['location']),
+    website: str(m['website']),
+    summary: str(m['summary']),
+  );
 }
 
 class Education {
@@ -101,36 +100,35 @@ class Education {
     String? startDate,
     String? endDate,
     String? description,
-  }) =>
-      Education(
-        id: id,
-        institution: institution ?? this.institution,
-        degree: degree ?? this.degree,
-        field: field ?? this.field,
-        startDate: startDate ?? this.startDate,
-        endDate: endDate ?? this.endDate,
-        description: description ?? this.description,
-      );
+  }) => Education(
+    id: id,
+    institution: institution ?? this.institution,
+    degree: degree ?? this.degree,
+    field: field ?? this.field,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    description: description ?? this.description,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'institution': institution,
-        'degree': degree,
-        'field': field,
-        'startDate': startDate,
-        'endDate': endDate,
-        'description': description,
-      };
+    'id': id,
+    'institution': institution,
+    'degree': degree,
+    'field': field,
+    'startDate': startDate,
+    'endDate': endDate,
+    'description': description,
+  };
 
   factory Education.fromMap(Map<String, Object?> m) => Education(
-        id: str(m['id']),
-        institution: str(m['institution']),
-        degree: str(m['degree']),
-        field: str(m['field']),
-        startDate: str(m['startDate']),
-        endDate: str(m['endDate']),
-        description: str(m['description']),
-      );
+    id: str(m['id']),
+    institution: str(m['institution']),
+    degree: str(m['degree']),
+    field: str(m['field']),
+    startDate: str(m['startDate']),
+    endDate: str(m['endDate']),
+    description: str(m['description']),
+  );
 }
 
 class Experience {
@@ -162,103 +160,93 @@ class Experience {
     String? endDate,
     bool? isCurrent,
     String? description,
-  }) =>
-      Experience(
-        id: id,
-        company: company ?? this.company,
-        role: role ?? this.role,
-        location: location ?? this.location,
-        startDate: startDate ?? this.startDate,
-        endDate: endDate ?? this.endDate,
-        isCurrent: isCurrent ?? this.isCurrent,
-        description: description ?? this.description,
-      );
+  }) => Experience(
+    id: id,
+    company: company ?? this.company,
+    role: role ?? this.role,
+    location: location ?? this.location,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    isCurrent: isCurrent ?? this.isCurrent,
+    description: description ?? this.description,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'company': company,
-        'role': role,
-        'location': location,
-        'startDate': startDate,
-        'endDate': endDate,
-        'isCurrent': isCurrent,
-        'description': description,
-      };
+    'id': id,
+    'company': company,
+    'role': role,
+    'location': location,
+    'startDate': startDate,
+    'endDate': endDate,
+    'isCurrent': isCurrent,
+    'description': description,
+  };
 
   factory Experience.fromMap(Map<String, Object?> m) => Experience(
-        id: str(m['id']),
-        company: str(m['company']),
-        role: str(m['role']),
-        location: str(m['location']),
-        startDate: str(m['startDate']),
-        endDate: str(m['endDate']),
-        isCurrent: boolOf(m['isCurrent']),
-        description: str(m['description']),
-      );
+    id: str(m['id']),
+    company: str(m['company']),
+    role: str(m['role']),
+    location: str(m['location']),
+    startDate: str(m['startDate']),
+    endDate: str(m['endDate']),
+    isCurrent: boolOf(m['isCurrent']),
+    description: str(m['description']),
+  );
 }
 
 class Certification {
-  const Certification({
-    required this.id,
-    this.name = '',
-    this.issuer = '',
-    this.date = '',
-  });
+  const Certification({required this.id, this.name = '', this.issuer = '', this.date = ''});
 
   final String id;
   final String name;
   final String issuer;
   final String date;
 
-  Certification copyWith({String? name, String? issuer, String? date}) =>
-      Certification(
-        id: id,
-        name: name ?? this.name,
-        issuer: issuer ?? this.issuer,
-        date: date ?? this.date,
-      );
+  Certification copyWith({String? name, String? issuer, String? date}) => Certification(
+    id: id,
+    name: name ?? this.name,
+    issuer: issuer ?? this.issuer,
+    date: date ?? this.date,
+  );
 
-  Map<String, Object?> toMap() =>
-      {'id': id, 'name': name, 'issuer': issuer, 'date': date};
+  Map<String, Object?> toMap() => {'id': id, 'name': name, 'issuer': issuer, 'date': date};
 
   factory Certification.fromMap(Map<String, Object?> m) => Certification(
-        id: str(m['id']),
-        name: str(m['name']),
-        issuer: str(m['issuer']),
-        date: str(m['date']),
-      );
+    id: str(m['id']),
+    name: str(m['name']),
+    issuer: str(m['issuer']),
+    date: str(m['date']),
+  );
 }
 
 class ResumeProject {
-  const ResumeProject({
-    required this.id,
-    this.name = '',
-    this.description = '',
-    this.link = '',
-  });
+  const ResumeProject({required this.id, this.name = '', this.description = '', this.link = ''});
 
   final String id;
   final String name;
   final String description;
   final String link;
 
-  ResumeProject copyWith({String? name, String? description, String? link}) =>
-      ResumeProject(
-        id: id,
-        name: name ?? this.name,
-        description: description ?? this.description,
-        link: link ?? this.link,
-      );
+  ResumeProject copyWith({String? name, String? description, String? link}) => ResumeProject(
+    id: id,
+    name: name ?? this.name,
+    description: description ?? this.description,
+    link: link ?? this.link,
+  );
 
-  Map<String, Object?> toMap() =>
-      {'id': id, 'name': name, 'description': description, 'link': link};
+  Map<String, Object?> toMap() => {
+    'id': id,
+    'name': name,
+    'description': description,
+    'link': link,
+  };
 
   factory ResumeProject.fromMap(Map<String, Object?> m) => ResumeProject(
-        id: str(m['id']),
-        name: str(m['name']),
-        description: str(m['description']),
-        link: str(m['link']),
-      );
+    id: str(m['id']),
+    name: str(m['name']),
+    description: str(m['description']),
+    link: str(m['link']),
+  );
 }
 
 class LanguageSkill {
@@ -275,11 +263,8 @@ class LanguageSkill {
 
   Map<String, Object?> toMap() => {'id': id, 'name': name, 'level': level};
 
-  factory LanguageSkill.fromMap(Map<String, Object?> m) => LanguageSkill(
-        id: str(m['id']),
-        name: str(m['name']),
-        level: str(m['level']),
-      );
+  factory LanguageSkill.fromMap(Map<String, Object?> m) =>
+      LanguageSkill(id: str(m['id']), name: str(m['name']), level: str(m['level']));
 }
 
 enum ResumeFont {
@@ -324,28 +309,26 @@ class ResumeCustomization {
     ResumeLayout? layout,
     List<ResumeSection>? sectionOrder,
     Set<ResumeSection>? hiddenSections,
-  }) =>
-      ResumeCustomization(
-        accentColor: accentColor ?? this.accentColor,
-        font: font ?? this.font,
-        layout: layout ?? this.layout,
-        sectionOrder: sectionOrder ?? this.sectionOrder,
-        hiddenSections: hiddenSections ?? this.hiddenSections,
-      );
+  }) => ResumeCustomization(
+    accentColor: accentColor ?? this.accentColor,
+    font: font ?? this.font,
+    layout: layout ?? this.layout,
+    sectionOrder: sectionOrder ?? this.sectionOrder,
+    hiddenSections: hiddenSections ?? this.hiddenSections,
+  );
 
   Map<String, Object?> toMap() => {
-        'accentColor': accentColor,
-        'font': font.name,
-        'layout': layout.name,
-        'sectionOrder': sectionOrder.map((s) => s.name).toList(),
-        'hiddenSections': hiddenSections.map((s) => s.name).toList(),
-      };
+    'accentColor': accentColor,
+    'font': font.name,
+    'layout': layout.name,
+    'sectionOrder': sectionOrder.map((s) => s.name).toList(),
+    'hiddenSections': hiddenSections.map((s) => s.name).toList(),
+  };
 
   factory ResumeCustomization.fromMap(Map<String, Object?> m) {
-    final order = strList(m['sectionOrder'])
-        .map((n) => enumOf(ResumeSection.values, n, ResumeSection.summary))
-        .toSet()
-        .toList();
+    final order = strList(
+      m['sectionOrder'],
+    ).map((n) => enumOf(ResumeSection.values, n, ResumeSection.summary)).toSet().toList();
     for (final s in ResumeSection.values) {
       if (!order.contains(s)) order.add(s);
     }
@@ -354,9 +337,9 @@ class ResumeCustomization {
       font: enumOf(ResumeFont.values, m['font'], ResumeFont.sans),
       layout: enumOf(ResumeLayout.values, m['layout'], ResumeLayout.single),
       sectionOrder: order,
-      hiddenSections: strList(m['hiddenSections'])
-          .map((n) => enumOf(ResumeSection.values, n, ResumeSection.summary))
-          .toSet(),
+      hiddenSections: strList(
+        m['hiddenSections'],
+      ).map((n) => enumOf(ResumeSection.values, n, ResumeSection.summary)).toSet(),
     );
   }
 }
@@ -421,25 +404,24 @@ class Resume {
     bool? isSample,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) =>
-      Resume(
-        resumeId: resumeId ?? this.resumeId,
-        userId: userId ?? this.userId,
-        title: title ?? this.title,
-        personalInformation: personalInformation ?? this.personalInformation,
-        education: education ?? this.education,
-        experience: experience ?? this.experience,
-        skills: skills ?? this.skills,
-        certifications: certifications ?? this.certifications,
-        projects: projects ?? this.projects,
-        languages: languages ?? this.languages,
-        templateId: templateId ?? this.templateId,
-        customization: customization ?? this.customization,
-        aiScore: clearAiScore ? null : aiScore ?? this.aiScore,
-        isSample: isSample ?? this.isSample,
-        createdAt: createdAt ?? this.createdAt,
-        updatedAt: updatedAt ?? this.updatedAt,
-      );
+  }) => Resume(
+    resumeId: resumeId ?? this.resumeId,
+    userId: userId ?? this.userId,
+    title: title ?? this.title,
+    personalInformation: personalInformation ?? this.personalInformation,
+    education: education ?? this.education,
+    experience: experience ?? this.experience,
+    skills: skills ?? this.skills,
+    certifications: certifications ?? this.certifications,
+    projects: projects ?? this.projects,
+    languages: languages ?? this.languages,
+    templateId: templateId ?? this.templateId,
+    customization: customization ?? this.customization,
+    aiScore: clearAiScore ? null : aiScore ?? this.aiScore,
+    isSample: isSample ?? this.isSample,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
 
   /// All user-written text in the resume, used by AI fabrication checks.
   String get plainText {
@@ -476,41 +458,40 @@ class Resume {
   }
 
   Map<String, Object?> toMap() => {
-        'resumeId': resumeId,
-        'userId': userId,
-        'title': title,
-        'personalInformation': personalInformation.toMap(),
-        'education': education.map((e) => e.toMap()).toList(),
-        'experience': experience.map((e) => e.toMap()).toList(),
-        'skills': skills,
-        'certifications': certifications.map((e) => e.toMap()).toList(),
-        'projects': projects.map((e) => e.toMap()).toList(),
-        'languages': languages.map((e) => e.toMap()).toList(),
-        'templateId': templateId,
-        'customization': customization.toMap(),
-        'aiScore': aiScore,
-        'isSample': isSample,
-        'createdAt': dateToStr(createdAt),
-        'updatedAt': dateToStr(updatedAt),
-      };
+    'resumeId': resumeId,
+    'userId': userId,
+    'title': title,
+    'personalInformation': personalInformation.toMap(),
+    'education': education.map((e) => e.toMap()).toList(),
+    'experience': experience.map((e) => e.toMap()).toList(),
+    'skills': skills,
+    'certifications': certifications.map((e) => e.toMap()).toList(),
+    'projects': projects.map((e) => e.toMap()).toList(),
+    'languages': languages.map((e) => e.toMap()).toList(),
+    'templateId': templateId,
+    'customization': customization.toMap(),
+    'aiScore': aiScore,
+    'isSample': isSample,
+    'createdAt': dateToStr(createdAt),
+    'updatedAt': dateToStr(updatedAt),
+  };
 
   factory Resume.fromMap(Map<String, Object?> m) => Resume(
-        resumeId: str(m['resumeId']),
-        userId: str(m['userId']),
-        title: str(m['title'], 'Untitled resume'),
-        personalInformation: PersonalInfo.fromMap(asMap(m['personalInformation'])),
-        education: mapList(m['education']).map(Education.fromMap).toList(),
-        experience: mapList(m['experience']).map(Experience.fromMap).toList(),
-        skills: strList(m['skills']),
-        certifications:
-            mapList(m['certifications']).map(Certification.fromMap).toList(),
-        projects: mapList(m['projects']).map(ResumeProject.fromMap).toList(),
-        languages: mapList(m['languages']).map(LanguageSkill.fromMap).toList(),
-        templateId: str(m['templateId'], 'classic'),
-        customization: ResumeCustomization.fromMap(asMap(m['customization'])),
-        aiScore: intOrNull(m['aiScore']),
-        isSample: boolOf(m['isSample']),
-        createdAt: dateOf(m['createdAt']),
-        updatedAt: dateOf(m['updatedAt']),
-      );
+    resumeId: str(m['resumeId']),
+    userId: str(m['userId']),
+    title: str(m['title'], 'Untitled resume'),
+    personalInformation: PersonalInfo.fromMap(asMap(m['personalInformation'])),
+    education: mapList(m['education']).map(Education.fromMap).toList(),
+    experience: mapList(m['experience']).map(Experience.fromMap).toList(),
+    skills: strList(m['skills']),
+    certifications: mapList(m['certifications']).map(Certification.fromMap).toList(),
+    projects: mapList(m['projects']).map(ResumeProject.fromMap).toList(),
+    languages: mapList(m['languages']).map(LanguageSkill.fromMap).toList(),
+    templateId: str(m['templateId'], 'classic'),
+    customization: ResumeCustomization.fromMap(asMap(m['customization'])),
+    aiScore: intOrNull(m['aiScore']),
+    isSample: boolOf(m['isSample']),
+    createdAt: dateOf(m['createdAt']),
+    updatedAt: dateOf(m['updatedAt']),
+  );
 }

@@ -4,18 +4,15 @@ import 'package:flutter/material.dart';
 /// font download is needed.
 abstract final class AppTextStyles {
   static TextTheme textTheme(ColorScheme scheme) {
-    final base = Typography.material2021(platform: TargetPlatform.android)
-        .black
-        .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    final base = Typography.material2021(
+      platform: TargetPlatform.android,
+    ).black.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
     return base.copyWith(
       headlineMedium: base.headlineMedium?.copyWith(
         fontWeight: FontWeight.w700,
         letterSpacing: -0.5,
       ),
-      headlineSmall: base.headlineSmall?.copyWith(
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.3,
-      ),
+      headlineSmall: base.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3),
       titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w700),
       titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w600),
       titleSmall: base.titleSmall?.copyWith(fontWeight: FontWeight.w600),

@@ -22,23 +22,20 @@ class Failure implements Exception {
   const Failure(this.kind, this.message, {this.cause});
 
   const Failure.network([String message = 'A network error occurred.'])
-      : this(FailureKind.network, message);
-  const Failure.offline([
-    String message = 'You appear to be offline. Check your connection.',
-  ]) : this(FailureKind.offline, message);
+    : this(FailureKind.network, message);
+  const Failure.offline([String message = 'You appear to be offline. Check your connection.'])
+    : this(FailureKind.offline, message);
   const Failure.timeout([String message = 'The request took too long.'])
-      : this(FailureKind.timeout, message);
+    : this(FailureKind.timeout, message);
   const Failure.auth(String message) : this(FailureKind.auth, message);
-  const Failure.permission(String message)
-      : this(FailureKind.permission, message);
+  const Failure.permission(String message) : this(FailureKind.permission, message);
   const Failure.notFound([String message = 'The item could not be found.'])
-      : this(FailureKind.notFound, message);
-  const Failure.validation(String message)
-      : this(FailureKind.validation, message);
+    : this(FailureKind.notFound, message);
+  const Failure.validation(String message) : this(FailureKind.validation, message);
   const Failure.storage([String message = 'Could not save your data.'])
-      : this(FailureKind.storage, message);
+    : this(FailureKind.storage, message);
   const Failure.unknown([String message = 'Something went wrong.'])
-      : this(FailureKind.unknown, message);
+    : this(FailureKind.unknown, message);
 
   final FailureKind kind;
   final String message;

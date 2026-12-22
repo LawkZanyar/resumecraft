@@ -10,34 +10,31 @@ sealed class Result<T> {
   bool get isOk => this is Ok<T>;
 
   T? get valueOrNull => switch (this) {
-        Ok<T>(:final value) => value,
-        Err<T>() => null,
-      };
+    Ok<T>(:final value) => value,
+    Err<T>() => null,
+  };
 
   Failure? get failureOrNull => switch (this) {
-        Ok<T>() => null,
-        Err<T>(:final failure) => failure,
-      };
+    Ok<T>() => null,
+    Err<T>(:final failure) => failure,
+  };
 
-  R when<R>({
-    required R Function(T value) ok,
-    required R Function(Failure failure) err,
-  }) =>
+  R when<R>({required R Function(T value) ok, required R Function(Failure failure) err}) =>
       switch (this) {
         Ok<T>(:final value) => ok(value),
         Err<T>(:final failure) => err(failure),
       };
 
   Result<R> map<R>(R Function(T value) transform) => switch (this) {
-        Ok<T>(:final value) => Result.ok(transform(value)),
-        Err<T>(:final failure) => Result.err(failure),
-      };
+    Ok<T>(:final value) => Result.ok(transform(value)),
+    Err<T>(:final failure) => Result.err(failure),
+  };
 
   /// Returns the value or throws the [Failure]; handy inside providers.
   T unwrap() => switch (this) {
-        Ok<T>(:final value) => value,
-        Err<T>(:final failure) => throw failure,
-      };
+    Ok<T>(:final value) => value,
+    Err<T>(:final failure) => throw failure,
+  };
 }
 
 final class Ok<T> extends Result<T> {

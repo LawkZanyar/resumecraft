@@ -1,0 +1,9 @@
+# Cloudflare Worker that sends push notifications (Sprint 4).
+# Deploy: see docs/setup.md ("Push notifications"). The service account JSON is a
+# secret only:  npx wrangler secret put GOOGLE_SERVICE_ACCOUNT
+name = "resumecraft-push"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "resumecraft-ai-d3239"

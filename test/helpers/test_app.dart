@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:resumecraft/app/theme/app_theme.dart';
 import 'package:resumecraft/core/providers/core_providers.dart';
 import 'package:resumecraft/features/auth/data/account_providers.dart';
+import 'package:resumecraft/features/notifications/data/notification_providers.dart';
+import 'package:resumecraft/features/notifications/data/notification_service.dart';
 import 'package:resumecraft/shared/data/fakes/fake_auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,6 +20,8 @@ Future<List<Override>> baseOverrides({
   return [
     sharedPreferencesProvider.overrideWithValue(instance),
     authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository(latency: Duration.zero)),
+    // Never touch the notification plugin from widget tests.
+    notificationServiceProvider.overrideWithValue(RecordingNotificationService()),
   ];
 }
 

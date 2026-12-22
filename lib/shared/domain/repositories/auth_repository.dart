@@ -7,10 +7,7 @@ abstract interface class AuthRepository {
 
   AuthUser? get currentUser;
 
-  Future<Result<AuthUser>> signIn({
-    required String email,
-    required String password,
-  });
+  Future<Result<AuthUser>> signIn({required String email, required String password});
 
   Future<Result<AuthUser>> register({
     required String fullName,
@@ -21,6 +18,10 @@ abstract interface class AuthRepository {
   Future<Result<void>> sendPasswordReset(String email);
 
   Future<void> signOut();
+
+  /// A short-lived Firebase ID token proving who the user is, for our own
+  /// backend (the push Worker). Null when signed out.
+  Future<String?> idToken();
 
   /// Confirms the password again before sensitive actions such as deletion.
   Future<Result<void>> reauthenticate(String password);

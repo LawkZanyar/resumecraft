@@ -37,17 +37,16 @@ class JobQuery {
     int? page,
     bool clearCenter = false,
     bool clearRadius = false,
-  }) =>
-      JobQuery(
-        keywords: keywords ?? this.keywords,
-        location: location ?? this.location,
-        category: category ?? this.category,
-        radiusKm: clearRadius ? null : radiusKm ?? this.radiusKm,
-        latitude: clearCenter ? null : latitude ?? this.latitude,
-        longitude: clearCenter ? null : longitude ?? this.longitude,
-        page: page ?? this.page,
-        pageSize: pageSize,
-      );
+  }) => JobQuery(
+    keywords: keywords ?? this.keywords,
+    location: location ?? this.location,
+    category: category ?? this.category,
+    radiusKm: clearRadius ? null : radiusKm ?? this.radiusKm,
+    latitude: clearCenter ? null : latitude ?? this.latitude,
+    longitude: clearCenter ? null : longitude ?? this.longitude,
+    page: page ?? this.page,
+    pageSize: pageSize,
+  );
 }
 
 /// One page of results and where they came from.

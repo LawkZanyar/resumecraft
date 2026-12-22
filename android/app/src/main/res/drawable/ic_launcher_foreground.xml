@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon foreground (adaptive icon, 108dp canvas with 66dp safe zone). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Document -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M40,30h20l10,10v34a4,4 0,0 1,-4 4H40a4,4 0,0 1,-4 -4V34a4,4 0,0 1,4 -4z"/>
+    <path android:fillColor="#FFDCE6F5" android:pathData="M60,30v10h10z"/>
+    <!-- Text lines -->
+    <path android:fillColor="#FF142B4A" android:pathData="M43,48h22v3H43zM43,55h22v3H43zM43,62h14v3H43z"/>
+    <!-- Teal spark (AI) -->
+    <path android:fillColor="#FF24B8A0"
+        android:pathData="M74,24l2.5,6.5L83,33l-6.5,2.5L74,42l-2.5,-6.5L65,33l6.5,-2.5z"/>
+</vector>

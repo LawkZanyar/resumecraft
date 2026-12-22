@@ -10,10 +10,7 @@ class ThemeModeController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
     final stored = ref.watch(sharedPreferencesProvider).getString(_key);
-    return ThemeMode.values.firstWhere(
-      (m) => m.name == stored,
-      orElse: () => ThemeMode.system,
-    );
+    return ThemeMode.values.firstWhere((m) => m.name == stored, orElse: () => ThemeMode.system);
   }
 
   Future<void> setMode(ThemeMode mode) async {
@@ -22,5 +19,4 @@ class ThemeModeController extends Notifier<ThemeMode> {
   }
 }
 
-final themeModeProvider =
-    NotifierProvider<ThemeModeController, ThemeMode>(ThemeModeController.new);
+final themeModeProvider = NotifierProvider<ThemeModeController, ThemeMode>(ThemeModeController.new);
