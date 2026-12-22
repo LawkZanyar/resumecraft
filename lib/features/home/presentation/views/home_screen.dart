@@ -32,7 +32,8 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: () async => ref.read(homeViewModelProvider.notifier).refresh(),
+          onRefresh: () async =>
+              ref.read(homeViewModelProvider.notifier).refresh(),
           child: ListView(
             padding: AppSpacing.page,
             children: [
@@ -69,10 +70,15 @@ class HomeScreen extends ConsumerWidget {
                 ],
               ),
               AppSpacing.gapSm,
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [Text('Scan resume'), AppSpacing.gapSm, SprintLabel(3)],
+
+              const Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [Text('Scan resume'), SprintLabel(3)],
               ),
+
               AppSpacing.gapLg,
               InterviewEntryCard(onTap: () => context.push(Routes.interview)),
               AppSpacing.gapMd,
@@ -100,18 +106,27 @@ class HomeScreen extends ConsumerWidget {
                 loading: () => const LinearProgressIndicator(),
                 error: (e, _) => ErrorView(error: e),
                 data: (list) => list.isEmpty
-                    ? const AppCard(child: Text('Jobs you apply to or track will appear here.'))
+                    ? const AppCard(
+                        child: Text(
+                          'Jobs you apply to or track will appear here.',
+                        ),
+                      )
                     : Column(
                         children: [
                           for (final a in list)
                             Padding(
-                              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.sm,
+                              ),
                               child: ApplicationCard(application: a),
                             ),
                         ],
                       ),
               ),
-              const SectionHeader('Jobs you may like', trailing: SprintLabel(4)),
+              const SectionHeader(
+                'Jobs you may like',
+                trailing: SprintLabel(4),
+              ),
               Text(
                 'Newest jobs posted in the app. Personal matching to your skills '
                 'arrives in Sprint 4.',
@@ -122,12 +137,16 @@ class HomeScreen extends ConsumerWidget {
                 loading: () => const LinearProgressIndicator(),
                 error: (e, _) => ErrorView(error: e),
                 data: (list) => list.isEmpty
-                    ? const AppCard(child: Text('No jobs have been posted in the app yet.'))
+                    ? const AppCard(
+                        child: Text('No jobs have been posted in the app yet.'),
+                      )
                     : Column(
                         children: [
                           for (final j in list.take(3))
                             Padding(
-                              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.sm,
+                              ),
                               child: JobCard(job: j),
                             ),
                         ],
@@ -164,11 +183,15 @@ class HomeScreen extends ConsumerWidget {
               ),
               SectionHeader(
                 'AI recommendations',
-                trailing: tips.value?.isSampleAi ?? false ? const SampleAiLabel() : null,
+                trailing: tips.value?.isSampleAi ?? false
+                    ? const SampleAiLabel()
+                    : null,
               ),
               tips.when(
                 loading: () => const LinearProgressIndicator(),
-                error: (_, _) => const AiTipCard(tip: 'Recommendations are unavailable right now.'),
+                error: (_, _) => const AiTipCard(
+                  tip: 'Recommendations are unavailable right now.',
+                ),
                 data: (t) {
                   if (t == null) {
                     return AiTipCard(
@@ -178,7 +201,8 @@ class HomeScreen extends ConsumerWidget {
                   }
                   if (t.tips.isEmpty) {
                     return const AiTipCard(
-                      tip: 'Your latest resume covers all the essentials. Nice work!',
+                      tip:
+                          'Your latest resume covers all the essentials. Nice work!',
                     );
                   }
                   return Column(
@@ -186,7 +210,10 @@ class HomeScreen extends ConsumerWidget {
                       for (final tip in t.tips)
                         Padding(
                           padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                          child: AiTipCard(tip: tip, onTap: () => context.push(Routes.analysis)),
+                          child: AiTipCard(
+                            tip: tip,
+                            onTap: () => context.push(Routes.analysis),
+                          ),
                         ),
                       if (!t.fromAi)
                         Align(
