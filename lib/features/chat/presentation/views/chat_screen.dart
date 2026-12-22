@@ -6,6 +6,7 @@ import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../viewmodels/chat_view_models.dart';
 import '../widgets/chat_widgets.dart';
+import '../widgets/message_actions.dart';
 
 /// One realtime chat between a job seeker and an employer about a job.
 class ChatScreen extends ConsumerStatefulWidget {
@@ -108,6 +109,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             message: m,
                             mine: mine,
                             read: state.isRead(m),
+                            onLongPress: m.deleted
+                                ? null
+                                : () => showMessageActions(
+                                    context,
+                                    message: m,
+                                    mine: mine,
+                                    onDelete: () => _vm.delete(m),
+                                  ),
                           );
                         },
                       ),

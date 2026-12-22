@@ -8,7 +8,6 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../viewmodels/profile_view_models.dart';
@@ -98,10 +97,11 @@ class ProfileScreen extends ConsumerWidget {
                 child: Column(
                   children: [
                     _link(context, Icons.lock_outline_rounded, 'Secure vault', Routes.vault),
-                    const SprintLockedTile(
-                      sprint: 3,
-                      title: 'Biometric settings',
-                      icon: Icons.fingerprint_rounded,
+                    _link(
+                      context,
+                      Icons.fingerprint_rounded,
+                      'Biometric settings',
+                      Routes.biometricSettings,
                     ),
                   ],
                 ),

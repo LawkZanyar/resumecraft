@@ -6,11 +6,11 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/labels.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/data/sample/sample_ai.dart';
-import '../../../ai/data/ai_providers.dart';
-import '../voice_providers.dart';
+import '../../../ai/presentation/views/ai_consent_screen.dart';
+import '../viewmodels/voice_draft_view_model.dart';
+import '../widgets/voice_input_button.dart';
 
 /// Voice-to-resume: describe your background, then let AI organize it.
 class VoiceScreen extends ConsumerStatefulWidget {
@@ -37,22 +37,20 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
       showAppSnackBar(context, 'Say or type something about your background first.');
       return;
     }
+    if (!await ensureAiConsent(context, ref) || !mounted) return;
     setState(() => _busy = true);
-    final result = await ref.read(aiServiceProvider).structureVoiceTranscript(text);
+    final failure = await ref.read(voiceDraftProvider.notifier).organize(text);
     if (!mounted) return;
     setState(() => _busy = false);
-    result.when(
-      ok: (draft) {
-        ref.read(voiceDraftProvider.notifier).set(draft);
-        context.push(Routes.voiceReview);
-      },
-      err: (f) => showAppSnackBar(context, f.message, error: true),
-    );
+    if (failure != null) {
+      showAppSnackBar(context, failure.message, error: true);
+    } else {
+      await context.push(Routes.voiceReview);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Voice to resume')),
       body: ListView(
@@ -64,27 +62,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           AppSpacing.gapXl,
-          Center(
-            child: Column(
-              children: [
-                Material(
-                  color: scheme.surfaceContainerHigh,
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () =>
-                        showAppSnackBar(context, 'Live recording is available in Sprint 3.'),
-                    child: const Padding(
-                      padding: EdgeInsets.all(28),
-                      child: Icon(Icons.mic_none_rounded, size: 44),
-                    ),
-                  ),
-                ),
-                AppSpacing.gapSm,
-                const SprintLabel(3),
-              ],
-            ),
-          ),
+          Center(child: VoiceInputButton(controller: _transcript, large: true)),
           AppSpacing.gapXl,
           Row(
             children: [
@@ -102,7 +80,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
               if (_usingSample) setState(() => _usingSample = false);
             },
             decoration: const InputDecoration(
-              hintText: 'Type here while live recording is not available…',
+              hintText: 'Speak, or type here. You can edit everything before it is organized.',
             ),
           ),
           Align(

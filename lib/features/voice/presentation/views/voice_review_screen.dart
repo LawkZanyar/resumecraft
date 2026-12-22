@@ -9,12 +9,10 @@ import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
-import '../../../ai/data/ai_providers.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
+import '../../../ai_assistant/presentation/viewmodels/assistant_view_models.dart';
 import '../../../ai_assistant/presentation/widgets/resume_picker.dart';
-import '../../../auth/data/account_providers.dart';
-import '../voice_providers.dart';
-import '../../../resume/data/resume_providers.dart';
+import '../viewmodels/voice_draft_view_model.dart';
 
 /// Review and edit organized voice content before adding it to a resume.
 class VoiceReviewScreen extends ConsumerStatefulWidget {
@@ -30,27 +28,13 @@ class _VoiceReviewScreenState extends ConsumerState<VoiceReviewScreen> {
   bool _saving = false;
 
   Future<void> _add() async {
-    final draft = ref.read(voiceDraftProvider);
-    if (draft == null) return;
+    if (ref.read(voiceDraftProvider) == null) return;
     setState(() => _saving = true);
-    final now = DateTime.now();
-    final base =
-        _target ??
-        Resume(
-          resumeId: '',
-          userId: ref.read(currentUserIdProvider) ?? '',
-          title: 'Voice resume',
-          createdAt: now,
-          updatedAt: now,
-        );
-    final result = await ref
-        .read(resumeRepositoryProvider)
-        .saveResume(mergeVoiceDraft(base, draft));
+    final result = await ref.read(voiceDraftProvider.notifier).addTo(_target);
     if (!mounted) return;
     setState(() => _saving = false);
     result.when(
       ok: (saved) {
-        ref.read(voiceDraftProvider.notifier).set(null);
         showAppSnackBar(context, 'Added to "${saved.title}"');
         context.go(Routes.resumeEdit(saved.resumeId));
       },
@@ -62,7 +46,7 @@ class _VoiceReviewScreenState extends ConsumerState<VoiceReviewScreen> {
   Widget build(BuildContext context) {
     final draft = ref.watch(voiceDraftProvider);
     final ctrl = ref.read(voiceDraftProvider.notifier);
-    final isSample = ref.watch(aiServiceProvider).isSample;
+    final isSample = ref.watch(aiIsSampleProvider);
     if (draft == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Review')),
