@@ -7,7 +7,7 @@ import '../../data/application_providers.dart';
 import 'tracker_view_model.dart';
 
 /// The signed-in job seeker's application for a job, if any.
-final myApplicationForJobProvider = Provider.family<JobApplication?, String>(
+final myApplicationForJobProvider = Provider.autoDispose.family<JobApplication?, String>(
   (ref, jobId) => (ref.watch(applicationsProvider).value ?? const <JobApplication>[])
       .where((a) => a.jobId == jobId)
       .firstOrNull,

@@ -31,6 +31,6 @@ final companyProfileViewModelProvider =
     );
 
 /// The profile shown and edited on the company screen.
-final companyProfileProvider = Provider<AsyncValue<UserProfile?>>(
+final companyProfileProvider = Provider.autoDispose<AsyncValue<UserProfile?>>(
   (ref) => ref.watch(currentProfileProvider),
 );

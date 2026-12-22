@@ -10,6 +10,8 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../../recommendations/presentation/viewmodels/recommendations_view_model.dart';
+import '../../../recommendations/presentation/widgets/match_widgets.dart';
 import '../viewmodels/job_post_view_models.dart';
 import '../widgets/employer_widgets.dart';
 
@@ -59,7 +61,7 @@ class JobPostDetailsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final post = ref.watch(jobPostDetailsViewModelProvider(jobId));
-    final applicants = ref.watch(postApplicantsProvider(jobId));
+    final applicants = watchPostApplicants(ref, jobId);
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
@@ -146,15 +148,36 @@ class JobPostDetailsScreen extends ConsumerWidget {
               SectionHeader('Applicants (${applicants.length})'),
               if (applicants.isEmpty)
                 const AppCard(child: Text('Nobody has applied yet.'))
-              else
-                for (final a in applicants)
+              else ...[
+                Text(
+                  'Best match first: the skills in the resume each person sent, compared with '
+                  'this job (the same match score job seekers see).',
+                  style: text.bodySmall,
+                ),
+                AppSpacing.gapSm,
+                for (final (a, m) in rankApplicants(j, applicants))
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                     child: ApplicantTile(
+                      key: Key('ranked_${a.applicationId}'),
                       application: a,
                       onTap: () => context.push(Routes.applicantDetails(a.applicationId)),
+                      below: SkillChips(matched: m.matched, missing: m.missing, max: 4),
+                      trailing: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Pill(
+                            text: '${m.score}%',
+                            color: AppColors.scoreColor(m.score),
+                            icon: Icons.auto_graph_rounded,
+                          ),
+                          AppSpacing.gapXs,
+                          EmployerStatusPill(a.status),
+                        ],
+                      ),
                     ),
                   ),
+              ],
             ],
           );
         },

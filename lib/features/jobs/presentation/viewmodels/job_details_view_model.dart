@@ -8,7 +8,7 @@ import '../../data/jobs_providers.dart';
 
 /// A job by id: an employer's in-app post, a sample or Jooble listing, or a
 /// listing from an earlier session found in saved jobs or tracker snapshots.
-final jobByIdProvider = FutureProvider.family<Job, String>((ref, id) async {
+final jobByIdProvider = FutureProvider.autoDispose.family<Job, String>((ref, id) async {
   final post = await ref.watch(jobPostByIdProvider(id).future);
   if (post != null) return post;
   final r = await ref.watch(jobRepositoryProvider).getJob(id);
@@ -27,13 +27,13 @@ final jobPostByIdProvider = StreamProvider.family<Job?, String>(
   (ref, id) => ref.watch(jobPostRepositoryProvider).watchPost(id),
 );
 
-final savedJobsProvider = StreamProvider<List<Job>>((ref) {
+final savedJobsProvider = StreamProvider.autoDispose<List<Job>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(jobRepositoryProvider).watchSavedJobs(uid);
 });
 
-final isJobSavedProvider = Provider.family<bool, String>(
+final isJobSavedProvider = Provider.autoDispose.family<bool, String>(
   (ref, id) => ref.watch(savedJobsProvider).value?.any((j) => j.jobId == id) ?? false,
 );
 

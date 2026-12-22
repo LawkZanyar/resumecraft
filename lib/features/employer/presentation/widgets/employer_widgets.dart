@@ -80,11 +80,20 @@ class JobPostCard extends StatelessWidget {
 
 /// One applicant in the employer's list.
 class ApplicantTile extends StatelessWidget {
-  const ApplicantTile({super.key, required this.application, this.onTap, this.trailing});
+  const ApplicantTile({
+    super.key,
+    required this.application,
+    this.onTap,
+    this.trailing,
+    this.below,
+  });
 
   final JobApplication application;
   final VoidCallback? onTap;
   final Widget? trailing;
+
+  /// Extra content under the name, for example matched skills.
+  final Widget? below;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +112,7 @@ class ApplicantTile extends StatelessWidget {
                 Text(a.seekerName.isEmpty ? 'Applicant' : a.seekerName, style: text.titleSmall),
                 Text(a.jobSnapshot.title, style: text.bodySmall),
                 Text('Applied ${Formatters.relative(a.createdAt)}', style: text.bodySmall),
+                if (below != null) ...[AppSpacing.gapXs, below!],
               ],
             ),
           ),

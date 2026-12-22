@@ -54,6 +54,17 @@ class ApplicationCard extends StatelessWidget {
               StatusPill(a.status),
             ],
           ),
+          if (a.matchScore != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                'Match ${a.matchScore}%',
+                style: text.bodySmall?.copyWith(
+                  color: AppColors.scoreColor(a.matchScore!),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           Text(a.jobSnapshot.company, style: text.bodyMedium),
           AppSpacing.gapXs,
           Wrap(

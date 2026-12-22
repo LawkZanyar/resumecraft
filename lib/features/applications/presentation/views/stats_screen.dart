@@ -5,16 +5,20 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../../analytics/presentation/viewmodels/analytics_view_models.dart';
+import '../../../analytics/presentation/widgets/charts.dart';
 import '../viewmodels/tracker_view_model.dart';
 import '../widgets/application_widgets.dart';
 
-/// Dashboard of application statistics and upcoming events.
+/// Application statistics with charts (status breakdown, applications per
+/// week, response rate, days to the first answer), trends and upcoming events.
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final stats = ref.watch(applicationStatsProvider);
+    final charts = ref.watch(seekerAnalyticsViewModelProvider).value;
     return Scaffold(
       appBar: AppBar(title: const Text('Application statistics')),
       body: AsyncValueView<ApplicationStats>(
@@ -49,7 +53,47 @@ class StatsScreen extends ConsumerWidget {
                 ),
               ],
             ),
+            if (charts != null) ...[
+              AppSpacing.gapMd,
+              Row(
+                children: [
+                  Expanded(
+                    child: StatTile(
+                      icon: Icons.mark_email_read_outlined,
+                      label: 'Response rate',
+                      value: '${charts.responseRate}%',
+                    ),
+                  ),
+                  AppSpacing.gapMd,
+                  Expanded(
+                    child: StatTile(
+                      icon: Icons.timer_outlined,
+                      label: 'Days to first answer',
+                      value: charts.averageDaysToResponse == null
+                          ? '—'
+                          : charts.averageDaysToResponse!.toStringAsFixed(1),
+                    ),
+                  ),
+                ],
+              ),
+              const SectionHeader('Trends'),
+              AppCard(child: TrendSummary(lines: charts.summary)),
+              const SectionHeader('Applications per week'),
+              AppCard(
+                child: WeeklyChart(weeks: charts.weekly, label: 'applications sent per week'),
+              ),
+            ],
             const SectionHeader('By status'),
+            if (s.total > 0)
+              AppCard(
+                child: ShareRing(
+                  items: [
+                    for (final st in ApplicationStatus.values)
+                      (st.label, s.count(st), statusColor(st)),
+                  ],
+                ),
+              ),
+            AppSpacing.gapSm,
             AppCard(
               child: Column(
                 children: [

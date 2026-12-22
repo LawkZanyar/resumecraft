@@ -8,7 +8,7 @@ companies, `isSample: true`) into the Firestore `jobs` collection. App users can
 ```bash
 npm --prefix scripts install
 firebase emulators:start          # in another terminal
-npm --prefix scripts run seed     # emulator, project demo-resumecraft
+npm --prefix scripts run seed     # emulator, project resumecraft-ai-d3239 (as the app)
 ```
 
 For a real project, see the comments at the top of `seed_jobs.mjs`. Never commit the service account

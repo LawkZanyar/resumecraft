@@ -7,6 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../applications/presentation/viewmodels/tracker_view_model.dart';
+import '../../../recommendations/presentation/widgets/match_widgets.dart';
 import '../viewmodels/job_search_view_model.dart';
 import '../widgets/job_card.dart';
 
@@ -35,9 +36,12 @@ class JobsHubScreen extends ConsumerWidget {
                 children: [
                   Icon(Icons.search_rounded, color: scheme.onSurfaceVariant),
                   AppSpacing.gapMd,
-                  Text(
-                    'Search by title, skill or city',
-                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  Expanded(
+                    child: Text(
+                      'Search by title, skill or city',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: scheme.onSurfaceVariant),
+                    ),
                   ),
                 ],
               ),
@@ -93,6 +97,8 @@ class JobsHubScreen extends ConsumerWidget {
                 ),
               ],
             ),
+            // Matched to the user's resume skills (Task 4.4).
+            const RecommendedJobsSection(),
             const SectionHeader('Posted in the app'),
             posts.when(
               loading: () => const LinearProgressIndicator(),

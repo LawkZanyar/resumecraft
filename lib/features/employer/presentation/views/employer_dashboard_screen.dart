@@ -37,7 +37,15 @@ class EmployerDashboardScreen extends ConsumerWidget {
               Text('Your hiring at a glance', style: Theme.of(context).textTheme.bodyMedium),
               AppSpacing.gapLg,
               _StatsGrid(dashboard: d),
-              const SectionHeader('Applicants by status'),
+              SectionHeader(
+                'Applicants by status',
+                action: TextButton.icon(
+                  key: const Key('open_employer_analytics'),
+                  onPressed: () => context.push(Routes.employerAnalytics),
+                  icon: const Icon(Icons.insights_rounded, size: 18),
+                  label: const Text('Analytics'),
+                ),
+              ),
               AppCard(
                 child: Column(
                   children: [

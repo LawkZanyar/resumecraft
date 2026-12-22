@@ -5,7 +5,7 @@ import '../../../../shared/domain/domain.dart';
 import '../../../auth/data/account_providers.dart';
 import '../../data/application_providers.dart';
 
-final applicationsProvider = StreamProvider<List<JobApplication>>((ref) {
+final applicationsProvider = StreamProvider.autoDispose<List<JobApplication>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(applicationRepositoryProvider).watchApplications(uid);
@@ -59,12 +59,12 @@ class ApplicationStats {
   }
 }
 
-final applicationStatsProvider = Provider<AsyncValue<ApplicationStats>>(
+final applicationStatsProvider = Provider.autoDispose<AsyncValue<ApplicationStats>>(
   (ref) =>
       ref.watch(applicationsProvider).whenData((l) => ApplicationStats.from(l, DateTime.now())),
 );
 
-final applicationByIdProvider = Provider.family<AsyncValue<JobApplication?>, String>(
+final applicationByIdProvider = Provider.autoDispose.family<AsyncValue<JobApplication?>, String>(
   (ref, id) => ref
       .watch(applicationsProvider)
       .whenData((l) => l.where((a) => a.applicationId == id).firstOrNull),
@@ -72,7 +72,7 @@ final applicationByIdProvider = Provider.family<AsyncValue<JobApplication?>, Str
 
 /// The tracker list without applications the user just deleted (hidden while
 /// Undo is offered).
-final visibleApplicationsProvider = Provider<AsyncValue<List<JobApplication>>>((ref) {
+final visibleApplicationsProvider = Provider.autoDispose<AsyncValue<List<JobApplication>>>((ref) {
   final hidden = ref.watch(pendingDeletionsProvider(TrackerViewModel.scope));
   return ref
       .watch(applicationsProvider)

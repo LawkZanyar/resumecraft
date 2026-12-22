@@ -8,14 +8,18 @@ import '../../../auth/data/account_providers.dart';
 import '../../../jobs/data/jobs_providers.dart';
 
 /// The signed-in employer's job posts (open and closed), newest first.
-final employerPostsProvider = StreamProvider<List<Job>>((ref) {
+///
+/// The employer providers here are autoDispose: they end when no screen
+/// uses them, so after signing out and in again they start fresh instead of
+/// updating old ones while the dashboard builds (Flutter does not allow that).
+final employerPostsProvider = StreamProvider.autoDispose<List<Job>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(jobPostRepositoryProvider).watchEmployerPosts(uid);
 });
 
 /// In-app applications to the signed-in employer's posts, newest first.
-final employerApplicationsProvider = StreamProvider<List<JobApplication>>((ref) {
+final employerApplicationsProvider = StreamProvider.autoDispose<List<JobApplication>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(applicationRepositoryProvider).watchEmployerApplications(uid);
@@ -97,7 +101,7 @@ class EmployerDashboardViewModel extends Notifier<AsyncValue<EmployerDashboard>>
 }
 
 final employerDashboardViewModelProvider =
-    NotifierProvider<EmployerDashboardViewModel, AsyncValue<EmployerDashboard>>(
+    NotifierProvider.autoDispose<EmployerDashboardViewModel, AsyncValue<EmployerDashboard>>(
       EmployerDashboardViewModel.new,
     );
 
@@ -132,9 +136,10 @@ class MyJobsViewModel extends Notifier<AsyncValue<List<(Job, int)>>> {
       ref.read(jobPostRepositoryProvider).deletePost(jobId);
 }
 
-final myJobsViewModelProvider = NotifierProvider<MyJobsViewModel, AsyncValue<List<(Job, int)>>>(
-  MyJobsViewModel.new,
-);
+final myJobsViewModelProvider =
+    NotifierProvider.autoDispose<MyJobsViewModel, AsyncValue<List<(Job, int)>>>(
+      MyJobsViewModel.new,
+    );
 
 /// Filter of the applicants list: all jobs or one job.
 class ApplicantsFilter extends Notifier<String?> {
@@ -160,6 +165,6 @@ class ApplicantsViewModel extends Notifier<AsyncValue<List<JobApplication>>> {
 }
 
 final applicantsViewModelProvider =
-    NotifierProvider<ApplicantsViewModel, AsyncValue<List<JobApplication>>>(
+    NotifierProvider.autoDispose<ApplicantsViewModel, AsyncValue<List<JobApplication>>>(
       ApplicantsViewModel.new,
     );

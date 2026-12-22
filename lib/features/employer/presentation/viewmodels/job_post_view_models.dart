@@ -5,6 +5,7 @@ import '../../../../shared/domain/domain.dart';
 import '../../../applications/data/application_providers.dart';
 import '../../../auth/data/account_providers.dart';
 import '../../../jobs/data/jobs_providers.dart';
+import '../../../push/data/push_providers.dart';
 import 'employer_view_models.dart';
 
 /// Job types offered in the post form.
@@ -145,12 +146,14 @@ final jobPostDetailsViewModelProvider =
       JobPostDetailsViewModel.new,
     );
 
-/// Applicants of one post (for the details screen).
-final postApplicantsProvider = Provider.family<List<JobApplication>, String>(
-  (ref, jobId) => (ref.watch(employerApplicationsProvider).value ?? const <JobApplication>[])
-      .where((a) => a.jobId == jobId)
-      .toList(),
-);
+/// Applicants of one post (for the details screen). Views call this in
+/// build: it watches the employer's applications directly. (A derived
+/// provider here was refreshed during a build while signing out, which
+/// Flutter does not allow.)
+List<JobApplication> watchPostApplicants(WidgetRef ref, String jobId) =>
+    (ref.watch(employerApplicationsProvider).value ?? const <JobApplication>[])
+        .where((a) => a.jobId == jobId)
+        .toList();
 
 /// ViewModel of one applicant: their application and resume snapshot, and
 /// the employer's status and notes.
@@ -164,12 +167,24 @@ class ApplicantDetailsViewModel extends Notifier<AsyncValue<JobApplication?>> {
       .watch(employerApplicationsProvider)
       .whenData((l) => l.where((a) => a.applicationId == applicationId).firstOrNull);
 
-  Future<Result<void>> update({required ApplicationStatus status, required String notes}) => ref
-      .read(applicationRepositoryProvider)
-      .updateByEmployer(applicationId: applicationId, status: status, employerNotes: notes.trim());
+  Future<Result<void>> update({required ApplicationStatus status, required String notes}) async {
+    final before = state.value?.status;
+    final r = await ref
+        .read(applicationRepositoryProvider)
+        .updateByEmployer(
+          applicationId: applicationId,
+          status: status,
+          employerNotes: notes.trim(),
+        );
+    // A new status is pushed to the job seeker's phones (push Worker).
+    if (r.isOk && before != status) {
+      ref.read(pushTriggerProvider).statusChanged(applicationId).ignore();
+    }
+    return r;
+  }
 }
 
-final applicantDetailsViewModelProvider =
-    NotifierProvider.family<ApplicantDetailsViewModel, AsyncValue<JobApplication?>, String>(
+final applicantDetailsViewModelProvider = NotifierProvider.autoDispose
+    .family<ApplicantDetailsViewModel, AsyncValue<JobApplication?>, String>(
       ApplicantDetailsViewModel.new,
     );
