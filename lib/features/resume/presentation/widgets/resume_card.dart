@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,6 +10,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../../core/widgets/swipe_to_delete.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../domain/resume_completion.dart';
 import '../../domain/resume_templates.dart';
@@ -43,19 +45,52 @@ class ResumeCard extends ConsumerWidget {
           showAppSnackBar(context, r.isOk ? 'Resume duplicated' : 'Could not duplicate');
         }
       case _MenuAction.delete:
-        final ok = await showDialog<bool>(
-          context: context,
-          builder: (c) => AlertDialog(
-            title: const Text('Delete resume?'),
-            content: Text('"${resume.title}" will be permanently deleted.'),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-              FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Delete')),
+        // Hidden at once; Undo is offered before it is really deleted.
+        await deleteWithUndo(
+          context,
+          ref,
+          scope: ResumeListViewModel.scope,
+          id: id,
+          message: '"${resume.title}" deleted',
+          delete: () => vm.delete(id),
+        );
+    }
+  }
+
+  /// Long-press menu: the most used actions in a bottom sheet.
+  Future<void> _onLongPress(BuildContext context, WidgetRef ref) async {
+    HapticFeedback.mediumImpact().ignore();
+    final a = await showModalBottomSheet<_MenuAction>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheet) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text(resume.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: const Text('Resume actions'),
+              ),
+              for (final (action, icon, label) in [
+                (_MenuAction.rename, Icons.drive_file_rename_outline_rounded, 'Rename'),
+                (_MenuAction.duplicate, Icons.copy_all_rounded, 'Duplicate'),
+                (_MenuAction.exportPdf, Icons.picture_as_pdf_outlined, 'Export PDF'),
+                (_MenuAction.delete, Icons.delete_outline_rounded, 'Delete'),
+              ])
+                ListTile(
+                  key: Key('resume_sheet_${action.name}'),
+                  leading: Icon(icon),
+                  title: Text(label),
+                  onTap: () => Navigator.pop(sheet, action),
+                ),
             ],
           ),
-        );
-        if (ok ?? false) await vm.delete(id);
-    }
+        ),
+      ),
+    );
+    if (a != null && context.mounted) await _onMenu(context, ref, a);
   }
 
   @override
@@ -64,6 +99,7 @@ class ResumeCard extends ConsumerWidget {
     final template = ResumeTemplates.byId(resume.templateId);
     return AppCard(
       onTap: () => context.push(Routes.resumeEdit(resume.resumeId)),
+      onLongPress: () => _onLongPress(context, ref),
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
         children: [

@@ -54,7 +54,13 @@ class ResumePreviewScreen extends ConsumerWidget {
                 elevation: 3,
                 borderRadius: BorderRadius.circular(4),
                 clipBehavior: Clip.antiAlias,
-                child: ResumeDocument(resume: r),
+                child: ZoomablePage(child: ResumeDocument(resume: r)),
+              ),
+              AppSpacing.gapXs,
+              Text(
+                'Pinch to zoom, double-tap to reset.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
               AppSpacing.gapLg,
               FilledButton.icon(
@@ -69,4 +75,48 @@ class ResumePreviewScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Pinch to zoom into the page (up to 4x) and drag around while zoomed.
+/// At normal size, dragging scrolls the screen as usual; double-tap resets.
+class ZoomablePage extends StatefulWidget {
+  const ZoomablePage({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ZoomablePage> createState() => _ZoomablePageState();
+}
+
+class _ZoomablePageState extends State<ZoomablePage> {
+  final _transform = TransformationController();
+  bool _zoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _transform.addListener(() {
+      final zoomed = _transform.value.getMaxScaleOnAxis() > 1.01;
+      if (zoomed != _zoomed) setState(() => _zoomed = zoomed);
+    });
+  }
+
+  @override
+  void dispose() {
+    _transform.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTap: () => _transform.value = Matrix4.identity(),
+    child: InteractiveViewer(
+      key: const Key('preview_zoom'),
+      transformationController: _transform,
+      minScale: 1,
+      maxScale: 4,
+      panEnabled: _zoomed,
+      child: widget.child,
+    ),
+  );
 }
