@@ -8,6 +8,8 @@ import 'package:resumecraft/features/ai/data/fake_ai_service.dart';
 import 'package:resumecraft/features/auth/data/account_providers.dart';
 import 'package:resumecraft/features/resume/data/resume_providers.dart';
 import 'package:resumecraft/features/scanner/data/ocr_service.dart';
+import 'package:resumecraft/features/scanner/data/scanner_providers.dart';
+import 'package:resumecraft/features/scanner/domain/scan_merge.dart';
 import 'package:resumecraft/features/scanner/presentation/viewmodels/scan_view_model.dart';
 import 'package:resumecraft/features/scanner/presentation/views/scan_review_screen.dart';
 import 'package:resumecraft/shared/data/fakes/fake_resume_repository.dart';
@@ -15,8 +17,6 @@ import 'package:resumecraft/shared/data/sample/sample_resumes.dart';
 import 'package:resumecraft/shared/domain/domain.dart';
 
 import '../../helpers/test_app.dart';
-import 'package:resumecraft/features/scanner/data/scanner_providers.dart';
-import 'package:resumecraft/features/scanner/domain/scan_merge.dart';
 import '../ai/scan_voice_test.dart' show ocrText;
 
 class FakeOcr implements OcrService {

@@ -6,12 +6,11 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
 import '../../../applications/presentation/widgets/application_widgets.dart';
 import '../../../chat/presentation/widgets/chat_widgets.dart';
-import '../../../jobs/presentation/widgets/job_card.dart';
+import '../../../recommendations/presentation/widgets/match_widgets.dart';
 import '../viewmodels/home_view_model.dart';
 import '../widgets/home_widgets.dart';
 import '../widgets/resume_status_row.dart';
@@ -27,7 +26,6 @@ class HomeScreen extends ConsumerWidget {
     final activity = ref.watch(recentActivityProvider);
     final tips = ref.watch(homeTipsProvider);
     final apps = ref.watch(homeRecentApplicationsProvider);
-    final posts = ref.watch(homeOpenPostsProvider);
     final unread = ref.watch(homeUnreadMessagesProvider);
     return Scaffold(
       body: SafeArea(
@@ -102,28 +100,8 @@ class HomeScreen extends ConsumerWidget {
                         ],
                       ),
               ),
-              const SectionHeader('Jobs you may like', trailing: SprintLabel(4)),
-              Text(
-                'Newest jobs posted in the app. Personal matching to your skills '
-                'arrives in Sprint 4.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              AppSpacing.gapSm,
-              posts.when(
-                loading: () => const LinearProgressIndicator(),
-                error: (e, _) => ErrorView(error: e),
-                data: (list) => list.isEmpty
-                    ? const AppCard(child: Text('No jobs have been posted in the app yet.'))
-                    : Column(
-                        children: [
-                          for (final j in list.take(3))
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                              child: JobCard(job: j),
-                            ),
-                        ],
-                      ),
-              ),
+              // Jobs matched to the user's resume skills (Task 4.4).
+              const RecommendedJobsSection(),
               const SectionHeader('Recent activity'),
               AnimatedSwitcher(
                 duration: AppSpacing.animMedium,

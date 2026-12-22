@@ -13,9 +13,9 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../ai/presentation/views/ai_consent_screen.dart';
 import '../../../ai/presentation/widgets/ai_widgets.dart';
+import '../../data/scanner_providers.dart';
 import '../viewmodels/scan_view_model.dart';
 import 'camera_capture_screen.dart';
-import '../../data/scanner_providers.dart';
 
 /// Scan a paper resume: photograph pages (or pick photos), read the text on
 /// the device, then review the organized sections.

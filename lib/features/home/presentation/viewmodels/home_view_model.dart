@@ -28,7 +28,7 @@ class ActivityItem {
 }
 
 /// Latest activity across resumes, tracked jobs and interview practice.
-final recentActivityProvider = Provider<AsyncValue<List<ActivityItem>>>((ref) {
+final recentActivityProvider = Provider.autoDispose<AsyncValue<List<ActivityItem>>>((ref) {
   final resumes = ref.watch(userResumesProvider);
   final apps = ref.watch(applicationsProvider);
   final sessions = ref.watch(interviewSessionsProvider);
@@ -75,7 +75,7 @@ class HomeTips {
 
 /// Uses the AI analysis when the user has agreed to AI processing,
 /// otherwise the rule-based completion checklist. Cached per resume version.
-final homeTipsProvider = FutureProvider<HomeTips?>((ref) async {
+final homeTipsProvider = FutureProvider.autoDispose<HomeTips?>((ref) async {
   final resume = ref.watch(latestResumeProvider).value;
   if (resume == null) return null;
   final consent = ref.watch(currentProfileProvider).value?.hasAiConsent ?? false;
@@ -99,13 +99,13 @@ final homeTipsProvider = FutureProvider<HomeTips?>((ref) async {
 });
 
 /// First name for the greeting.
-final homeFirstNameProvider = Provider<String>((ref) {
+final homeFirstNameProvider = Provider.autoDispose<String>((ref) {
   final name = ref.watch(currentProfileProvider).value?.fullName ?? '';
   return name.split(' ').first;
 });
 
 /// The three most recent applications, for the Home dashboard.
-final homeRecentApplicationsProvider = Provider<AsyncValue<List<JobApplication>>>(
+final homeRecentApplicationsProvider = Provider.autoDispose<AsyncValue<List<JobApplication>>>(
   (ref) => ref.watch(applicationsProvider).whenData((l) => l.take(3).toList()),
 );
 
@@ -115,7 +115,9 @@ final homeOpenPostsProvider = StreamProvider<List<Job>>(
 );
 
 /// Unread chat messages, for the Messages card.
-final homeUnreadMessagesProvider = Provider<int>((ref) => ref.watch(unreadMessagesProvider));
+final homeUnreadMessagesProvider = Provider.autoDispose<int>(
+  (ref) => ref.watch(unreadMessagesProvider),
+);
 
 /// ViewModel of the job seeker's Home dashboard: greeting, resume status,
 /// recent applications, jobs and AI tips.

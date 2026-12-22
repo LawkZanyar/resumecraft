@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../ai/data/ai_providers.dart';
 import '../../../ai/domain/ai_models.dart';
+import '../../../ai/domain/ai_service.dart';
+import '../../../resume/data/resume_providers.dart';
 import '../../data/ocr_service.dart';
 import '../../data/scanner_providers.dart';
-import '../../../ai/domain/ai_service.dart';
 import '../../domain/scan_merge.dart';
-import '../../../resume/data/resume_providers.dart';
 
 enum ScanStage { capturing, reading, done }
 

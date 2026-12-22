@@ -12,6 +12,7 @@ import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../core/widgets/swipe_to_delete.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../data/resume_providers.dart';
 import '../../domain/resume_completion.dart';
 import '../../domain/resume_templates.dart';
 import '../templates/resume_document.dart';
@@ -138,6 +139,14 @@ class ResumeCard extends ConsumerWidget {
                   runSpacing: 4,
                   children: [
                     if (resume.isSample) const SampleBadge(),
+                    if (ref.watch(pendingResumeIdsProvider).value?.contains(resume.resumeId) ??
+                        false)
+                      const Pill(
+                        key: Key('resume_pending'),
+                        text: 'Waiting to sync',
+                        color: AppColors.warning,
+                        icon: Icons.cloud_upload_outlined,
+                      ),
                     if (resume.aiScore != null)
                       Pill(
                         text: 'Score ${resume.aiScore}',

@@ -7,7 +7,7 @@ const double a4Width = 595;
 const double a4Height = 842;
 
 /// Renders a resume with its template and customization as a printable page.
-/// The PDF builder (Phase 2) mirrors this layout.
+/// The PDF builder (ResumePdfBuilder) mirrors this layout.
 class ResumeDocument extends StatelessWidget {
   const ResumeDocument({super.key, required this.resume, this.fixedPage = false});
 

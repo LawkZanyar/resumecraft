@@ -1,7 +1,7 @@
 import '../../../core/errors/result.dart';
 import '../entities/resume.dart';
 
-/// Stores the user's resumes. Implementations: fake (Phase 1), Firestore.
+/// Stores the user's resumes. Implementations: fake (sample data), Firestore.
 abstract interface class ResumeRepository {
   /// All resumes of [userId], most recently updated first.
   Stream<List<Resume>> watchResumes(String userId);
