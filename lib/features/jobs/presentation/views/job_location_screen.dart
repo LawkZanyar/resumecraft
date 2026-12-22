@@ -6,8 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../data/location_providers.dart';
 import '../../domain/geo.dart';
+import '../viewmodels/place_search_view_model.dart';
 
 /// Opens a full-screen map where the employer drops the job's pin: tap the
 /// map, search for a place, or use the current GPS position. Returns the
@@ -59,7 +59,7 @@ class _JobLocationScreenState extends ConsumerState<JobLocationScreen> {
     final q = _query.text.trim();
     if (q.isEmpty) return;
     setState(() => _busy = true);
-    final r = await ref.read(geocodingServiceProvider).search(q);
+    final r = await ref.read(placeSearchViewModelProvider.notifier).search(q);
     if (!mounted) return;
     setState(() => _busy = false);
     r.when(
@@ -72,7 +72,7 @@ class _JobLocationScreenState extends ConsumerState<JobLocationScreen> {
 
   Future<void> _useMyLocation() async {
     setState(() => _busy = true);
-    final r = await ref.read(locationServiceProvider).currentPosition();
+    final r = await ref.read(placeSearchViewModelProvider.notifier).currentPosition();
     if (!mounted) return;
     setState(() => _busy = false);
     r.when(ok: _moveTo, err: (f) => showAppSnackBar(context, f.message, error: true));

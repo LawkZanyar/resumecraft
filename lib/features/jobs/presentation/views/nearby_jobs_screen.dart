@@ -9,9 +9,9 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/labels.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../data/location/geocoding_service.dart';
-import '../../data/location_providers.dart';
 import '../../domain/geo.dart';
 import '../viewmodels/nearby_jobs_view_model.dart';
+import '../viewmodels/place_search_view_model.dart';
 import '../widgets/job_card.dart';
 import '../widgets/jobs_map.dart';
 
@@ -41,7 +41,8 @@ class _NearbyJobsScreenState extends ConsumerState<NearbyJobsScreen> {
           action: error.contains('turned off')
               ? SnackBarAction(
                   label: 'Settings',
-                  onPressed: () => ref.read(locationServiceProvider).openLocationSettings(),
+                  onPressed: () =>
+                      ref.read(placeSearchViewModelProvider.notifier).openLocationSettings(),
                 )
               : null,
         ),
@@ -212,7 +213,7 @@ class _PlaceSearchDialogState extends ConsumerState<_PlaceSearchDialog> {
   Future<void> _search() async {
     if (_q.text.trim().isEmpty) return;
     setState(() => _results = const AsyncLoading());
-    final r = await ref.read(geocodingServiceProvider).search(_q.text.trim());
+    final r = await ref.read(placeSearchViewModelProvider.notifier).search(_q.text);
     if (!mounted) return;
     setState(
       () => _results = r.when(ok: AsyncData.new, err: (f) => AsyncError(f, StackTrace.current)),

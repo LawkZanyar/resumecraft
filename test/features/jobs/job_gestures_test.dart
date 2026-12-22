@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resumecraft/core/widgets/swipe_to_delete.dart';
-import 'package:resumecraft/features/auth/data/account_providers.dart';
 import 'package:resumecraft/features/applications/data/application_providers.dart';
 import 'package:resumecraft/features/applications/presentation/views/tracker_screen.dart';
 import 'package:resumecraft/features/applications/presentation/widgets/application_widgets.dart';
+import 'package:resumecraft/features/auth/data/account_providers.dart';
 import 'package:resumecraft/features/employer/presentation/views/my_jobs_screen.dart';
 import 'package:resumecraft/features/jobs/data/jobs_providers.dart';
 import 'package:resumecraft/features/jobs/presentation/widgets/job_card.dart';

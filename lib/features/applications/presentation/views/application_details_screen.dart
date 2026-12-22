@@ -6,13 +6,13 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/sprint_label.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../chat/presentation/widgets/start_chat_button.dart';
 import '../viewmodels/application_details_view_model.dart';
 import '../viewmodels/tracker_view_model.dart';
 import '../widgets/application_widgets.dart';
+import '../widgets/follow_up_message_sheet.dart';
 
 /// Change status, dates and notes of one application.
 class ApplicationDetailsScreen extends ConsumerStatefulWidget {
@@ -34,14 +34,32 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
     super.dispose();
   }
 
-  Future<void> _save(JobApplication updated, {String? message}) async {
-    final r = await ref.read(applicationDetailsViewModelProvider.notifier).save(updated);
+  /// Saves the change; date and status changes also update reminders.
+  Future<void> _save(JobApplication updated, {String? message, bool reminders = false}) async {
+    final vm = ref.read(applicationDetailsViewModelProvider.notifier);
+    final r = await vm.save(updated);
     if (!mounted) return;
     if (!r.isOk) {
       showAppSnackBar(context, 'Could not save the change.', error: true);
+      return;
+    }
+    if (reminders) {
+      final sync = await vm.syncReminders(updated);
+      if (!mounted) return;
+      showAppSnackBar(context, [?message, sync].join('. '));
     } else if (message != null) {
       showAppSnackBar(context, message);
     }
+  }
+
+  Future<void> _followUpIn(JobApplication a, int days) async {
+    final now = DateTime.now();
+    final d = DateTime(now.year, now.month, now.day + days, 9);
+    await _save(
+      a.copyWith(followUpDate: d),
+      message: 'Follow-up on ${Formatters.date(d)}',
+      reminders: true,
+    );
   }
 
   Future<DateTime?> _pickDateTime(DateTime? initial, {bool withTime = true}) async {
@@ -150,6 +168,7 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                     _save(
                       a.copyWith(status: s, applicationDate: applied),
                       message: 'Status: ${s.label}',
+                      reminders: true,
                     );
                   },
                 ),
@@ -174,7 +193,7 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                       value: Formatters.dateTime(a.interviewDate),
                       onClear: a.interviewDate == null
                           ? null
-                          : () => _save(a.copyWith(clearInterviewDate: true)),
+                          : () => _save(a.copyWith(clearInterviewDate: true), reminders: true),
                       onTap: () async {
                         final d = await _pickDateTime(a.interviewDate);
                         if (d != null) {
@@ -184,6 +203,7 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                               status: ApplicationStatus.interviewScheduled,
                             ),
                             message: 'Interview date saved',
+                            reminders: true,
                           );
                         }
                       },
@@ -194,11 +214,15 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                       value: Formatters.dateTime(a.followUpDate),
                       onClear: a.followUpDate == null
                           ? null
-                          : () => _save(a.copyWith(clearFollowUpDate: true)),
+                          : () => _save(a.copyWith(clearFollowUpDate: true), reminders: true),
                       onTap: () async {
                         final d = await _pickDateTime(a.followUpDate);
                         if (d != null) {
-                          await _save(a.copyWith(followUpDate: d), message: 'Follow-up date saved');
+                          await _save(
+                            a.copyWith(followUpDate: d),
+                            message: 'Follow-up date saved',
+                            reminders: true,
+                          );
                         }
                       },
                     ),
@@ -206,11 +230,23 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                 ),
               ),
               AppSpacing.gapSm,
-              const SprintLockedTile(
-                sprint: 4,
-                icon: Icons.notifications_active_outlined,
-                title: 'Reminders for these dates',
+              Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  ActionChip(
+                    key: const Key('follow_up_3_days'),
+                    avatar: const Icon(Icons.alarm_add_outlined, size: 18),
+                    label: const Text('Follow up in 3 days'),
+                    onPressed: () => _followUpIn(a, 3),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.alarm_add_outlined, size: 18),
+                    label: const Text('In 1 week'),
+                    onPressed: () => _followUpIn(a, 7),
+                  ),
+                ],
               ),
+              _ReminderSummary(applicationId: a.applicationId),
               const SectionHeader('Notes'),
               TextField(
                 key: const Key('application_notes'),
@@ -231,10 +267,25 @@ class _ApplicationDetailsScreenState extends ConsumerState<ApplicationDetailsScr
                 ),
               ),
               const SectionHeader('Follow-up message'),
-              const SprintLockedButton(
-                sprint: 4,
-                label: 'Write a follow-up message with AI',
-                icon: Icons.auto_awesome,
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  key: const Key('write_follow_up'),
+                  onPressed: () => showFollowUpMessageSheet(
+                    context,
+                    ref,
+                    a,
+                    onSaveToNotes: (m) async {
+                      _notes.text = [_notes.text.trim(), m].where((t) => t.isNotEmpty).join('\n\n');
+                      await _save(
+                        a.copyWith(notes: _notes.text),
+                        message: 'Message saved to notes',
+                      );
+                    },
+                  ),
+                  icon: const Icon(Icons.auto_awesome),
+                  label: const Text('Write a follow-up message with AI'),
+                ),
               ),
               AppSpacing.gapXl,
               TextButton.icon(
@@ -276,4 +327,35 @@ class _DateTile extends StatelessWidget {
         ? const Icon(Icons.edit_calendar_outlined)
         : IconButton(tooltip: 'Clear', icon: const Icon(Icons.close_rounded), onPressed: onClear),
   );
+}
+
+/// Reminders currently scheduled for this application.
+class _ReminderSummary extends ConsumerWidget {
+  const _ReminderSummary({required this.applicationId});
+
+  final String applicationId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = ref.watch(applicationRemindersListProvider(applicationId));
+    return ListTile(
+      key: const Key('reminder_summary'),
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(
+        items.isEmpty ? Icons.notifications_none_rounded : Icons.notifications_active_outlined,
+      ),
+      title: Text(
+        items.isEmpty
+            ? 'No reminders yet'
+            : '${items.length} reminder${items.length == 1 ? '' : 's'} set',
+      ),
+      subtitle: items.isEmpty
+          ? const Text('Set an interview or follow-up date to get reminded.')
+          : Text(
+              items
+                  .map((n) => '${n.type.label}: ${Formatters.dateTime(n.scheduledDate)}')
+                  .join('\n'),
+            ),
+    );
+  }
 }

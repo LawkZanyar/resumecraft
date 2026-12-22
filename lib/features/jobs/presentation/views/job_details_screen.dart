@@ -12,9 +12,9 @@ import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../domain/geo.dart';
 import '../viewmodels/job_details_view_model.dart';
-import 'job_location_screen.dart';
 import '../widgets/in_app_apply_card.dart';
 import '../widgets/job_card.dart';
+import 'job_location_screen.dart';
 
 /// Job details, company information and the application link.
 class JobDetailsScreen extends ConsumerWidget {
