@@ -7,7 +7,7 @@ import '../../data/resume_providers.dart';
 import '../../domain/resume_completion.dart';
 
 /// The signed-in user's resumes, most recently updated first.
-final userResumesProvider = StreamProvider<List<Resume>>((ref) {
+final userResumesProvider = StreamProvider.autoDispose<List<Resume>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(resumeRepositoryProvider).watchResumes(uid);
@@ -15,7 +15,7 @@ final userResumesProvider = StreamProvider<List<Resume>>((ref) {
 
 /// The list My Resumes shows: the live list without resumes the user just
 /// deleted (they stay hidden while Undo is offered).
-final visibleResumesProvider = Provider<AsyncValue<List<Resume>>>((ref) {
+final visibleResumesProvider = Provider.autoDispose<AsyncValue<List<Resume>>>((ref) {
   final hidden = ref.watch(pendingDeletionsProvider(ResumeListViewModel.scope));
   return ref
       .watch(userResumesProvider)
@@ -28,19 +28,19 @@ final visibleResumesProvider = Provider<AsyncValue<List<Resume>>>((ref) {
 });
 
 /// One resume from the live list, or null when it does not exist.
-final resumeByIdProvider = Provider.family<AsyncValue<Resume?>, String>(
+final resumeByIdProvider = Provider.autoDispose.family<AsyncValue<Resume?>, String>(
   (ref, id) => ref
       .watch(userResumesProvider)
       .whenData((list) => list.where((r) => r.resumeId == id).firstOrNull),
 );
 
 /// The most recently edited resume, shown on Home.
-final latestResumeProvider = Provider<AsyncValue<Resume?>>(
+final latestResumeProvider = Provider.autoDispose<AsyncValue<Resume?>>(
   (ref) => ref.watch(userResumesProvider).whenData((l) => l.firstOrNull),
 );
 
 /// Completion of the most recently edited resume (rule-based, not AI).
-final latestCompletionProvider = Provider<AsyncValue<ResumeCompletion?>>(
+final latestCompletionProvider = Provider.autoDispose<AsyncValue<ResumeCompletion?>>(
   (ref) => ref.watch(latestResumeProvider).whenData((r) => r == null ? null : ResumeCompletion(r)),
 );
 
@@ -70,6 +70,7 @@ class ResumeListViewModel extends Notifier<AsyncValue<List<Resume>>> {
   Future<Result<Resume>> save(Resume resume) => _repo.saveResume(resume);
 }
 
-final resumeListViewModelProvider = NotifierProvider<ResumeListViewModel, AsyncValue<List<Resume>>>(
-  ResumeListViewModel.new,
-);
+final resumeListViewModelProvider =
+    NotifierProvider.autoDispose<ResumeListViewModel, AsyncValue<List<Resume>>>(
+      ResumeListViewModel.new,
+    );

@@ -15,7 +15,7 @@ Future<void> _scrollTo(WidgetTester tester, Finder f) async {
 }
 
 void main() {
-  testWidgets('seeker Home shows recent applications and jobs posted in the app', (tester) async {
+  testWidgets('seeker Home shows recent applications and jobs recommended for the resume', (tester) async {
     final c = await pumpScreen(tester, const HomeScreen());
     await signInSample(c);
     await tester.pumpAndSettle();
@@ -24,9 +24,10 @@ void main() {
     await _scrollTo(tester, find.text('Recent applications'));
     expect(find.text('Recent applications'), findsOneWidget);
     // The sample job seeker has applied to the sample employer in the app.
-    await _scrollTo(tester, find.text('Jobs you may like'));
-    await _scrollTo(tester, find.text('Junior Data Analyst'));
-    expect(find.text('Junior Data Analyst'), findsOneWidget);
+    // Jobs ranked against the latest resume's skills, with the match %.
+    await _scrollTo(tester, find.text('Recommended for you'));
+    await _scrollTo(tester, find.textContaining('% match').first);
+    expect(find.textContaining('% match'), findsWidgets);
   });
 
   testWidgets('onboarding ends with the two roles', (tester) async {

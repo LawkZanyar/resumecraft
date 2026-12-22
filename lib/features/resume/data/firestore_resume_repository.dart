@@ -25,6 +25,18 @@ class FirestoreResumeRepository implements ResumeRepository {
         return list;
       });
 
+  /// Ids of the user's resumes with changes saved on the phone but not yet
+  /// sent (offline). Shown as "Waiting to sync".
+  Stream<Set<String>> watchPendingIds(String userId) => _col
+      .where('userId', isEqualTo: userId)
+      .snapshots(includeMetadataChanges: true)
+      .map(
+        (s) => {
+          for (final d in s.docs)
+            if (d.metadata.hasPendingWrites) d.id,
+        },
+      );
+
   @override
   Future<Result<Resume>> getResume(String resumeId) => guard(() async {
     final d = await _col.doc(resumeId).get();
