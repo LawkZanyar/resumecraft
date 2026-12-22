@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/providers/core_providers.dart';
+import '../../../../core/widgets/swipe_to_delete.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../applications/data/application_providers.dart';
 import '../../../auth/data/account_providers.dart';
@@ -102,16 +103,33 @@ final employerDashboardViewModelProvider =
 
 /// ViewModel of "My Jobs": the employer's posts with applicant counts.
 class MyJobsViewModel extends Notifier<AsyncValue<List<(Job, int)>>> {
+  /// Pending-deletion scope of My Jobs (see [SwipeToDelete]).
+  static const scope = 'my-jobs';
+
   @override
   AsyncValue<List<(Job, int)>> build() {
     final posts = ref.watch(employerPostsProvider);
     final apps = ref.watch(employerApplicationsProvider).value ?? const <JobApplication>[];
+    final hidden = ref.watch(pendingDeletionsProvider(scope));
     return posts.whenData(
-      (list) => [for (final j in list) (j, apps.where((a) => a.jobId == j.jobId).length)],
+      (list) => [
+        for (final j in list)
+          if (!hidden.contains(j.jobId)) (j, apps.where((a) => a.jobId == j.jobId).length),
+      ],
     );
   }
 
-  void refresh() => ref.invalidate(employerPostsProvider);
+  Future<void> refresh() async {
+    ref.invalidate(employerPostsProvider);
+    await ref.read(employerPostsProvider.future);
+  }
+
+  Future<Result<void>> setOpen(Job job, bool open) => ref
+      .read(jobPostRepositoryProvider)
+      .setStatus(job.jobId, open ? JobStatus.open : JobStatus.closed);
+
+  Future<Result<void>> delete(String jobId) =>
+      ref.read(jobPostRepositoryProvider).deletePost(jobId);
 }
 
 final myJobsViewModelProvider = NotifierProvider<MyJobsViewModel, AsyncValue<List<(Job, int)>>>(

@@ -15,9 +15,12 @@ import '../widgets/employer_widgets.dart';
 /// One applicant: the resume they sent (a snapshot taken when applying),
 /// the status and the employer's notes. The job seeker's tracker updates live.
 class ApplicantDetailsScreen extends ConsumerStatefulWidget {
-  const ApplicantDetailsScreen({super.key, required this.applicationId});
+  const ApplicantDetailsScreen({super.key, required this.applicationId, this.embedded = false});
 
   final String applicationId;
+
+  /// Shown next to the applicants list (wide screens): no back button.
+  final bool embedded;
 
   @override
   ConsumerState<ApplicantDetailsScreen> createState() => _ApplicantDetailsScreenState();
@@ -52,7 +55,10 @@ class _ApplicantDetailsScreenState extends ConsumerState<ApplicantDetailsScreen>
   void _openResume(Resume resume) => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) => Scaffold(
-        appBar: AppBar(title: Text(resume.personalInformation.fullName)),
+        appBar: AppBar(
+          automaticallyImplyLeading: !widget.embedded,
+          title: Text(resume.personalInformation.fullName),
+        ),
         body: InteractiveViewer(
           minScale: 0.5,
           maxScale: 4,
@@ -70,7 +76,7 @@ class _ApplicantDetailsScreenState extends ConsumerState<ApplicantDetailsScreen>
     final state = ref.watch(applicantDetailsViewModelProvider(widget.applicationId));
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Applicant')),
+      appBar: AppBar(automaticallyImplyLeading: !widget.embedded, title: const Text('Applicant')),
       body: AsyncValueView<JobApplication?>(
         value: state,
         data: (a) {

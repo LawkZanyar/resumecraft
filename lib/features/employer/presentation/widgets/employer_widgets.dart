@@ -21,11 +21,18 @@ class EmployerStatusPill extends StatelessWidget {
 
 /// A job post in the employer's list.
 class JobPostCard extends StatelessWidget {
-  const JobPostCard({super.key, required this.job, required this.applicants, this.onTap});
+  const JobPostCard({
+    super.key,
+    required this.job,
+    required this.applicants,
+    this.onTap,
+    this.onLongPress,
+  });
 
   final Job job;
   final int applicants;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +40,7 @@ class JobPostCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
       onTap: onTap,
+      onLongPress: onLongPress,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
