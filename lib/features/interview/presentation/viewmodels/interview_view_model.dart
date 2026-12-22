@@ -6,8 +6,9 @@ import '../../../ai/data/ai_providers.dart';
 import '../../../ai/domain/ai_models.dart';
 import '../../../auth/data/account_providers.dart';
 import '../../data/interview_providers.dart';
+import '../../domain/adaptive_interview.dart';
 
-final interviewSessionsProvider = StreamProvider<List<InterviewSession>>((ref) {
+final interviewSessionsProvider = StreamProvider.autoDispose<List<InterviewSession>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(interviewRepositoryProvider).watchSessions(uid);
@@ -21,6 +22,8 @@ class InterviewState {
     required this.index,
     required this.stage,
     this.resume,
+    this.job,
+    this.followUps = 0,
     this.error,
   });
 
@@ -28,6 +31,8 @@ class InterviewState {
   final int index;
   final InterviewStage stage;
   final Resume? resume;
+  final Job? job;
+  final int followUps;
   final String? error;
 
   InterviewQuestion get question => session.questions[index];
@@ -39,18 +44,24 @@ class InterviewState {
     InterviewSession? session,
     int? index,
     InterviewStage? stage,
+    int? followUps,
     String? error,
   }) => InterviewState(
     session: session ?? this.session,
     index: index ?? this.index,
     stage: stage ?? this.stage,
     resume: resume,
+    job: job,
+    followUps: followUps ?? this.followUps,
     error: error,
   );
 }
 
-/// ViewModel of a practice interview: questions, answers, feedback and report.
+/// ViewModel of a practice interview: questions, answers, feedback and
+/// report. [AdaptiveInterview] decides when a weak answer gets a follow-up.
 class InterviewViewModel extends Notifier<InterviewState?> {
+  static const engine = AdaptiveInterview();
+
   @override
   InterviewState? build() => null;
 
@@ -59,6 +70,7 @@ class InterviewViewModel extends Notifier<InterviewState?> {
     required String jobTitle,
     required InterviewCategory category,
     Resume? resume,
+    Job? job,
     int count = 5,
   }) async {
     final result = await ref
@@ -67,6 +79,7 @@ class InterviewViewModel extends Notifier<InterviewState?> {
           jobTitle: jobTitle,
           category: category,
           resume: resume,
+          job: job,
           count: count,
         );
     return result.when(
@@ -83,6 +96,7 @@ class InterviewViewModel extends Notifier<InterviewState?> {
           index: 0,
           stage: InterviewStage.answering,
           resume: resume,
+          job: job,
         );
         return null;
       },
@@ -102,19 +116,48 @@ class InterviewViewModel extends Notifier<InterviewState?> {
           jobTitle: s.session.jobTitle,
           resume: s.resume,
         );
-    final current = state;
+    var current = state;
     if (current == null) return;
+    // Adapt: a weak answer gets a follow-up question (Task 4.3).
+    final eval = result.valueOrNull;
+    if (eval != null &&
+        engine.shouldFollowUp(
+          question: s.question,
+          evaluation: eval,
+          followUpsSoFar: current.followUps,
+        )) {
+      final follow = await ref
+          .read(aiServiceProvider)
+          .generateFollowUpQuestion(
+            question: s.question,
+            answer: text,
+            evaluation: eval,
+            jobTitle: s.session.jobTitle,
+          );
+      final q = follow.valueOrNull;
+      current = state;
+      if (current == null) return;
+      if (q != null) {
+        final qs = engine.withFollowUp(current.session.questions, current.index, q);
+        current = current.copyWith(
+          session: current.session.copyWith(questions: qs),
+          followUps: current.followUps + 1,
+          stage: current.stage,
+        );
+      }
+    }
+    final now = current;
     state = result.when(
-      ok: (eval) => current.copyWith(
+      ok: (eval) => now.copyWith(
         stage: InterviewStage.feedback,
-        session: current.session.copyWith(
+        session: now.session.copyWith(
           answers: [
-            ...current.session.answers.where((a) => a.questionId != s.question.id),
+            ...now.session.answers.where((a) => a.questionId != s.question.id),
             InterviewAnswer(questionId: s.question.id, text: text, evaluation: eval),
           ],
         ),
       ),
-      err: (f) => current.copyWith(stage: InterviewStage.answering, error: f.message),
+      err: (f) => now.copyWith(stage: InterviewStage.answering, error: f.message),
     );
   }
 
@@ -133,8 +176,9 @@ class InterviewViewModel extends Notifier<InterviewState?> {
     if (s == null) return;
     state = s.copyWith(stage: InterviewStage.summarizing);
     final report = await ref.read(aiServiceProvider).summarizeInterview(s.session);
-    final evals = s.session.answers.map((a) => a.evaluation).whereType<AnswerEvaluation>();
-    final overall = evals.isEmpty ? 0 : evals.fold<int>(0, (n, e) => n + e.score) ~/ evals.length;
+    final overall = engine.overallScore(
+      s.session.answers.map((a) => a.evaluation).whereType<AnswerEvaluation>(),
+    );
     final done = s.session.copyWith(
       evaluation:
           report.valueOrNull ??

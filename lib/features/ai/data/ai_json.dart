@@ -58,6 +58,17 @@ abstract final class AiJson {
     return v.whereType<Map<String, Object?>>().toList();
   }
 
+  /// Explanations for the jobs in [jobIds] only; others are ignored.
+  static List<MatchExplanation> explanations(Map<String, Object?> m, Set<String> jobIds) => [
+    for (final o in _objects(m, 'items'))
+      if (o['jobId'] is String && jobIds.contains(o['jobId']) && o['why'] is String)
+        MatchExplanation(
+          jobId: o['jobId']! as String,
+          why: (o['why']! as String).trim(),
+          learnNext: (o['learnNext'] is String ? o['learnNext']! as String : '').trim(),
+        ),
+  ];
+
   static TextSuggestion suggestion(String original, Map<String, Object?> m) {
     final notes = _str(m, 'notes', required: false);
     return TextSuggestion(

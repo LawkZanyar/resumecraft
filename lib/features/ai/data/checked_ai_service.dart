@@ -101,6 +101,37 @@ class CheckedAiService implements AiService {
 
   /// Flags any name, date or number not taken from the application.
   @override
+  Future<Result<List<MatchExplanation>>> explainMatches(
+    Resume resume,
+    List<MatchToExplain> matches,
+  ) async {
+    final r = await _inner.explainMatches(resume, matches);
+    return r.map(
+      (list) => [
+        for (final e in list)
+          () {
+            final m = matches.where((x) => x.job.jobId == e.jobId).firstOrNull;
+            final source = [
+              resume.plainText,
+              if (m != null) ...[
+                m.job.title,
+                m.job.company,
+                m.job.location,
+                m.job.description,
+                ...m.job.requirements,
+                ...m.job.niceToHave,
+              ],
+            ].join('\n');
+            return e.withFlags([
+              ...FabricationChecker.check(source: source, output: e.why),
+              ...FabricationChecker.check(source: source, output: e.learnNext),
+            ]);
+          }(),
+      ],
+    );
+  }
+
+  @override
   Future<Result<TextSuggestion>> generateFollowUpMessage({
     required JobApplication application,
     required String userName,

@@ -73,6 +73,13 @@ abstract interface class AiService {
   /// Compares a resume with a job: score, matched and missing skills, tips.
   Future<Result<CompatibilityResult>> analyzeCompatibility(Resume resume, Job job);
 
+  /// One request for the top recommended jobs: "why this fits you" and
+  /// "what to learn next" for each (Task 4.4).
+  Future<Result<List<MatchExplanation>>> explainMatches(
+    Resume resume,
+    List<MatchToExplain> matches,
+  );
+
   /// Turns OCR text from a scanned resume into resume sections, marking
   /// fields it is unsure about. Only uses text that is actually present.
   Future<Result<ParsedResume>> parseResumeText(String text);

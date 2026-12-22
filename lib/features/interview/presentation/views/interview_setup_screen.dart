@@ -15,6 +15,7 @@ import '../../../../shared/domain/domain.dart';
 import '../../../ai/domain/ai_models.dart';
 import '../../../ai/presentation/views/ai_consent_screen.dart';
 import '../../../ai_assistant/presentation/widgets/resume_picker.dart';
+import '../../../applications/presentation/viewmodels/tracker_view_model.dart';
 import '../viewmodels/interview_view_model.dart';
 
 /// Choose a position and category, then start a practice interview.
@@ -30,6 +31,7 @@ class _InterviewSetupScreenState extends ConsumerState<InterviewSetupScreen> {
   final _jobTitle = TextEditingController();
   InterviewCategory _category = InterviewCategory.general;
   Resume? _resume;
+  Job? _job;
   int _count = 5;
   bool _starting = false;
 
@@ -49,6 +51,7 @@ class _InterviewSetupScreenState extends ConsumerState<InterviewSetupScreen> {
           jobTitle: _jobTitle.text.trim(),
           category: _category,
           resume: _resume,
+          job: _job,
           count: _count,
         );
     if (!mounted) return;
@@ -64,12 +67,29 @@ class _InterviewSetupScreenState extends ConsumerState<InterviewSetupScreen> {
   Widget build(BuildContext context) {
     final sessions = ref.watch(interviewSessionsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Interview simulator')),
+      appBar: AppBar(
+        title: const Text('Interview simulator'),
+        actions: [
+          IconButton(
+            key: const Key('interview_history'),
+            tooltip: 'Interview history',
+            icon: const Icon(Icons.history_rounded),
+            onPressed: () => context.push(Routes.interviewHistory),
+          ),
+        ],
+      ),
       body: Form(
         key: _form,
         child: ListView(
           padding: AppSpacing.page,
           children: [
+            _TrackedJobPicker(
+              selected: _job,
+              onChanged: (j) => setState(() {
+                _job = j;
+                if (j != null) _jobTitle.text = j.title;
+              }),
+            ),
             TextFormField(
               key: const Key('interview_job_title'),
               controller: _jobTitle,
@@ -150,6 +170,41 @@ class _InterviewSetupScreenState extends ConsumerState<InterviewSetupScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Optional: practise for a job from the tracker, so questions use its
+/// requirements.
+class _TrackedJobPicker extends ConsumerWidget {
+  const _TrackedJobPicker({required this.selected, required this.onChanged});
+
+  final Job? selected;
+  final ValueChanged<Job?> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final jobs = [
+      for (final a in ref.watch(applicationsProvider).value ?? const <JobApplication>[])
+        a.jobSnapshot,
+    ];
+    if (jobs.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: DropdownButtonFormField<String?>(
+        initialValue: selected?.jobId,
+        isExpanded: true,
+        decoration: const InputDecoration(labelText: 'Practise for a tracked job (optional)'),
+        items: [
+          const DropdownMenuItem(value: null, child: Text('None')),
+          for (final j in jobs)
+            DropdownMenuItem(
+              value: j.jobId,
+              child: Text('${j.title} · ${j.company}', overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        onChanged: (id) => onChanged(jobs.where((j) => j.jobId == id).firstOrNull),
       ),
     );
   }

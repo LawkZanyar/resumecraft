@@ -143,6 +143,20 @@ abstract final class AiSchemas {
 
   static final followUp = Schema.object(properties: {'text': Schema.string()});
 
+  static final explanations = Schema.object(
+    properties: {
+      'items': Schema.array(
+        items: Schema.object(
+          properties: {
+            'jobId': Schema.string(),
+            'why': Schema.string(),
+            'learnNext': Schema.string(),
+          },
+        ),
+      ),
+    },
+  );
+
   static final compatibility = Schema.object(
     properties: {
       'score': Schema.integer(minimum: 0, maximum: 100),

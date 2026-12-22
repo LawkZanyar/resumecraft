@@ -108,6 +108,19 @@ REQUIREMENTS: {requirements}
 RESUME:
 {resume}''');
 
+  static const explainMatches = PromptTemplate('explainMatches', 1, '''
+These jobs were matched to the job seeker by comparing skills (already computed, do not change
+them). For EACH job write, in plain friendly English:
+- "why": one or two sentences on why the job fits, using ONLY skills and experience that appear in
+  the resume and requirements of that job. Never invent employers, years, numbers or degrees.
+- "learnNext": one sentence naming the missing skills worth learning first (or, if none are
+  missing, how to stand out). Suggest learning them; never claim the seeker has them.
+Return one item per job with the same "jobId".
+JOBS:
+{jobs}
+RESUME:
+{resume}''');
+
   static const parseResume = PromptTemplate('parseResume', 1, '''
 This is OCR text from a photographed paper resume. Organize it into resume sections.
 Copy text exactly as it appears; never add, guess or complete information. If you are unsure
@@ -218,5 +231,6 @@ SIGN AS: {name}''');
     evaluateAnswer,
     summarizeInterview,
     compatibility,
+    explainMatches,
   ];
 }

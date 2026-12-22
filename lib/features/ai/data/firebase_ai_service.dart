@@ -321,6 +321,25 @@ class FirebaseAiService implements AiService {
   );
 
   @override
+  Future<Result<List<MatchExplanation>>> explainMatches(
+    Resume resume,
+    List<MatchToExplain> matches,
+  ) => _call(
+    Prompts.explainMatches,
+    {
+      'jobs': [
+        for (final m in matches)
+          '- jobId: ${m.job.jobId}; ${m.job.title} at ${m.job.company}; '
+              'requirements: ${m.job.requirements.join(', ')}; '
+              'matched: ${m.matched.join(', ')}; missing: ${m.missing.join(', ')}',
+      ].join('\n'),
+      'resume': _resume(resume),
+    },
+    AiSchemas.explanations,
+    (m) => AiJson.explanations(m, {for (final x in matches) x.job.jobId}),
+  );
+
+  @override
   Future<Result<CompatibilityResult>> analyzeCompatibility(Resume resume, Job job) => _call(
     Prompts.compatibility,
     {
