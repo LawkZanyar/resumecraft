@@ -7,6 +7,8 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../../jobs/domain/geo.dart';
+import '../../../jobs/presentation/views/job_location_screen.dart';
 import '../viewmodels/job_post_view_models.dart';
 import '../widgets/skill_tags_field.dart';
 
@@ -30,6 +32,7 @@ class _JobPostFormScreenState extends ConsumerState<JobPostFormScreen> {
   List<String> _required = [];
   List<String> _nice = [];
   Job? _existing;
+  GeoPoint? _pin;
   bool _loaded = false;
 
   @override
@@ -50,6 +53,7 @@ class _JobPostFormScreenState extends ConsumerState<JobPostFormScreen> {
     _type = jobTypes.contains(j.employmentType) ? j.employmentType : jobTypes.first;
     _required = [...j.requirements];
     _nice = [...j.niceToHave];
+    _pin = j.hasPosition && !j.locationIsApproximate ? GeoPoint(j.latitude!, j.longitude!) : null;
     _loaded = true;
   }
 
@@ -66,8 +70,8 @@ class _JobPostFormScreenState extends ConsumerState<JobPostFormScreen> {
             niceToHave: _nice,
             salaryMin: int.tryParse(_min.text.trim()),
             salaryMax: int.tryParse(_max.text.trim()),
-            latitude: _existing?.latitude,
-            longitude: _existing?.longitude,
+            latitude: _pin?.latitude,
+            longitude: _pin?.longitude,
           ),
           existing: _existing,
         );
@@ -121,6 +125,31 @@ class _JobPostFormScreenState extends ConsumerState<JobPostFormScreen> {
               labelText: 'City',
               hintText: 'For example: Erbil, Iraq',
             ),
+          ),
+          AppSpacing.gapSm,
+          ListTile(
+            key: const Key('post_map_pin'),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              _pin == null ? Icons.add_location_alt_outlined : Icons.location_on_rounded,
+            ),
+            title: Text(_pin == null ? 'Add a map pin (optional)' : 'Map pin set'),
+            subtitle: Text(
+              _pin == null
+                  ? 'Job seekers see the exact place on the jobs map.'
+                  : '${_pin!.latitude.toStringAsFixed(4)}, ${_pin!.longitude.toStringAsFixed(4)}',
+            ),
+            trailing: _pin == null
+                ? null
+                : IconButton(
+                    tooltip: 'Remove the pin',
+                    onPressed: () => setState(() => _pin = null),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+            onTap: () async {
+              final p = await pickJobLocation(context, initial: _pin);
+              if (p != null && mounted) setState(() => _pin = p);
+            },
           ),
           AppSpacing.gapLg,
           DropdownButtonFormField<String>(

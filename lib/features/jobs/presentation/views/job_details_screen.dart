@@ -10,7 +10,9 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../shared/domain/domain.dart';
+import '../../domain/geo.dart';
 import '../viewmodels/job_details_view_model.dart';
+import 'job_location_screen.dart';
 import '../widgets/in_app_apply_card.dart';
 import '../widgets/job_card.dart';
 
@@ -93,6 +95,14 @@ class JobDetailsScreen extends ConsumerWidget {
                 children: [
                   JobSourceLabel(job: j),
                   Text(j.location, style: text.bodyMedium),
+                  if (j.hasPosition)
+                    TextButton.icon(
+                      key: const Key('job_show_map'),
+                      onPressed: () =>
+                          showJobLocation(context, GeoPoint(j.latitude!, j.longitude!), j.title),
+                      icon: const Icon(Icons.map_outlined, size: 18),
+                      label: const Text('Map'),
+                    ),
                   if (j.employmentType.isNotEmpty)
                     Text('· ${j.employmentType}', style: text.bodyMedium),
                 ],

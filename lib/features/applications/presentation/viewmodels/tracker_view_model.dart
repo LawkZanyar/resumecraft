@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/widgets/swipe_to_delete.dart';
 import '../../../../shared/domain/domain.dart';
 import '../../../auth/data/account_providers.dart';
 import '../../data/application_providers.dart';
@@ -68,3 +69,36 @@ final applicationByIdProvider = Provider.family<AsyncValue<JobApplication?>, Str
       .watch(applicationsProvider)
       .whenData((l) => l.where((a) => a.applicationId == id).firstOrNull),
 );
+
+/// The tracker list without applications the user just deleted (hidden while
+/// Undo is offered).
+final visibleApplicationsProvider = Provider<AsyncValue<List<JobApplication>>>((ref) {
+  final hidden = ref.watch(pendingDeletionsProvider(TrackerViewModel.scope));
+  return ref
+      .watch(applicationsProvider)
+      .whenData(
+        (list) => [
+          for (final a in list)
+            if (!hidden.contains(a.applicationId)) a,
+        ],
+      );
+});
+
+/// ViewModel of the tracker list: delete with Undo and pull to refresh.
+class TrackerViewModel extends Notifier<void> {
+  /// Pending-deletion scope of the tracker (see [SwipeToDelete]).
+  static const scope = 'tracker';
+
+  @override
+  void build() {}
+
+  Future<Result<void>> delete(String applicationId) =>
+      ref.read(applicationRepositoryProvider).deleteApplication(applicationId);
+
+  Future<void> refresh() async {
+    ref.invalidate(applicationsProvider);
+    await ref.read(applicationsProvider.future);
+  }
+}
+
+final trackerViewModelProvider = NotifierProvider<TrackerViewModel, void>(TrackerViewModel.new);

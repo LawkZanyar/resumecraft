@@ -42,6 +42,27 @@ class JobsHubScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            AppSpacing.gapSm,
+            AppCard(
+              key: const Key('jobs_deck_entry'),
+              onTap: () => context.push(Routes.jobDeck),
+              child: Row(
+                children: [
+                  Icon(Icons.swipe_rounded, color: scheme.secondary),
+                  AppSpacing.gapMd,
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Swipe jobs', style: TextStyle(fontWeight: FontWeight.w600)),
+                        Text('Right to save, left to skip, or tilt the phone'),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+            ),
             AppSpacing.gapLg,
             Row(
               children: [

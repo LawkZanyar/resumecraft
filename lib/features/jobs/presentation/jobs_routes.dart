@@ -4,6 +4,7 @@ import '../../ai_assistant/presentation/views/compatibility_screen.dart';
 import '../../applications/presentation/views/application_details_screen.dart';
 import '../../applications/presentation/views/stats_screen.dart';
 import '../../applications/presentation/views/tracker_screen.dart';
+import 'views/job_deck_screen.dart';
 import 'views/job_details_screen.dart';
 import 'views/job_search_screen.dart';
 import 'views/nearby_jobs_screen.dart';
@@ -14,6 +15,7 @@ final jobsRoutes = <RouteBase>[
   GoRoute(path: 'search', builder: (_, _) => const JobSearchScreen()),
   GoRoute(path: 'saved', builder: (_, _) => const SavedJobsScreen()),
   GoRoute(path: 'nearby', builder: (_, _) => const NearbyJobsScreen()),
+  GoRoute(path: 'deck', builder: (_, _) => const JobDeckScreen()),
   GoRoute(
     path: 'view/:id',
     builder: (_, s) => JobDetailsScreen(jobId: s.pathParameters['id']!),
