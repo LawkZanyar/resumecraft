@@ -31,6 +31,6 @@ final aiConsentViewModelProvider =
     NotifierProvider.autoDispose<AiConsentViewModel, AsyncValue<void>>(AiConsentViewModel.new);
 
 /// Rebuilds the consent screen when the profile arrives.
-final aiConsentReadyProvider = Provider<bool>(
+final aiConsentReadyProvider = Provider.autoDispose<bool>(
   (ref) => ref.watch(currentProfileProvider).value != null,
 );

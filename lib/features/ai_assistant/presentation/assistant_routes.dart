@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../ai/presentation/views/ai_consent_screen.dart';
+import '../../interview/presentation/views/interview_history_screen.dart';
 import '../../interview/presentation/views/interview_report_screen.dart';
 import '../../interview/presentation/views/interview_session_screen.dart';
 import '../../interview/presentation/views/interview_setup_screen.dart';
@@ -26,6 +27,7 @@ final assistantRoutes = <RouteBase>[
     builder: (_, _) => const InterviewSetupScreen(),
     routes: [
       GoRoute(path: 'session', builder: (_, _) => const InterviewSessionScreen()),
+      GoRoute(path: 'history', builder: (_, _) => const InterviewHistoryScreen()),
       GoRoute(
         path: 'report',
         builder: (_, s) => InterviewReportScreen(sessionId: s.uri.queryParameters['id']),

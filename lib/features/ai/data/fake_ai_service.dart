@@ -234,6 +234,30 @@ class FakeAiService implements AiService {
   });
 
   @override
+  Future<Result<List<MatchExplanation>>> explainMatches(
+    Resume resume,
+    List<MatchToExplain> matches,
+  ) => _run(() {
+    String list(List<String> s) => switch (s.length) {
+      0 => '',
+      1 => s.first,
+      _ => '${s.sublist(0, s.length - 1).take(3).join(', ')} and ${s.last}',
+    };
+    return [
+      for (final m in matches)
+        MatchExplanation(
+          jobId: m.job.jobId,
+          why: m.matched.isEmpty
+              ? 'Your resume touches on some of what this ${m.job.title} role asks for.'
+              : 'Your resume shows ${list(m.matched)}, which this ${m.job.title} role asks for.',
+          learnNext: m.missing.isEmpty
+              ? 'You cover every listed requirement; add a project or result that shows them.'
+              : 'Learn ${list(m.missing.take(3).toList())} to cover the rest of the requirements.',
+        ),
+    ];
+  });
+
+  @override
   Future<Result<TextSuggestion>> generateFollowUpMessage({
     required JobApplication application,
     required String userName,

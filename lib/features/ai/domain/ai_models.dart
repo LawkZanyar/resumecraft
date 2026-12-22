@@ -260,3 +260,37 @@ class ResumeRevision {
     ],
   );
 }
+
+/// One job to explain: the job and what the matcher found (no AI involved).
+typedef MatchToExplain = ({Job job, List<String> matched, List<String> missing});
+
+/// AI explanation of a recommended job (top 3 only), checked against the
+/// resume and the job.
+class MatchExplanation {
+  const MatchExplanation({
+    required this.jobId,
+    required this.why,
+    required this.learnNext,
+    this.flags = const [],
+  });
+
+  final String jobId;
+
+  /// "Why this fits you": only facts from the resume and the job.
+  final String why;
+
+  /// "What to learn next": the missing skills worth working on.
+  final String learnNext;
+  final List<FabricationFlag> flags;
+
+  MatchExplanation withFlags(List<FabricationFlag> f) =>
+      MatchExplanation(jobId: jobId, why: why, learnNext: learnNext, flags: f);
+
+  Map<String, Object?> toMap() => {'jobId': jobId, 'why': why, 'learnNext': learnNext};
+
+  factory MatchExplanation.fromMap(Map<String, Object?> m) => MatchExplanation(
+    jobId: '${m['jobId'] ?? ''}',
+    why: '${m['why'] ?? ''}',
+    learnNext: '${m['learnNext'] ?? ''}',
+  );
+}

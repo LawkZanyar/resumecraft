@@ -26,9 +26,8 @@ class ProfileViewModel extends Notifier<AsyncValue<UserProfile?>> {
   Future<void> signOut() => ref.read(sessionViewModelProvider.notifier).signOut();
 }
 
-final profileViewModelProvider = NotifierProvider<ProfileViewModel, AsyncValue<UserProfile?>>(
-  ProfileViewModel.new,
-);
+final profileViewModelProvider =
+    NotifierProvider.autoDispose<ProfileViewModel, AsyncValue<UserProfile?>>(ProfileViewModel.new);
 
 /// ViewModel of the edit screen: name, location and the avatar.
 class EditProfileViewModel extends ActionViewModel {

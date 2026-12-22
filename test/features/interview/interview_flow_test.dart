@@ -27,7 +27,9 @@ void main() {
       await ctrl.start(jobTitle: 'Designer', category: InterviewCategory.design, count: 3),
       isNull,
     );
-    for (var i = 0; i < 3; i++) {
+    // Short answers trigger adaptive follow-ups, so loop until the report.
+    var steps = 0;
+    while (c.read(interviewControllerProvider)!.stage != InterviewStage.done && steps++ < 10) {
       await ctrl.submitAnswer(
         'During my last project I designed a screen and tested it with users.',
       );
@@ -36,6 +38,8 @@ void main() {
     }
     final s = c.read(interviewControllerProvider)!;
     expect(s.stage, InterviewStage.done);
+    expect(s.session.questions.where((q) => q.isFollowUp), hasLength(2));
+    expect(s.session.questions, hasLength(5));
     expect(s.session.overallScore, isNotNull);
     expect(s.session.evaluation, isNotNull);
     final saved = await c.read(interviewRepositoryProvider).watchSessions(s.session.userId).first;
